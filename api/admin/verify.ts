@@ -59,6 +59,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(401).json({ valid: false, reason: 'expired' });
     }
 
+    // Magic-Link gegen langlebiges Session-Token (7 Tage) tauschen
+    if (parts[0] === 'magic') {
+      const sessionPayload = `session:${Date.now() + 7 * 24 * 60 * 60 * 1000}:${crypto.randomUUID()}`;
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+      const sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(sessionPayload));
+      const session = Buffer.from(sessionPayload).toString('base64url') + '.' + Buffer.from(sigBuf).toString('base64url');
+      return res.status(200).json({ valid: true, session });
+    }
+
     return res.status(200).json({ valid: true });
   } catch (err) {
     console.error('[verify] Unexpected error:', err);
