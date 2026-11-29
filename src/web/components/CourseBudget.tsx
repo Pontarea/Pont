@@ -1,4 +1,5 @@
 import { useLanguage } from '../contexts/LanguageContext';
+import { courseBudgetExample } from '../lib/courseBudgetExample';
 
 type Course = 'captain' | 'harbor' | 'womenSolo';
 
@@ -23,7 +24,7 @@ export function CourseBudget({ course }: { course: Course }) {
     </dl>
     <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mt-6">
       <p className="font-semibold text-sm">{t('pricing.example')}</p>
-      <p className="text-2xl font-bold my-2">{language === 'de' ? 'ca.' : 'около'} {course === 'captain' ? '1 820' : '1 770'} €</p>
+      <p className="text-2xl font-bold my-2">{language === 'de' ? 'ca.' : 'около'} {courseBudgetExample[course]} €</p>
       <p className="text-sm text-gray-700">{t('pricing.exampleNote')}</p>
     </div>
   </article>;

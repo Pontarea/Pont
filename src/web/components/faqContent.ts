@@ -1,3 +1,5 @@
+import { courseBudgetExample } from '../lib/courseBudgetExample';
+
 export const faqContent = {
   ru: {
     search: "Поиск по странице",
@@ -18,7 +20,8 @@ export const faqContent = {
         title: "Экзамен и лицензия",
         items: [
           ["pruefung", "Как оформляется экзамен на категорию B?", "Организуем подготовку к хорватскому экзамену. Вместе с предложением подтвердим дату, место и список необходимых документов. Экзаменационный сбор составляет 150 € с человека и оплачивается отдельно от курса."],
-          ["lizenz", "Выдают ли лицензию после курса по швартовке?", "Hafenmanöver и «Я швартуюсь сама» посвящены практическим навыкам. Для подготовки к экзамену на хорватскую лицензию категории B выберите капитанский курс B."],
+          ["wiederholung", "Что делать, если я не сдам экзамен с первого раза?", "Экзамен можно пересдать в пятницу той же недели в Задаре. Уточним время пересдачи, возможность записи и применимые сборы. По запросу организуем трансфер за отдельную плату."],
+          ["vorbereitung", "Как подготовиться к капитанскому курсу B?", "Перед поездкой ознакомьтесь с учебными материалами. Начните с правил расхождения судов и навигационных огней. На борту с инструктором разберём, как применять эти правила на практике."],
         ],
       },
       {
@@ -26,16 +29,26 @@ export const faqContent = {
         items: [
           ["marina", "В какой марине начинается курс?", "Обычная база капитанского курса B и Hafenmanöver — Marina Dalmacija в Сукошане. Есть отдельные заезды из Шибеника. Точную марину, адрес и время встречи подтвердим в предложении."],
           ["dauer", "Сколько длится курс?", "Основной формат — неделя на яхте, с субботы по субботу. Подтверждённые даты, время заезда и условия выезда указаны в предложении."],
-          ["kabine", "Где живут участники и можно ли взять отдельную каюту?", "Участники живут на яхте. Размещение и наличие отдельной каюты зависят от яхты и заезда. Если хотите каюту только для себя, напишите об этом в заявке — подтвердим наличие и доплату."],
+          ["anreise", "Как добраться до места встречи?", "В Хорватию можно прилететь через Задар или Сплит либо приехать на автомобиле. Выбирайте маршрут после того, как мы подтвердим марину вашего заезда. Если едете с другими участниками, можете договориться о совместной поездке."],
+          ["kabine", "Можно ли записаться одному или вдвоём? Есть ли отдельные каюты?", "Можно записаться одному или вдвоём. Обычно участники размещаются в двухместных каютах на яхте. Если хотите жить вдвоём в одной каюте или занять её целиком, укажите это в заявке. Подтвердим наличие и возможную доплату."],
         ],
       },
       {
         title: "Стоимость и бронирование",
         items: [
           ["preis", "Что входит в цену курса?", "В цену входят занятия с инструктором, проживание на яхте, постельное бельё, финальная уборка и стоянка в базовой марине. Стоимость курса и дополнительные расходы по вашему заезду указаны в предложении."],
+          ["budget", "Какой бюджет заложить на неделю?", `Ориентир на человека: около ${courseBudgetExample.captain} € за капитанский курс B или около ${courseBudgetExample.harbor} € за Hafenmanöver и «Я швартуюсь сама». Пример для шести участников включает курс, около 100 € на питание, 60 € за три платные стоянки и около 10 € туристического сбора. Для курса B в сумму также входит сбор 150 € за первый экзамен. Сверх этого заложите топливо, дорогу, личные страховки и расходы, а также применимую страховку залога, газ и трансфер, если нужны.`, ["#kosten", "Посмотреть разбивку бюджета"]],
           ["bordkasse", "Бортовая касса (Bordkasse): какие расходы она покрывает?", "Из общей судовой кассы оплачивают питание на борту, топливо и стоянки вне базовой марины. Общие расходы делят между участниками. Туристический сбор и применимую страховку залога указывают отдельно."],
           ["buchung", "Как записаться на курс и получить договор?", "Выберите курс, дату и число участников в форме заявки. Мы пришлём предложение. Если условия подойдут, подготовим договор. Счёт выставим после подписания обеими сторонами."],
           ["storno", "Что делать, если нужно отменить или перенести участие?", "Напишите нам как можно раньше. Условия отмены и переноса, включая сроки и возможные расходы, сообщим до подписания договора."],
+        ],
+      },
+      {
+        title: "Страхование",
+        items: [
+          ["versicherung", "Какие страховки нужно оформить самостоятельно?", "Участники сами проверяют и оформляют личное страхование: медицинское для поездок за границу (Auslandskrankenversicherung), от несчастных случаев (Unfallversicherung), от отмены поездки (Reiserücktrittsversicherung) и другие полисы по необходимости. Уточните у страховщика, действует ли покрытие в Хорватии и распространяется ли оно на занятия яхтингом."],
+          ["reiseruecktritt", "Зачем нужна страховка от отмены поездки (Reiserücktrittsversicherung)?", "Мы рекомендуем её на случай, если до начала курса вы не сможете поехать по причине, предусмотренной полисом, например из-за внезапной тяжёлой болезни. Перед покупкой проверьте, покрывает ли полис стоимость отдельно забронированного яхтенного курса и какие условия действуют при отмене."],
+          ["skipper-haftpflicht", "Какая страховка есть у инструкторов?", "У наших инструкторов есть страхование ответственности шкипера (Skipper-Haftpflichtversicherung). Личные страховки участники оформляют отдельно."],
         ],
       },
     ],
@@ -59,7 +72,8 @@ export const faqContent = {
         title: "Prüfung und Lizenz",
         items: [
           ["pruefung", "Wie läuft die Prüfung für die Kategorie B ab?", "Wir bereiten dich auf die kroatische Prüfung vor. Termin, Ort und erforderliche Unterlagen stehen in deinem Angebot. Die Prüfungsgebühr von 150 € pro Person wird separat bezahlt."],
-          ["lizenz", "Bekomme ich beim Hafenmanövertraining eine Lizenz?", "Hafenmanöver und „Sie legt selbst an“ sind Praxiskurse. Für die Vorbereitung auf die kroatische Führerscheinprüfung der Kategorie B gibt es den Kapitänkurs B."],
+          ["wiederholung", "Was passiert, wenn ich die Prüfung beim ersten Mal nicht bestehe?", "Du kannst die Prüfung am Freitag derselben Woche in Zadar wiederholen. Wir klären die Uhrzeit, die Anmeldung und etwaige Gebühren. Auf Wunsch organisieren wir einen kostenpflichtigen Transfer."],
+          ["vorbereitung", "Wie bereite ich mich auf den Kapitänkurs B vor?", "Schau dir vor der Anreise die Kursunterlagen an. Beginne mit den Ausweichregeln und der Lichterführung. An Bord übst du mit dem Trainer, wie du die Regeln praktisch anwendest."],
         ],
       },
       {
@@ -67,16 +81,26 @@ export const faqContent = {
         items: [
           ["marina", "In welcher Marina beginnt der Kurs?", "Der Kapitänkurs B und der Kurs Hafenmanöver starten üblicherweise in der Marina Dalmacija in Sukošan. Einzelne Termine starten in Šibenik. Marina, Adresse und Treffzeit bestätigen wir im Angebot."],
           ["dauer", "Wie lange dauert ein Kurs?", "Das reguläre Format ist eine Woche an Bord, von Samstag bis Samstag. Die bestätigten Daten sowie die Zeiten für An- und Abreise stehen in deinem Angebot."],
-          ["kabine", "Wo übernachte ich und kann ich eine eigene Kabine buchen?", "Du übernachtest auf der Yacht. Belegung und Verfügbarkeit einer Einzelkabine hängen von Yacht und Termin ab. Gib deinen Wunsch in der Anfrage an, damit wir die Verfügbarkeit und den Aufpreis bestätigen können."],
+          ["anreise", "Wie komme ich zur Marina?", "Du kannst über Zadar oder Split anreisen oder mit dem Auto fahren. Plane die Anreise, sobald wir die Marina für deinen Termin bestätigt haben. Wenn du mit anderen Teilnehmenden anreist, könnt ihr eine Fahrgemeinschaft vereinbaren."],
+          ["kabine", "Kann ich allein oder zu zweit buchen? Gibt es eine Kabine für mich allein?", "Du kannst allein oder zu zweit buchen. Die Teilnehmenden übernachten in der Regel in Zweierkabinen auf der Yacht. Gib bei der Anfrage an, wenn ihr eine Kabine teilen möchtet oder du eine Kabine zur Alleinnutzung wünschst. Wir bestätigen die Verfügbarkeit und einen möglichen Aufpreis."],
         ],
       },
       {
         title: "Kosten und Buchung",
         items: [
           ["preis", "Was ist im Kurspreis enthalten?", "Im Preis enthalten sind das Training, die Unterkunft auf der Yacht, Bettwäsche, Endreinigung und der Liegeplatz in der Basismarina. Die Kursgebühr und Zusatzkosten für deinen Termin stehen im Angebot."],
+          ["budget", "Mit welchem Budget sollte ich für die Woche rechnen?", `Rechenbeispiel pro Person: rund ${courseBudgetExample.captain} € für den Kapitänkurs B bzw. rund ${courseBudgetExample.harbor} € für Hafenmanöver und „Sie legt selbst an“. Bei sechs Teilnehmenden sind in der Rechnung die Kursgebühr, rund 100 € für Verpflegung, 60 € für drei kostenpflichtige Übernachtungen in Marinas und rund 10 € Kurtaxe berücksichtigt. Beim Kapitänkurs B kommen in dieser Summe 150 € für die erste Prüfung hinzu. Plane zusätzlich Treibstoff, Anreise, persönliche Versicherungen und Ausgaben sowie gegebenenfalls Kautionsversicherung, Kochgas und Transfer ein.`, ["#kosten", "Kosten im Detail ansehen"]],
           ["bordkasse", "Was ist die Bordkasse und welche Kosten deckt sie ab?", "Aus der Bordkasse werden die Verpflegung an Bord, Treibstoff und Liegeplätze außerhalb der Basismarina bezahlt. Die Teilnehmenden teilen sich die gemeinsamen Kosten. Kurtaxe und gegebenenfalls Kautionsversicherung werden separat aufgeführt."],
           ["buchung", "Wie frage ich einen Kurs an und bekomme den Vertrag?", "Wähle Kurs, Termin und Teilnehmerzahl im Anfrageformular. Wir schicken dir ein Angebot. Wenn es passt, bereiten wir den Vertrag vor. Die Rechnung folgt nach der Unterzeichnung durch beide Seiten."],
           ["storno", "Was mache ich, wenn ich absagen oder umbuchen muss?", "Melde dich möglichst früh bei uns. Vor der Unterschrift teilen wir dir die Storno- und Umbuchungsbedingungen mit, einschließlich Fristen und möglicher Kosten."],
+        ],
+      },
+      {
+        title: "Versicherungen",
+        items: [
+          ["versicherung", "Um welche Versicherungen muss ich mich selbst kümmern?", "Die Teilnehmenden prüfen und organisieren ihren persönlichen Versicherungsschutz selbst. Dazu gehören je nach Bedarf eine Auslandskrankenversicherung, eine Unfallversicherung, eine Reiserücktrittsversicherung und weitere Policen. Kläre mit deinem Versicherer, ob der Schutz in Kroatien gilt und Segeltraining an Bord umfasst."],
+          ["reiseruecktritt", "Wofür ist eine Reiserücktrittsversicherung sinnvoll?", "Wir empfehlen sie für den Fall, dass du vor Kursbeginn aus einem versicherten Grund absagen musst, beispielsweise wegen einer unerwarteten schweren Erkrankung. Prüfe vor dem Abschluss, ob auch die Kosten für den separat gebuchten Segelkurs versichert sind und welche Bedingungen für die Stornierung gelten."],
+          ["skipper-haftpflicht", "Wie sind die Trainer versichert?", "Unsere Trainer haben eine Skipper-Haftpflichtversicherung. Um ihren persönlichen Versicherungsschutz kümmern sich die Teilnehmenden selbst."],
         ],
       },
     ],

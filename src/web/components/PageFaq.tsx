@@ -106,10 +106,13 @@ export function PageFaq() {
           {copy.groups.map(group => (
             <div key={group.title}>
               <h3 className="mb-2 text-xl font-bold text-slate-900">{group.title}</h3>
-              {group.items.map(([id, question, answer]) => (
+              {group.items.map(([id, question, answer, link]) => (
                 <AccordionItem id={`faq-${id}`} key={id} value={id} className="scroll-mt-28 border-b border-sky-200">
                   <AccordionTrigger className="py-4 text-base font-semibold text-slate-900 hover:text-sky-700">{question}</AccordionTrigger>
-                  <AccordionContent className="text-base leading-relaxed text-slate-700">{answer}</AccordionContent>
+                  <AccordionContent className="text-base leading-relaxed text-slate-700">
+                    <p>{answer}</p>
+                    {link && <a className="mt-2 inline-block text-sky-800 underline" href={link[0]}>{link[1]}</a>}
+                  </AccordionContent>
                 </AccordionItem>
               ))}
             </div>
