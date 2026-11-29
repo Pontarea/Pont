@@ -88,3 +88,14 @@ E-Mails werden jetzt von **`noreply@pontarea.de`** gesendet — kein `onboarding
 
 **Link abgelaufen**
 - Neuen Link anfordern unter `/admin` — dauert 2 Sekunden
+
+## Хранилище контента (Vercel Blob) — обязательно для публикации правок
+
+Правки из админки сохраняются на сервере (`/api/content`) и видны всем посетителям.
+1. Vercel → проект → Storage → Create Database → **Blob** (Access: **Public**) → Connect to Project.
+   Vercel сам добавит переменную `BLOB_READ_WRITE_TOKEN`.
+2. Redeploy.
+3. В админке открыть сайт, нажать «Speichern» — это и есть публикация.
+
+Даты курсов: вкладки «Kurs: Kapitän» / «Kurs: Hafen» → поля «Termin 1–3» (пустое поле = дата скрыта).
+Список дат в форме «Kontakt» собирается из этих же полей автоматически.
