@@ -1,6 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { put, list } from '@vercel/blob';
-import { previewContent, upgradeLegacyCourseContent } from '../preview/content';
 
 const BLOB_PATH = 'site/content.json';
 const MAX_BYTES = 600_000;
@@ -28,9 +27,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
 
-  // Branch previews use an isolated, reviewed snapshot. Never write production CMS.
+  // The preview client renders its fixture without accessing the production Blob.
   if (process.env.VERCEL_ENV === 'preview') {
-    if (req.method === 'GET') return res.status(200).json(previewContent);
+    if (req.method === 'GET') return res.status(200).json({ configured: true, preview: true });
     return res.status(403).json({ ok: false, reason: 'preview_read_only' });
   }
 
@@ -45,7 +44,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const r = await fetch(`${blobs[0].url}?t=${Date.now()}`, { cache: 'no-store' });
       if (!r.ok) return res.status(200).json({ configured: true });
       const data = await r.json();
-      return res.status(200).json({ configured: true, ...upgradeLegacyCourseContent(data) });
+      return res.status(200).json({ configured: true, ...data });
     } catch (err) {
       console.error('[content] GET failed:', err);
       return res.status(200).json({ configured: true, error: 'read_failed' });

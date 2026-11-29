@@ -124,8 +124,9 @@ describe('real delivery handler with mocked Resend', () => {
     vi.stubEnv('VERCEL_ENV', 'preview');
     const fetch = vi.fn(); vi.stubGlobal('fetch', fetch);
     const read = response(); await contentHandler({ method: 'GET' } as any, read);
-    expect(read.body.translations.ru.courses.womenSolo.title).toBe('Я швартуюсь сама');
-    expect(read.body.translations.de.courses.harbor.dates).toBe('17.05.2027');
+    expect(read.body).toEqual({ configured: true, preview: true });
+    expect(previewContent.translations.ru.courses.womenSolo.title).toBe('Я швартуюсь сама');
+    expect(previewContent.translations.de.courses.harbor.dates).toBe('17.05.2027');
     const write = response(); await contentHandler({ method: 'POST', body: {} } as any, write);
     expect(write.code).toBe(403); expect(fetch).not.toHaveBeenCalled();
   });

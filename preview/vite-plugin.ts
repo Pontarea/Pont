@@ -1,6 +1,6 @@
 import type { Plugin } from 'vite';
 import { previewContent } from './content';
-import { validateCourseInquiry } from '../src/shared/courseInquiry';
+import { validateCourseInquiry } from '../api/contact';
 
 /** Local preview endpoints only. No credentials, CMS writes or outbound e-mail. */
 export function coursePreviewPlugin(): Plugin {

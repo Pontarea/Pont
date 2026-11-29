@@ -4,6 +4,7 @@
  * localStorage используется только как кэш последней серверной версии (быстрый первый рендер).
  */
 import { useSyncExternalStore } from "react";
+import { previewContent, upgradeLegacyCourseContent } from "../../../preview/content";
 
 export type SiteData = {
   translations?: { de?: Record<string, any>; ru?: Record<string, any> };
@@ -14,11 +15,16 @@ export type SiteData = {
 
 const CACHE_KEY = import.meta.env.PONTAREA_PREVIEW ? 'pontarea_courses_2027_preview' : 'pontarea_site_cache_v1';
 
+function normalizeContent(data: SiteData): SiteData {
+  return upgradeLegacyCourseContent(data) as SiteData;
+}
+
 function readCache(): SiteData {
+  if (import.meta.env.PONTAREA_PREVIEW) return previewContent;
   if (typeof window === "undefined") return {};
   try {
     const raw = localStorage.getItem(CACHE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) return normalizeContent(JSON.parse(raw));
   } catch {}
   return {};
 }
@@ -28,7 +34,7 @@ let started = false;
 const listeners = new Set<() => void>();
 
 function setData(next: SiteData) {
-  data = next;
+  data = normalizeContent(next);
   try { localStorage.setItem(CACHE_KEY, JSON.stringify(next)); } catch {}
   listeners.forEach((l) => l());
 }
@@ -53,8 +59,9 @@ export async function refreshSiteData(): Promise<SiteData | null> {
     if (!res.ok) return null;
     const ct = res.headers.get("content-type") || "";
     if (!ct.includes("json")) return null; // например, dev-сервер без API отдаёт index.html
-    const json = (await res.json()) as SiteData & { error?: string };
+    const json = (await res.json()) as SiteData & { error?: string; preview?: boolean };
     if (json.error) return null;
+    if (json.preview) return data;
     setData({ translations: json.translations, content: json.content, updatedAt: json.updatedAt, configured: json.configured });
     return data;
   } catch {
