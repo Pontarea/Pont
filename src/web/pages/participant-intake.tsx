@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { COURSE_KEYS, isCourseId } from '../../shared/courseInquiry';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -39,8 +40,10 @@ const copy = {
   },
 };
 
-const control = 'mt-1 block min-h-12 w-full min-w-0 rounded-lg border border-slate-400 bg-white px-3 py-2 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-sky-700';
-const fields = 'grid min-w-0 gap-4 sm:grid-cols-2';
+const control = 'mt-1 block h-12 w-full min-w-0 rounded-lg border border-slate-400 bg-white px-3 py-2 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-sky-700';
+const fields = 'grid min-w-0 gap-4 sm:grid-cols-2 [&>label]:flex [&>label]:min-w-0 [&>label]:flex-col [&>label]:justify-between';
+const selectControl = `${control} appearance-none pr-9`;
+const selectIcon = 'pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-slate-600';
 const previewBuild = import.meta.env.DEV || import.meta.env.PONTAREA_PREVIEW;
 
 type Language = keyof typeof copy;
@@ -155,16 +158,22 @@ export default function ParticipantIntake() {
                 <legend className="mb-3 text-xl font-semibold">{labels.course}</legend>
                 <div className={fields}>
                   <label className="sm:col-span-2">{labels.course}
-                    <select className={control} name="course" defaultValue={isCourseId(initialCourse) ? initialCourse : ''} required>
-                      <option value="">{labels.choose}</option>
-                      {Object.entries(COURSE_KEYS).map(([id, key]) => <option key={id} value={id}>{translations.courses[key].title}</option>)}
-                    </select>
+                    <span className="relative block">
+                      <select className={selectControl} name="course" defaultValue={isCourseId(initialCourse) ? initialCourse : ''} required>
+                        <option value="">{labels.choose}</option>
+                        {Object.entries(COURSE_KEYS).map(([id, key]) => <option key={id} value={id}>{translations.courses[key].title}</option>)}
+                      </select>
+                      <ChevronDown aria-hidden="true" className={selectIcon} />
+                    </span>
                   </label>
                   <label>{labels.start}<input className={control} type="date" name="start" defaultValue={/^\d{4}-\d{2}-\d{2}$/.test(initialStart) ? initialStart : ''} /></label>
                   <label>{labels.count}
-                    <select className={control} value={count} onChange={e => setCount(Number(e.target.value))}>
-                      {[1, 2, 3, 4, 5, 6].map(number => <option key={number} value={number}>{number}</option>)}
-                    </select>
+                    <span className="relative block">
+                      <select className={selectControl} value={count} onChange={e => setCount(Number(e.target.value))}>
+                        {[1, 2, 3, 4, 5, 6].map(number => <option key={number} value={number}>{number}</option>)}
+                      </select>
+                      <ChevronDown aria-hidden="true" className={selectIcon} />
+                    </span>
                   </label>
                 </div>
                 <label className="mt-2 flex min-h-12 items-center gap-3"><input type="checkbox" className="size-5" checked={self} onChange={e => setSelf(e.target.checked)} />{labels.self}</label>

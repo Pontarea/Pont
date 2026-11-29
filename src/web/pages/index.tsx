@@ -1,11 +1,8 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Search } from "lucide-react";
+import { PageFaq } from "../components/PageFaq";
+import { faqContent } from "../components/faqContent";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { usePontareaContent } from "@/hooks/usePontareaContent";
@@ -35,7 +32,7 @@ import { CourseInquiryForm } from "../components/CourseInquiryForm";
 // ============================================
 
 const Navigation = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -61,7 +58,7 @@ const Navigation = () => {
     { href: "#retreats", label: t('nav.retreats'), sub: retreatSubLinks },
     { href: "#faq", label: t('nav.faq') },
   ];
-  const rightLinks = [
+  const rightLinks: typeof leftLinks = [
     { href: "#yacht-miete", label: t('nav.yacht') },
     { href: "#skipperservice", label: t('nav.skipper') },
     { href: "#kontakt", label: t('nav.contact') },
@@ -71,6 +68,19 @@ const Navigation = () => {
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
     setIsMenuOpen(false);
   };
+
+  const focusPageSearch = () => {
+    setIsMenuOpen(false);
+    const search = document.getElementById("page-search");
+    search?.focus({ preventScroll: true });
+    search?.scrollIntoView({ block: "center" });
+  };
+  const searchButton = (
+    <button type="button" onClick={focusPageSearch} aria-label={faqContent[language].search} title={faqContent[language].search}
+      className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-slate-700 hover:bg-sky-50 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-sky-700">
+      <Search aria-hidden="true" className="size-5" />
+    </button>
+  );
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "bg-white/90 backdrop-blur-md shadow-md border-b border-sky-100" : "bg-white/50 backdrop-blur-md"}`}>
@@ -96,6 +106,7 @@ const Navigation = () => {
                 <button key={link.href} onClick={() => scrollToSection(link.href)} className="text-gray-700 hover:text-sky-600 transition-colors text-sm font-medium whitespace-nowrap">{link.label}</button>
               )
             ))}
+            {searchButton}
           </div>
           <a href="#hero" onClick={(e) => { e.preventDefault(); document.querySelector("#hero")?.scrollIntoView({ behavior: "smooth" }); }} className="flex items-center justify-center">
             <img src="/pontarea-logo-animated.gif" alt="Pontarea Logo" className="h-16 md:h-20 object-contain" />
@@ -107,11 +118,14 @@ const Navigation = () => {
             <Button onClick={() => scrollToSection("#kontakt")} className="h-10 px-5 bg-gradient-to-r from-sky-500 to-blue-600 text-white rounded-full hover:shadow-lg transition-all whitespace-nowrap">{t('nav.signup')}</Button>
             <LanguageSwitcher />
           </div>
-          <button className="lg:hidden p-2 text-gray-700" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {isMenuOpen ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" /> : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />}
-            </svg>
-          </button>
+          <div className="flex items-center lg:hidden">
+            {searchButton}
+            <button type="button" className="p-2 text-gray-700" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {isMenuOpen ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" /> : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />}
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
       <div className={`lg:hidden bg-white/95 backdrop-blur-md overflow-y-auto transition-all duration-300 border-t border-sky-100 ${isMenuOpen ? "max-h-[80vh]" : "max-h-0 overflow-hidden"}`}>
@@ -246,7 +260,7 @@ const TrustSection = () => {
 const ReviewsSection = () => {
   const { t } = useLanguage();
   return (
-    <section className="py-24 bg-gradient-to-b from-white via-sky-50 to-white relative overflow-hidden">
+    <section id="bewertungen" className="py-24 bg-gradient-to-b from-white via-sky-50 to-white relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">{t('testimonials.title')}</h2>
@@ -320,7 +334,7 @@ const CoursesSection = () => {
 
   const courses = [
     {
-      id: 1, title: t('courses.captain.title'), subtitle: t('courses.captain.subtitle'), price: t('courses.captain.price'), dates: courseDates(t, 'captain'), duration: t('courses.captain.duration'),
+      id: 1, anchor: "kurs-kapitaen", title: t('courses.captain.title'), subtitle: t('courses.captain.subtitle'), price: t('courses.captain.price'), dates: courseDates(t, 'captain'), duration: t('courses.captain.duration'),
       description: t('courses.captain.description'),
       features: [t('courses.captain.feature1'), t('courses.captain.feature2'), t('courses.captain.feature3'), t('courses.captain.feature4'), t('courses.captain.feature5'), t('courses.captain.feature6')],
       gradient: "from-sky-400 to-blue-500", image: "/captain-helm_new_resized.webp",
@@ -341,7 +355,7 @@ const CoursesSection = () => {
       preselectDate: courseDates(t, 'womenSolo')[0] ? 'flexibel' : undefined, preselectPackage: "frauenkurs",
     },
     {
-      id: 2, title: t('courses.harbor.title'), subtitle: t('courses.harbor.subtitle'), price: t('courses.harbor.price'), dates: courseDates(t, 'harbor'), duration: t('courses.harbor.duration'),
+      id: 2, anchor: "kurs-hafenmanoever", title: t('courses.harbor.title'), subtitle: t('courses.harbor.subtitle'), price: t('courses.harbor.price'), dates: courseDates(t, 'harbor'), duration: t('courses.harbor.duration'),
       description: t('courses.harbor.description'),
       features: [t('courses.harbor.feature1'), t('courses.harbor.feature2'), t('courses.harbor.feature3'), t('courses.harbor.feature4'), t('courses.harbor.feature5'), t('courses.harbor.feature6')],
       gradient: "from-teal-400 to-cyan-500", image: "/marina-docking_resized.webp", badge: t('courses.harbor.uniqueBadge'),
@@ -359,12 +373,12 @@ const CoursesSection = () => {
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         <div className="text-center mb-20">
           <p className="text-sky-600 text-sm uppercase tracking-[0.3em] font-semibold mb-4">{t('courses.sectionTitle')}</p>
-          <h2 className="text-5xl sm:text-6xl font-bold bg-gradient-to-r from-sky-600 to-blue-600 bg-clip-text text-transparent tracking-tight mb-6">{t('courses.title')}</h2>
+          <h2 className="text-5xl sm:text-6xl font-bold bg-gradient-to-r from-sky-600 to-blue-600 bg-clip-text text-transparent tracking-tight leading-tight pb-2 mb-4">{t('courses.title')}</h2>
           <p className="text-gray-600 text-xl max-w-2xl mx-auto">{t('courses.subtitle')}</p>
         </div>
         <div className="grid lg:grid-cols-2 gap-8">
           {courses.map((course) => (
-            <div key={course.id} id={course.anchor} className={`group bg-white/80 backdrop-blur-xl border-2 rounded-3xl overflow-hidden transition-all duration-500 shadow-lg hover:shadow-2xl relative scroll-mt-28 ${course.anchor === "kurs-ona" && highlightOna ? "border-rose-400 ring-4 ring-rose-300/50 shadow-2xl" : "border-sky-100 hover:border-sky-300"}`}>
+            <div key={course.id} id={course.anchor} data-search-section className={`group bg-white/80 backdrop-blur-xl border-2 rounded-3xl overflow-hidden transition-all duration-500 shadow-lg hover:shadow-2xl relative scroll-mt-28 ${course.anchor === "kurs-ona" && highlightOna ? "border-rose-400 ring-4 ring-rose-300/50 shadow-2xl" : "border-sky-100 hover:border-sky-300"}`}>
               {course.badge && <div className="absolute top-4 right-4 z-10 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg">{course.badge}</div>}
               <div className="relative h-64 overflow-hidden cursor-pointer" onClick={() => setSelectedCourse(course.id)}>
                 <img src={course.image} alt={course.imageAlt || course.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
@@ -486,7 +500,7 @@ const ProcessSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
+    <section id="ablauf" className="py-24 bg-white relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">{t('howItWorks.title')}</h2>
@@ -526,7 +540,7 @@ const ScheduleDetailSection = () => {
   }));
 
   return (
-    <section className="py-24 bg-gradient-to-b from-white via-sky-50 to-white relative overflow-hidden">
+    <section id="kursplan" className="py-24 bg-gradient-to-b from-white via-sky-50 to-white relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">{t('schedule.title')}</h2>
@@ -695,44 +709,6 @@ const SkipperServiceSection = () => {
           <p className="text-white/60 text-sm">{t('skipper.transferNote')}</p>
         </div>
 
-      </div>
-    </section>
-  );
-};
-
-// ============================================
-// FAQ
-// ============================================
-const FAQSection = () => {
-  const { t } = useLanguage();
-  const [openIndex, setOpenIndex] = useState<number>(0);
-  const faqItems = Array.from({ length: 5 }, (_, i) => ({ question: t(`faq.q${i + 1}`), answer: t(`faq.a${i + 1}`) }));
-
-  return (
-    <section id="faq" className="py-24 bg-white relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-sky-50 rounded-full blur-3xl opacity-40" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-50 rounded-full blur-3xl opacity-40" />
-      <div className="relative z-10 max-w-4xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">{t('faq.title')}</h2>
-          <p className="text-lg text-gray-600">{t('faq.subtitle')}</p>
-        </div>
-        <Accordion type="single" collapsible value={openIndex.toString()}>
-          {faqItems.map((item, idx) => (
-            <AccordionItem key={idx} value={idx.toString()} className="border-b border-sky-200 mb-4">
-              <AccordionTrigger onClick={() => setOpenIndex(openIndex === idx ? -1 : idx)} className="text-left py-4 px-0 hover:text-sky-600 transition-colors font-semibold text-gray-900 text-lg">{item.question}</AccordionTrigger>
-              <AccordionContent className="text-gray-700 pb-4 pt-2">{item.answer}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-        <div className="mt-12 bg-sky-50 border border-sky-300 rounded-2xl p-8 text-center">
-          <p className="text-gray-800 mb-4"><strong>{t('faq.moreQuestions')}</strong></p>
-          <p className="text-gray-700 mb-6">{t('faq.contactText')}</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:+491764443667" className="px-6 py-3 bg-sky-500 text-white rounded-lg font-semibold hover:bg-sky-600 transition-colors">{t('faq.callButton')}</a>
-            <a href="mailto:info@pontarea.de" className="px-6 py-3 border-2 border-sky-500 text-sky-600 rounded-lg font-semibold hover:bg-sky-50 transition-colors">{t('faq.emailButton')}</a>
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -1332,29 +1308,31 @@ export default function HomePage() {
     <div className="bg-white">
       {import.meta.env.PONTAREA_PREVIEW && <div className="fixed bottom-0 inset-x-0 z-50 bg-amber-100 border-t border-amber-300 px-4 py-2 text-center text-sm text-amber-950">Vorschau 2027 · Предпросмотр · Testanfragen ohne E-Mail-Versand / Тестовые заявки без отправки писем</div>}
       <Navigation />
-      <HeroSection />
-      <TrustSection />
-      <ReviewsSection />
-      <CoursesSection />
-      <InclusiveSection />
-      <ProcessSection />
-      <ScheduleDetailSection />
-      <YachtRentalSection />
-      <SkipperServiceSection />
-      <RetreatOffersSection />
-      <RetreatTrainingsSection />
-      <RetreatAudienceSection />
-      <RetreatServicesSection />
-      <RetreatConceptSection />
-      <RetreatWhyYachtSection />
-      <RetreatLogisticsSection />
-      <RetreatOnboardSection />
-      <RetreatSafetySection />
-      <RetreatCostSection />
-      <RetreatFormSection />
-      <RetreatFinalCtaSection />
-      <FAQSection />
-      <BookingFormSection />
+      <main id="page-content" className="[&_section[id]]:scroll-mt-24">
+        <HeroSection />
+        <TrustSection />
+        <ReviewsSection />
+        <CoursesSection />
+        <InclusiveSection />
+        <ProcessSection />
+        <ScheduleDetailSection />
+        <YachtRentalSection />
+        <SkipperServiceSection />
+        <RetreatOffersSection />
+        <RetreatTrainingsSection />
+        <RetreatAudienceSection />
+        <RetreatServicesSection />
+        <RetreatConceptSection />
+        <RetreatWhyYachtSection />
+        <RetreatLogisticsSection />
+        <RetreatOnboardSection />
+        <RetreatSafetySection />
+        <RetreatCostSection />
+        <RetreatFormSection />
+        <RetreatFinalCtaSection />
+        <PageFaq />
+        <BookingFormSection />
+      </main>
       <Footer />
     </div>
   );
