@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { put, list } from '@vercel/blob';
-import { previewContent } from '../preview/content';
+import { previewContent, upgradeLegacyCourseContent } from '../preview/content';
 
 const BLOB_PATH = 'site/content.json';
 const MAX_BYTES = 600_000;
@@ -45,7 +45,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const r = await fetch(`${blobs[0].url}?t=${Date.now()}`, { cache: 'no-store' });
       if (!r.ok) return res.status(200).json({ configured: true });
       const data = await r.json();
-      return res.status(200).json({ configured: true, ...data });
+      return res.status(200).json({ configured: true, ...upgradeLegacyCourseContent(data) });
     } catch (err) {
       console.error('[content] GET failed:', err);
       return res.status(200).json({ configured: true, error: 'read_failed' });

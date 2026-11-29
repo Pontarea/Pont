@@ -102,6 +102,30 @@
         "privacy": "Datenschutzhinweise",
         "privacyText": "Wir verwenden deine Angaben zur Bearbeitung der Anfrage und zur Antwort per E-Mail. Der Versand erfolgt über Resend. Details zur Verarbeitung und Speicherung findest du in den Datenschutzhinweisen.",
         "previewSuccess": "Testanfrage angenommen. Im Vorschaumodus wird keine E-Mail versendet."
+      },
+      "agb": {
+        "section1Text": "Diese Bedingungen betreffen die auf dieser Website angebotenen Kurse von Pontarea. Für die Buchung erhältst du ein Angebot und anschließend einen gesonderten Vertrag mit CMT EXPERT SERVIS s.r.o.",
+        "section3Item1": "Die Anfrage per Formular oder E-Mail ist unverbindlich.",
+        "section3Item2": "Der Kursvertrag kommt zustande, wenn beide Seiten den gesonderten Vertrag unterzeichnet haben. Danach wird die Rechnung ausgestellt.",
+        "section4Items": [
+          "Die Kursgebühr und die enthaltenen Leistungen stehen im Angebot für den jeweiligen Termin. Der Liegeplatz in der Basismarina ist in der Kursgebühr enthalten.",
+          "Zahlungsbetrag und Zahlungsfrist stehen im gesonderten Vertrag und in der Rechnung.",
+          "Zusatzkosten und die Abrechnung der Bordkasse sind unten erläutert."
+        ],
+        "section5Items": [
+          "Gemeinsame Verpflegung an Bord über die Bordkasse, rund €100 pro Person und Woche einschließlich des Anteils des Trainers",
+          "Treibstoff über die Bordkasse",
+          "Liegegebühren außerhalb der Basismarina über die Bordkasse nach tatsächlichem Aufwand",
+          "Kurtaxe, rund €10 pro Person und Woche, separat bei Ankunft",
+          "Verpflichtende Kautionsversicherung, separat bei Ankunft",
+          "Prüfungsgebühr für den Kapitänkurs B: €150 pro Person, separat",
+          "An- und Abreise gemäß Angebot"
+        ],
+        "section8Items": [
+          "Die verpflichtende Kautionsversicherung wird bei Ankunft separat bezahlt.",
+          "Einzelheiten zur Versicherung und einem möglichen Selbstbehalt stehen in den Unterlagen zum jeweiligen Termin."
+        ],
+        "section10Text": "Informationen zur Verarbeitung deiner Daten einschließlich der Bearbeitung von Kursanfragen findest du in der Datenschutzerklärung."
       }
     },
     "ru": {
@@ -210,6 +234,30 @@
         "privacy": "Информация об обработке персональных данных",
         "privacyText": "Используем твои данные для обработки заявки и ответа по электронной почте. Отправка проходит через Resend. Подробности об обработке и хранении — в информации о персональных данных.",
         "previewSuccess": "Тестовая заявка принята. В предпросмотре письмо не отправляется."
+      },
+      "agb": {
+        "section1Text": "Эти условия относятся к курсам Pontarea, представленным на сайте. Для записи вы получите предложение, а затем отдельный договор с CMT EXPERT SERVIS s.r.o.",
+        "section3Item1": "Заявка через форму или по электронной почте ни к чему не обязывает.",
+        "section3Item2": "Договор заключается после подписания обеими сторонами отдельного документа. После этого выставляется счёт.",
+        "section4Items": [
+          "Цена курса и включённые услуги указаны в предложении на конкретный заезд. Стоянка в базовой марине входит в стоимость курса.",
+          "Сумма и срок оплаты указываются в отдельном договоре и счёте.",
+          "Дополнительные расходы и порядок расчёта бортовой кассы описаны ниже."
+        ],
+        "section5Items": [
+          "Общие закупки продуктов через Bordkasse — около 100 € с человека за неделю, включая питание инструктора",
+          "Топливо через Bordkasse",
+          "Стоянки вне базовой марины через Bordkasse по фактическим расходам",
+          "Туристический сбор — около 10 € с человека за неделю, отдельно по прибытии",
+          "Обязательная страховка залога — отдельно по прибытии",
+          "Экзаменационный сбор Kapitänkurs B — 150 € с человека, отдельно",
+          "Дорога к месту курса и обратно по условиям предложения"
+        ],
+        "section8Items": [
+          "Обязательное страхование залога оплачивается отдельно по прибытии.",
+          "Условия страхования и возможный собственный риск указываются в документах на конкретный заезд."
+        ],
+        "section10Text": "Информация об обработке данных, включая обработку заявок на курс, приведена в уведомлении о конфиденциальности."
       }
     }
   },
