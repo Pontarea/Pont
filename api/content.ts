@@ -27,7 +27,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
 
-  const blobConfigured = !!process.env.BLOB_READ_WRITE_TOKEN;
+  // Neue Blob-Stores nutzen OIDC (BLOB_STORE_ID); ältere den langen Token.
+  const blobConfigured = !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 
   if (req.method === 'GET') {
     if (!blobConfigured) return res.status(200).json({ configured: false });
