@@ -40,7 +40,17 @@ export const faqContent = {
           ["budget", "Какой бюджет заложить на неделю?", `Ориентир на человека: около ${courseBudgetExample.captain} € за капитанский курс B или около ${courseBudgetExample.harbor} € за Hafenmanöver и «Я швартуюсь сама». Пример для шести участников включает курс, около 100 € на питание, 60 € за три платные стоянки и около 10 € туристического сбора. Для курса B в сумму также входит сбор 150 € за первый экзамен. Сверх этого заложите топливо, дорогу, личные страховки и расходы, а также применимую страховку залога, газ и трансфер, если нужны.`, ["#kosten", "Посмотреть разбивку бюджета"]],
           ["bordkasse", "Бортовая касса (Bordkasse): какие расходы она покрывает?", "Из общей судовой кассы оплачивают питание на борту, топливо и стоянки вне базовой марины. Общие расходы делят между участниками. Туристический сбор и применимую страховку залога указывают отдельно."],
           ["buchung", "Как записаться на курс и получить договор?", "Выберите курс, дату и число участников в форме заявки. Мы пришлём предложение. Если условия подойдут, подготовим договор. Счёт выставим после подписания обеими сторонами."],
-          ["storno", "Что делать, если нужно отменить или перенести участие?", "Напишите нам как можно раньше. Условия отмены и переноса, включая сроки и возможные расходы, сообщим до подписания договора."],
+        ],
+      },
+      {
+        title: "Отмена и перенос",
+        items: [
+          ["storno", "Что делать, если я не смогу поехать на курс?", "Напишите нам по электронной почте не позднее чем за 30 календарных дней до начала курса. Можно предложить другого участника или выбрать ваучер на следующий подходящий курс. Если до начала осталось меньше 30 дней, всё равно напишите: проверим, возможны ли замена или перенос.", ["mailto:info@pontarea.de", "Написать в Pontarea"]],
+          ["ersatzperson", "Может ли другой человек поехать вместо меня?", "Да, если человек подходит под условия участия. Подтвердим замену по электронной почте и согласуем, как зачесть внесённые деньги и кто доплатит остаток. При зачёте за одно и то же место не нужно платить повторно."],
+          ["gutschein", "На какую сумму выдаётся ваучер и как его использовать?", "На сумму, которую вы уже заплатили за курс. Её можно зачесть в оплату следующего подходящего курса Pontarea, если на нём есть места. Если новый курс дороже, сообщим размер доплаты до бронирования. Неиспользованный остаток сохраняется."],
+          ["rueckerstattung", "Будет ли возврат, если я отменю участие без замены или ваучера?", "Часть платы за курс покрывает аренду яхты. При расчёте возврата можем удержать компенсацию в пределах, разрешённых применимым правом. Учитываем сэкономленные расходы и деньги, полученные от повторной продажи места. Если после расчёта остаётся сумма к возврату, вернём её. По запросу объясним расчёт."],
+          ["veranstalter-absage", "Что будет, если Pontarea отменит или перенесёт курс?", "В таком случае действуют предусмотренные законом права на возврат и другие требования. Если вам положен возврат, ваучер можно выбрать по желанию."],
+          ["widerruf", "Когда действует законное право на отказ от договора (Widerrufsrecht)?", "Это зависит от применимого права и условий бронирования. Если законное право на отказ действует, до заключения договора мы сообщим срок, порядок и последствия отказа. Условия замены и ваучера, включая правило 30 дней, не ограничивают законные права на отказ, замену участника или возврат."],
         ],
       },
       {
@@ -92,7 +102,17 @@ export const faqContent = {
           ["budget", "Mit welchem Budget sollte ich für die Woche rechnen?", `Rechenbeispiel pro Person: rund ${courseBudgetExample.captain} € für den Kapitänkurs B bzw. rund ${courseBudgetExample.harbor} € für Hafenmanöver und „Sie legt selbst an“. Bei sechs Teilnehmenden sind in der Rechnung die Kursgebühr, rund 100 € für Verpflegung, 60 € für drei kostenpflichtige Übernachtungen in Marinas und rund 10 € Kurtaxe berücksichtigt. Beim Kapitänkurs B kommen in dieser Summe 150 € für die erste Prüfung hinzu. Plane zusätzlich Treibstoff, Anreise, persönliche Versicherungen und Ausgaben sowie gegebenenfalls Kautionsversicherung, Kochgas und Transfer ein.`, ["#kosten", "Kosten im Detail ansehen"]],
           ["bordkasse", "Was ist die Bordkasse und welche Kosten deckt sie ab?", "Aus der Bordkasse werden die Verpflegung an Bord, Treibstoff und Liegeplätze außerhalb der Basismarina bezahlt. Die Teilnehmenden teilen sich die gemeinsamen Kosten. Kurtaxe und gegebenenfalls Kautionsversicherung werden separat aufgeführt."],
           ["buchung", "Wie frage ich einen Kurs an und bekomme den Vertrag?", "Wähle Kurs, Termin und Teilnehmerzahl im Anfrageformular. Wir schicken dir ein Angebot. Wenn es passt, bereiten wir den Vertrag vor. Die Rechnung folgt nach der Unterzeichnung durch beide Seiten."],
-          ["storno", "Was mache ich, wenn ich absagen oder umbuchen muss?", "Melde dich möglichst früh bei uns. Vor der Unterschrift teilen wir dir die Storno- und Umbuchungsbedingungen mit, einschließlich Fristen und möglicher Kosten."],
+        ],
+      },
+      {
+        title: "Stornierung und Umbuchung",
+        items: [
+          ["storno", "Was mache ich, wenn ich am Kurs nicht teilnehmen kann?", "Schreib uns spätestens 30 Kalendertage vor Kursbeginn per E-Mail. Du kannst eine Ersatzperson vorschlagen oder einen Gutschein für den nächsten passenden Kurs wählen. Wenn es weniger als 30 Tage bis zum Kursbeginn sind, melde dich trotzdem. Wir prüfen, ob ein Wechsel oder eine Umbuchung möglich ist.", ["mailto:info@pontarea.de", "Pontarea schreiben"]],
+          ["ersatzperson", "Kann jemand anderes meinen Kursplatz übernehmen?", "Ja, wenn die Person die Teilnahmevoraussetzungen erfüllt. Wir bestätigen den Wechsel per E-Mail und klären, wie bereits gezahlte Beträge angerechnet werden und wer einen offenen Betrag übernimmt. Wenn wir die Zahlung anrechnen, wird der Platz nicht ein zweites Mal berechnet."],
+          ["gutschein", "Wie hoch ist der Gutschein und wie kann ich ihn einlösen?", "Der Gutschein entspricht der bereits gezahlten Kursgebühr. Du kannst ihn für den nächsten passenden Pontarea-Kurs mit freien Plätzen einlösen. Falls der neue Kurs mehr kostet, nennen wir dir den Aufpreis vor der Buchung. Ein Restguthaben bleibt erhalten."],
+          ["rueckerstattung", "Bekomme ich Geld zurück, wenn ich ohne Ersatzperson oder Gutschein absage?", "Ein Teil der Kursgebühr fließt in die Yachtcharter. Bei der Abrechnung können wir eine Entschädigung nur insoweit einbehalten, wie es das anwendbare Recht erlaubt. Ersparte Kosten und Einnahmen aus einer Neubelegung des Platzes berücksichtigen wir. Einen verbleibenden Betrag erstatten wir. Auf Anfrage erklären wir die Abrechnung."],
+          ["veranstalter-absage", "Was passiert, wenn Pontarea den Kurs absagt oder verschiebt?", "Es gelten die gesetzlichen Erstattungsrechte und sonstigen Ansprüche. Wenn du Anspruch auf eine Rückzahlung hast, kannst du freiwillig einen Gutschein wählen."],
+          ["widerruf", "Wann habe ich ein gesetzliches Widerrufsrecht?", "Das hängt vom anwendbaren Recht und von der konkreten Buchung ab. Soweit ein gesetzliches Widerrufsrecht besteht, informieren wir dich vor Vertragsschluss über die Frist, das Verfahren und die Folgen des Widerrufs. Die Regeln für Ersatzpersonen und Gutscheine einschließlich der 30-Tage-Frist lassen gesetzliche Widerrufs-, Rücktritts-, Übertragungs- und Erstattungsrechte unberührt."],
         ],
       },
       {
