@@ -283,6 +283,15 @@ const ReviewsSection = () => {
 // ============================================
 // COURSES
 // ============================================
+// Даты курсов берутся из переводов (courses.<id>.date1..date3) — их можно менять в админке.
+type TFn = (key: string) => string;
+type CourseKey = 'captain' | 'harbor' | 'womenSolo';
+const courseDates = (t: TFn, course: CourseKey): string[] =>
+  (t(`courses.${course}.dates`) || '').split(',').map((s) => s.trim()).filter((d) => d && !d.startsWith('courses.'));
+const DATE_PREFIX: Record<CourseKey, string> = { captain: 'kapitaenkurs', harbor: 'hafenmanoever', womenSolo: 'frauenkurs' };
+const dateValue = (course: CourseKey, d: string) => `${DATE_PREFIX[course]}-${d}`;
+const dateSortKey = (d: string) => { const m = d.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m ? Number(m[3]) * 10000 + Number(m[2]) * 100 + Number(m[1]) : 99999999; };
+
 const CoursesSection = () => {
   const { t } = useLanguage();
   const content = usePontareaContent();
@@ -309,16 +318,16 @@ const CoursesSection = () => {
 
   const courses = [
     {
-      id: 1, title: t('courses.captain.title'), subtitle: t('courses.captain.subtitle'), price: t('courses.captain.price'), dates: t('courses.captain.dates').split(',').map(s => s.trim()), duration: t('courses.captain.duration'),
+      id: 1, title: t('courses.captain.title'), subtitle: t('courses.captain.subtitle'), price: t('courses.captain.price'), dates: courseDates(t, 'captain'), duration: t('courses.captain.duration'),
       description: t('courses.captain.description'),
       features: [t('courses.captain.feature1'), t('courses.captain.feature2'), t('courses.captain.feature3'), t('courses.captain.feature4'), t('courses.captain.feature5'), t('courses.captain.feature6')],
       gradient: "from-sky-400 to-blue-500", image: "/captain-helm_new_resized.webp",
       learnTitle: t('courses.captain.learnTitle'),
       learnContent: [t('courses.captain.learn1'), t('courses.captain.learn2'), t('courses.captain.learn3'), t('courses.captain.learn4'), t('courses.captain.learn5'), t('courses.captain.learn6'), t('courses.captain.learn7'), t('courses.captain.learn8')],
-      preselectDate: "kapitaenkurs-2026-09-19", preselectPackage: "kapitaenkurs",
+      preselectDate: courseDates(t, 'captain')[0] ? dateValue('captain', courseDates(t, 'captain')[0]) : undefined, preselectPackage: "kapitaenkurs",
     },
     {
-      id: 3, title: t('courses.womenSolo.title'), subtitle: t('courses.womenSolo.subtitle'), price: t('courses.womenSolo.price'), dates: t('courses.womenSolo.dates').split(',').map(s => s.trim()), duration: t('courses.womenSolo.duration'),
+      id: 3, title: t('courses.womenSolo.title'), subtitle: t('courses.womenSolo.subtitle'), price: t('courses.womenSolo.price'), dates: courseDates(t, 'womenSolo'), duration: t('courses.womenSolo.duration'),
       description: t('courses.womenSolo.description'),
       features: [t('courses.womenSolo.feature1'), t('courses.womenSolo.feature2'), t('courses.womenSolo.feature3'), t('courses.womenSolo.feature4'), t('courses.womenSolo.feature5'), t('courses.womenSolo.feature6')],
       gradient: "from-rose-400 to-pink-500", image: courseImgs.womenSoloImage || "/harbor-maneuvers-new.webp", imageAlt: t('courses.womenSolo.imageAlt'), badge: t('courses.womenSolo.badge'),
@@ -327,17 +336,17 @@ const CoursesSection = () => {
       learnTitle: t('courses.womenSolo.learnTitle'),
       learnContent: [t('courses.womenSolo.learn1'), t('courses.womenSolo.learn2'), t('courses.womenSolo.learn3'), t('courses.womenSolo.learn4'), t('courses.womenSolo.learn5'), t('courses.womenSolo.learn6'), t('courses.womenSolo.learn7'), t('courses.womenSolo.learn8'), t('courses.womenSolo.learn9'), t('courses.womenSolo.learn10'), t('courses.womenSolo.learn11'), t('courses.womenSolo.learn12')],
       anchor: "kurs-ona",
-      preselectDate: "frauenkurs-2026-10-03", preselectPackage: "frauenkurs",
+      preselectDate: courseDates(t, 'womenSolo')[0] ? dateValue('womenSolo', courseDates(t, 'womenSolo')[0]) : undefined, preselectPackage: "frauenkurs",
     },
     {
-      id: 2, title: t('courses.harbor.title'), subtitle: t('courses.harbor.subtitle'), price: t('courses.harbor.price'), dates: t('courses.harbor.dates').split(',').map(s => s.trim()), duration: t('courses.harbor.duration'),
+      id: 2, title: t('courses.harbor.title'), subtitle: t('courses.harbor.subtitle'), price: t('courses.harbor.price'), dates: courseDates(t, 'harbor'), duration: t('courses.harbor.duration'),
       description: t('courses.harbor.description'),
       features: [t('courses.harbor.feature1'), t('courses.harbor.feature2'), t('courses.harbor.feature3'), t('courses.harbor.feature4'), t('courses.harbor.feature5'), t('courses.harbor.feature6')],
       gradient: "from-teal-400 to-cyan-500", image: "/marina-docking_resized.webp", badge: t('courses.harbor.uniqueBadge'),
       learnTitle: t('courses.harbor.learnTitle'),
       learnContent: [t('courses.harbor.learn1'), t('courses.harbor.learn2'), t('courses.harbor.learn3'), t('courses.harbor.learn4'), t('courses.harbor.learn5'), t('courses.harbor.learn6'), t('courses.harbor.learn7'), t('courses.harbor.learn8')],
       fearsBefore: [t('courses.harbor.fear1'), t('courses.harbor.fear2'), t('courses.harbor.fear3'), t('courses.harbor.fear4'), t('courses.harbor.fear5'), t('courses.harbor.fear6'), t('courses.harbor.fear7')],
-      preselectDate: "hafenmanoever-2027-05-16", preselectPackage: "hafenmanoever",
+      preselectDate: courseDates(t, 'harbor')[0] ? dateValue('harbor', courseDates(t, 'harbor')[0]) : undefined, preselectPackage: "hafenmanoever",
     }
   ];
 
@@ -792,9 +801,12 @@ const FAQSection = () => {
 // BOOKING FORM
 // ============================================
 const BookingFormSection = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [formData, setFormData] = useState({ firstName: "", countryCode: "+49", phone: "", email: "", preferredDate: "", package: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
+  const dateOptions = (['captain', 'womenSolo', 'harbor'] as CourseKey[]).flatMap((c) =>
+    courseDates(t, c).map((d) => ({ value: dateValue(c, d), label: `${t(`courses.${c}.title`)}: ${d}`, k: dateSortKey(d) }))
+  ).sort((a, b) => a.k - b.k);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -805,7 +817,35 @@ const BookingFormSection = () => {
     return () => window.removeEventListener("pontarea:preselect", handler);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); console.log("Form submitted:", formData); setSubmitted(true); setTimeout(() => setSubmitted(false), 3000); };
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (sending) return;
+    setSending(true); setSendError(false);
+    const dateLabel = formData.preferredDate === "flexibel" ? t('contact.dateFlexibel') : (dateOptions.find((o) => o.value === formData.preferredDate)?.label || "");
+    const courseLabel = formData.package === "kapitaenkurs" ? t('contact.courseKapitan') : formData.package === "frauenkurs" ? t('contact.courseFrauen') : formData.package === "hafenmanoever" ? t('contact.courseHafen') : formData.package === "unsure" ? t('contact.courseUnsure') : "";
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.firstName, phone: `${formData.countryCode} ${formData.phone}`.trim(), email: formData.email,
+          date: dateLabel, course: courseLabel, message: formData.message, lang: language,
+          website: (e.currentTarget as HTMLFormElement).elements.namedItem("website") ? ((e.currentTarget as HTMLFormElement).elements.namedItem("website") as HTMLInputElement).value : "",
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) throw new Error(json.reason || "failed");
+      setSubmitted(true);
+      setFormData({ firstName: "", countryCode: "+49", phone: "", email: "", preferredDate: "", package: "", message: "" });
+      setTimeout(() => setSubmitted(false), 8000);
+    } catch {
+      setSendError(true);
+    } finally {
+      setSending(false);
+    }
+  };
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => { const { name, value } = e.target; setFormData((prev) => ({ ...prev, [name]: value })); };
 
   return (
@@ -821,6 +861,8 @@ const BookingFormSection = () => {
           <div className="lg:col-span-2">
             <form onSubmit={handleSubmit} className="bg-white border-2 border-sky-200 rounded-2xl p-8 shadow-lg">
               {submitted && <div className="mb-6 p-4 bg-green-100 border border-green-400 text-green-800 rounded-lg">{t('contact.success')}</div>}
+              {sendError && <div className="mb-6 p-4 bg-red-100 border border-red-400 text-red-800 rounded-lg">{t('contact.error')}</div>}
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
               <div className="space-y-6">
                 <div><Label htmlFor="firstName" className="text-gray-800 font-semibold mb-2 block">{t('contact.name')} *</Label><Input id="firstName" name="firstName" value={formData.firstName} onChange={handleChange} required placeholder={t('contact.namePlaceholder')} className="border-sky-300 focus:border-sky-500 focus:ring-sky-500" /></div>
                 <div>
@@ -841,10 +883,7 @@ const BookingFormSection = () => {
                   <Select value={formData.preferredDate} onValueChange={(val) => setFormData(prev => ({ ...prev, preferredDate: val }))}>
                     <SelectTrigger className="border-sky-300"><SelectValue placeholder={t('contact.datePlaceholder')} /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="kapitaenkurs-2026-09-19">{t('contact.dateKapitan1')}</SelectItem>
-                      <SelectItem value="frauenkurs-2026-10-03">{t('contact.dateHafen1')}</SelectItem>
-                      <SelectItem value="kapitaenkurs-2027-05-08">{t('contact.dateKapitan2')}</SelectItem>
-                      <SelectItem value="hafenmanoever-2027-05-16">{t('contact.dateHafen2')}</SelectItem>
+                      {dateOptions.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
                       <SelectItem value="flexibel">{t('contact.dateFlexibel')}</SelectItem>
                     </SelectContent>
                   </Select>
@@ -862,7 +901,7 @@ const BookingFormSection = () => {
                   </Select>
                 </div>
                 <div><Label htmlFor="message" className="text-gray-800 font-semibold mb-2 block">{t('contact.message')}</Label><Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder={t('contact.messagePlaceholder')} rows={4} className="border-sky-300" /></div>
-                <Button type="submit" className="w-full h-12 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-semibold text-lg rounded-lg hover:shadow-lg transition-all">{t('contact.submit')}</Button>
+                <Button type="submit" disabled={sending} className="w-full h-12 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-semibold text-lg rounded-lg hover:shadow-lg transition-all disabled:opacity-70">{sending ? t('contact.sending') : t('contact.submit')}</Button>
                 <p className="text-center text-gray-600 text-sm">{t('hero.answerTime')}</p>
               </div>
             </form>

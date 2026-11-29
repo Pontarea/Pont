@@ -380,7 +380,9 @@
     "bogdanDesc": "Bogdan Zambrovskij ist dein Ansprechpartner für alle Fragen zu deinem Kurs, zur Vorbereitung und zum Leben an Bord.",
     "coursesOnSite": "Kurse vor Ort:",
     "bogdanOnSite": "Bogdan empfängt dich persönlich vor Ort und kümmert sich um alles während deines Kurses.",
-    "courseFrauen": "Sie legt selbst an (Frauenkurs)"
+    "courseFrauen": "Sie legt selbst an (Frauenkurs)",
+    "sending": "Wird gesendet…",
+    "error": "Senden fehlgeschlagen. Bitte versuchen Sie es erneut oder rufen Sie uns an / schreiben Sie per WhatsApp."
   },
   "contactMethods": {
     "title": "Oder schreib uns direkt",

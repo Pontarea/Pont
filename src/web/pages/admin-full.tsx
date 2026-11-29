@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import AdminLogin from "./admin-login";
 import deTranslations from "../locales/de.json";
 import ruTranslations from "../locales/ru.json";
+import { refreshSiteData, publishSiteData } from "../lib/siteContent";
 
 // ────────────────────────────────────────────────────────────
 //  Auth helpers
@@ -78,6 +79,21 @@ function loadTranslations(lang: Lang): Record<string, any> {
 function saveTranslations(lang: Lang, translations: Record<string, any>) {
   localStorage.setItem(`translations_${lang}`, JSON.stringify(translations));
   window.dispatchEvent(new StorageEvent("storage", { key: `translations_${lang}` }));
+}
+
+// Nur die vom Basis-Text abweichenden Werte speichern (kleiner, und Code-Updates der Texte bleiben wirksam)
+function diffFromBase(base: Record<string, any>, edited: Record<string, any>): Record<string, any> {
+  const out: Record<string, any> = {};
+  for (const k of Object.keys(edited)) {
+    const e = edited[k]; const b = base?.[k];
+    if (e !== null && typeof e === "object" && !Array.isArray(e)) {
+      const d = diffFromBase(b && typeof b === "object" ? b : {}, e);
+      if (Object.keys(d).length) out[k] = d;
+    } else if (e !== b) {
+      out[k] = e;
+    }
+  }
+  return out;
 }
 
 function setNested(obj: Record<string, any>, path: string, value: string): Record<string, any> {
@@ -216,7 +232,7 @@ const TAB_KEYS: Record<TabId, string[]> = {
   coaches_final: ["coaches.final.title","coaches.final.text","coaches.final.button","coaches.final.secondary","coaches.alt.hero","coaches.alt.sailing","coaches.alt.yacht","coaches.alt.logistics","coaches.alt.onboard1","coaches.alt.onboard2","coaches.alt.onboard3"],
   faq: ["faq.title","faq.subtitle","faq.moreQuestions","faq.contactText","faq.callButton","faq.emailButton","faq.q1","faq.a1","faq.q2","faq.a2","faq.q3","faq.a3","faq.q4","faq.a4","faq.q5","faq.a5","faq.q6","faq.a6","faq.q7","faq.a7","faq.q8","faq.a8","faq.q9","faq.a9","faq.q10","faq.a10"],
   testimonials: ["testimonials.title","testimonials.trainerTitle","testimonials.pontareaTitle","testimonials.viewAll","testimonials.review1","testimonials.review2","testimonials.review3","testimonials.review4","testimonials.review5","testimonials.review6"],
-  contact: ["contact.title","contact.subtitle","contact.name","contact.phone","contact.email","contact.date","contact.course","contact.message","contact.submit","contact.success","contact.countryCode","contact.phoneNumber","contact.phonePlaceholder","contact.namePlaceholder","contact.emailPlaceholder","contact.datePlaceholder","contact.coursePlaceholder","contact.messagePlaceholder","contact.dateKapitan1","contact.dateHafen1","contact.dateKapitan2","contact.dateHafen2","contact.dateFlexibel","contact.courseKapitan","contact.courseHafen","contact.courseUnsure","contact.whatsappTitle","contact.whatsappDesc","contact.whatsappButton","contact.phoneTitle","contact.phoneDesc","contact.emailTitle","contact.emailDesc","contact.emailButton","contact.trustTitle","contact.trustDesc","contact.bogdanTitle","contact.bogdanDesc","contact.coursesOnSite","contact.bogdanOnSite"],
+  contact: ["contact.title","contact.subtitle","contact.name","contact.phone","contact.email","contact.date","contact.course","contact.message","contact.submit","contact.sending","contact.success","contact.error","contact.countryCode","contact.phoneNumber","contact.phonePlaceholder","contact.namePlaceholder","contact.emailPlaceholder","contact.datePlaceholder","contact.coursePlaceholder","contact.messagePlaceholder","contact.dateFlexibel","contact.courseKapitan","contact.courseFrauen","contact.courseHafen","contact.courseUnsure","contact.whatsappTitle","contact.whatsappDesc","contact.whatsappButton","contact.phoneTitle","contact.phoneDesc","contact.emailTitle","contact.emailDesc","contact.emailButton","contact.trustTitle","contact.trustDesc","contact.bogdanTitle","contact.bogdanDesc","contact.coursesOnSite","contact.bogdanOnSite"],
   footer: ["footer.company","footer.address","footer.email","footer.phone","footer.rights","footer.impressum","footer.datenschutz","footer.agb","footer.coursesOnSite","footer.description","footer.navTitle","footer.contactTitle","footer.legalTitle","footer.marinaName","footer.marinaCity"],
 };
 
@@ -283,6 +299,8 @@ const AdminFullPage = () => {
   const [activeTab, setActiveTab] = useState<TabId>("hero");
   const [editLang, setEditLang] = useState<Lang>("de");
   const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
 
   const [translationsDE, setTranslationsDE] = useState<Record<string, any>>(() => loadTranslations("de"));
   const [translationsRU, setTranslationsRU] = useState<Record<string, any>>(() => loadTranslations("ru"));
@@ -300,6 +318,21 @@ const AdminFullPage = () => {
       (editLang === "de" ? setContentDE : setContentRU)(prev => setNested(prev, path, value)),
     [editLang]
   );
+
+  // Aktuellen Stand vom Server laden, sobald eingeloggt (hat Vorrang vor lokalen Entwürfen)
+  useEffect(() => {
+    if (authState !== "authenticated") return;
+    let cancelled = false;
+    refreshSiteData().then(d => {
+      if (cancelled || !d) return;
+      if (d.translations?.de) setTranslationsDE(deepMerge(BASE_TRANSLATIONS.de, d.translations.de));
+      if (d.translations?.ru) setTranslationsRU(deepMerge(BASE_TRANSLATIONS.ru, d.translations.ru));
+      if (d.content?.de) setContentDE({ ...getDefaultPontareaContent(), ...d.content.de });
+      if (d.content?.ru) setContentRU({ ...getDefaultPontareaContent(), ...d.content.ru });
+      if (d.configured === false) setSaveError("⚠️ Speicher (Vercel Blob) ist noch nicht eingerichtet – Änderungen können nicht veröffentlicht werden.");
+    });
+    return () => { cancelled = true; };
+  }, [authState]);
 
   useEffect(() => {
     const token = getStoredToken();
@@ -336,13 +369,39 @@ const AdminFullPage = () => {
 
 
 
-  const handleSave = () => {
-    saveTranslations("de", translationsDE);
-    saveTranslations("ru", translationsRU);
-    savePontareaContent("de", contentDE);
-    savePontareaContent("ru", contentRU);
-    setSaved(true);
-    setTimeout(() => setSaved(false), 3000);
+  const handleSave = async () => {
+    if (saving) return;
+    setSaving(true);
+    setSaveError("");
+    // Lokale Kopie als Backup
+    try {
+      saveTranslations("de", translationsDE);
+      saveTranslations("ru", translationsRU);
+      savePontareaContent("de", contentDE);
+      savePontareaContent("ru", contentRU);
+    } catch {}
+    const token = getStoredToken() || "";
+    const result = await publishSiteData(token, {
+      translations: { de: diffFromBase(BASE_TRANSLATIONS.de, translationsDE), ru: diffFromBase(BASE_TRANSLATIONS.ru, translationsRU) },
+      content: { de: contentDE, ru: contentRU },
+    });
+    setSaving(false);
+    if (result.ok) {
+      setSaved(true);
+      setTimeout(() => setSaved(false), 3000);
+      return;
+    }
+    if (result.reason === "unauthorized") {
+      clearToken();
+      setAuthState("login");
+      return;
+    }
+    const msgs: Record<string, string> = {
+      storage_not_configured: "⚠️ Speicher nicht eingerichtet: In Vercel einen Blob-Store erstellen und mit dem Projekt verbinden (BLOB_READ_WRITE_TOKEN), dann neu deployen.",
+      network: "⚠️ Keine Verbindung zum Server. Bitte erneut versuchen.",
+      too_large: "⚠️ Inhalt zu groß.",
+    };
+    setSaveError(msgs[result.reason] || `⚠️ Speichern fehlgeschlagen (${result.reason}). Änderungen sind NICHT veröffentlicht.`);
   };
 
   const handleReset = () => {
@@ -406,7 +465,7 @@ const AdminFullPage = () => {
               <button onClick={() => setEditLang("ru")} className={`px-3 py-1.5 text-sm font-semibold transition-colors ${editLang==="ru"?"bg-blue-600 text-white":"bg-white/5 text-white/60 hover:bg-white/10"}`}>🇷🇺 RU</button>
             </div>
             <Button onClick={handleSave} className={`transition-all ${saved?"bg-green-600 hover:bg-green-700":"bg-blue-600 hover:bg-blue-700"} text-white`}>
-              {saved ? "✅ Gespeichert!" : "💾 Speichern"}
+              {saving ? "⏳ Speichere…" : saved ? "✅ Veröffentlicht!" : "💾 Speichern"}
             </Button>
             <Button onClick={() => window.location.href="/"} variant="ghost" className="text-white/60 hover:text-white hidden sm:flex">← Website</Button>
             <Button onClick={handleReset} variant="ghost" className="text-red-400 hover:text-red-300" title="Zurücksetzen">🔄</Button>
@@ -418,9 +477,15 @@ const AdminFullPage = () => {
       <div className="bg-blue-900/40 border-b border-blue-700/30 px-4 py-2 text-center">
         <p className="text-blue-300 text-xs">
           Bearbeite Texte für <strong className="text-white">{editLang==="de"?"🇩🇪 Deutsch":"🇷🇺 Russisch"}</strong>.{" "}
-          Klicke <strong>Speichern</strong> damit die Änderungen sofort sichtbar sind.
+          Klicke <strong>Speichern</strong> – die Änderungen werden auf dem Server veröffentlicht und sind für alle Besucher sichtbar.
         </p>
       </div>
+
+      {saveError && (
+        <div className="bg-red-900/50 border-b border-red-700/50 px-4 py-2 text-center">
+          <p className="text-red-200 text-xs">{saveError}</p>
+        </div>
+      )}
 
       <div className="max-w-7xl mx-auto flex min-h-[calc(100vh-8rem)]">
         <aside className="w-52 shrink-0 border-r border-white/10 bg-black/20 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto hidden lg:block">
@@ -461,9 +526,9 @@ const AdminFullPage = () => {
             </div>
             <div className="mt-8 pt-6 border-t border-white/10">
               <Button onClick={handleSave} className={`w-full py-3 text-base font-semibold transition-all ${saved?"bg-green-600 hover:bg-green-700":"bg-blue-600 hover:bg-blue-700"}`}>
-                {saved ? "✅ Änderungen gespeichert!" : "💾 Änderungen speichern"}
+                {saving ? "⏳ Speichere…" : saved ? "✅ Veröffentlicht!" : "💾 Änderungen speichern"}
               </Button>
-              <p className="text-center text-white/30 text-xs mt-2">Speichert ALLE Abschnitte beider Sprachen auf einmal</p>
+              <p className="text-center text-white/30 text-xs mt-2">Veröffentlicht ALLE Abschnitte beider Sprachen auf einmal</p>
             </div>
           </div>
         </main>

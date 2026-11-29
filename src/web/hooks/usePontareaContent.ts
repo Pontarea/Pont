@@ -1,4 +1,5 @@
 import { useLanguage } from '../contexts/LanguageContext';
+import { useSiteData } from '../lib/siteContent';
 
 /**
  * Bildpfade root-relativ machen ("./bild.webp" -> "/bild.webp").
@@ -24,6 +25,7 @@ function toRootPaths<T>(value: T): T {
 
 export const usePontareaContent = () => {
   const { language, t } = useLanguage();
+  const siteData = useSiteData();
   
   const defaultContent = {
     hero: {
@@ -225,17 +227,10 @@ export const usePontareaContent = () => {
     }
   };
 
-  if (typeof window !== "undefined") {
-    const saved = localStorage.getItem(`pontareaContent_${language}`);
-    if (saved) {
-      try {
-        return toRootPaths({ ...defaultContent, ...JSON.parse(saved) });
-      } catch (e) {
-        console.error("Error parsing saved content:", e);
-        return toRootPaths(defaultContent);
-      }
-    }
+  const saved = siteData.content?.[language];
+  if (saved && typeof saved === "object") {
+    return toRootPaths({ ...defaultContent, ...saved });
   }
-  
+
   return toRootPaths(defaultContent);
 };

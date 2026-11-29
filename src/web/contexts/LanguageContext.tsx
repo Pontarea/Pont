@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import deTranslations from '../locales/de.json';
 import ruTranslations from '../locales/ru.json';
+import { useSiteData, startSiteDataSync } from '../lib/siteContent';
 
 type Language = 'de' | 'ru';
 
@@ -38,17 +39,6 @@ function deepMerge(base: Record<string, any>, override: Record<string, any>): Re
   return result;
 }
 
-function loadOverrides(lang: Language): Record<string, any> | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const saved = localStorage.getItem(`translations_${lang}`);
-    if (saved) return JSON.parse(saved);
-  } catch (e) {
-    console.error('Error loading translation overrides:', e);
-  }
-  return null;
-}
-
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window !== 'undefined') {
@@ -60,28 +50,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     return 'de';
   });
 
-  const [overrides, setOverrides] = useState<Record<Language, Record<string, any> | null>>(() => {
-    return {
-      de: loadOverrides('de'),
-      ru: loadOverrides('ru'),
-    };
-  });
+  // Контент с сервера (общий для всех посетителей) — переопределяет базовые переводы
+  const siteData = useSiteData();
+  const overrides: Record<Language, Record<string, any> | null> = {
+    de: siteData.translations?.de ?? null,
+    ru: siteData.translations?.ru ?? null,
+  };
 
-  // Listen for storage events (including same-tab dispatched events from admin)
   useEffect(() => {
-    const handler = (e: StorageEvent) => {
-      if (e.key === 'translations_de') {
-        try {
-          setOverrides(prev => ({ ...prev, de: e.newValue ? JSON.parse(e.newValue) : null }));
-        } catch {}
-      } else if (e.key === 'translations_ru') {
-        try {
-          setOverrides(prev => ({ ...prev, ru: e.newValue ? JSON.parse(e.newValue) : null }));
-        } catch {}
-      }
-    };
-    window.addEventListener('storage', handler);
-    return () => window.removeEventListener('storage', handler);
+    startSiteDataSync();
   }, []);
 
   const setLanguage = (lang: Language) => {
@@ -91,12 +68,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const setTranslationOverride = (lang: Language, translations: Record<string, any>) => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(`translations_${lang}`, JSON.stringify(translations));
-    }
-    setOverrides(prev => ({ ...prev, [lang]: translations }));
-  };
+  // Оставлено для совместимости; публикация идёт через админку (/api/content)
+  const setTranslationOverride = (_lang: Language, _translations: Record<string, any>) => {};
 
   const getTranslations = (lang?: Language): Record<string, any> => {
     const l = lang || language;

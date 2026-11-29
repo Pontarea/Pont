@@ -35,10 +35,11 @@ const AdminLogin = ({ onSuccess }: { onSuccess: (token: string) => void }) => {
       const data = await res.json() as any;
       if (data.valid) {
         // Token speichern und einloggen
-        localStorage.setItem("pontarea_admin_token", token);
+        const finalToken: string = data.session || token;
+        localStorage.setItem("pontarea_admin_token", finalToken);
         // Token aus URL entfernen (Sicherheit)
         window.history.replaceState({}, "", "/admin");
-        onSuccess(token);
+        onSuccess(finalToken);
       } else {
         const msg =
           data.reason === "expired"
