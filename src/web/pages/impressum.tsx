@@ -40,8 +40,8 @@ const ImpressumPage = () => {
             <div className="text-gray-700 leading-relaxed space-y-1">
               <p className="font-semibold text-lg">{t('impressum.section1Name')}</p>
               <p>{t('impressum.section1Job')}</p>
-              <p>Konstanzer Str. 46</p>
-              <p>80809 München</p>
+              <p>Riegrova 1756/51</p>
+              <p>370 01 České Budějovice, {t('impressum.country')}</p>
             </div>
           </div>
 
@@ -57,7 +57,7 @@ const ImpressumPage = () => {
             <h2 className="text-3xl font-bold text-gray-800 mb-6">{t('impressum.section3Title')}</h2>
             <div className="text-gray-700 leading-relaxed">
               <p>{t('impressum.section3Text')}</p>
-              <p className="font-semibold mt-2">148/216/12285</p>
+              <p className="font-semibold mt-2">IČO 19295421</p>
             </div>
           </div>
 
@@ -71,9 +71,7 @@ const ImpressumPage = () => {
           <div className="bg-white/80 backdrop-blur-xl border-2 border-sky-200 rounded-3xl p-8 lg:p-10 shadow-lg hover:shadow-xl transition-all">
             <h2 className="text-3xl font-bold text-gray-800 mb-6">{t('impressum.section5Title')}</h2>
             <div className="text-gray-700 leading-relaxed space-y-3">
-              <p>{t('impressum.section5Para1')} <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-sky-600 hover:underline">https://ec.europa.eu/consumers/odr</a>.</p>
               <p>{t('impressum.section5Para2')}</p>
-              <p>{t('impressum.section5Para3')}</p>
             </div>
           </div>
 

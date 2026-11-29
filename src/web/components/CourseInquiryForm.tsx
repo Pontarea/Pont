@@ -79,9 +79,12 @@ export function CourseInquiryForm() {
       <label className="block font-semibold">{t('contact.email')} *<input className={inputClass} name="email" type="email" autoComplete="email" maxLength={160} required value={form.email} onChange={e => update('email', e.target.value)} placeholder={t('contact.emailPlaceholder')} /></label>
       <label className="block font-semibold">{t('contact.phone')}<input className={inputClass} name="phone" type="tel" autoComplete="tel" maxLength={40} value={form.phone} onChange={e => update('phone', e.target.value)} /></label>
       <label className="block font-semibold">{t('contact.message')}<textarea className={inputClass} name="message" rows={4} maxLength={4000} value={form.message} onChange={e => update('message', e.target.value)} /></label>
+      <div className="space-y-2 text-sm text-gray-700">
+        <p>{t('contact.organizer')}</p>
+        <p>{t('contact.nonbinding')}</p>
+        <p>{t('contact.privacyText')} <a className="text-sky-700 underline" href="/datenschutz" target="_blank" rel="noreferrer">{t('contact.privacy')}</a></p>
+      </div>
       <button type="submit" className="w-full rounded-lg bg-sky-600 px-4 py-3 text-white font-semibold disabled:opacity-60">{t(status === 'sending' ? 'contact.sending' : 'contact.submit')}</button>
     </fieldset>
-    <p className="mt-4 text-sm text-gray-700">{t('contact.nonbinding')}</p>
-    <p className="mt-4 text-sm text-gray-600">{t('contact.privacyText')} <a className="text-sky-700 underline" href="/datenschutz" target="_blank" rel="noreferrer">{t('contact.privacy')}</a></p>
   </form>;
 }

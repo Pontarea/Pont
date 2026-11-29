@@ -158,7 +158,7 @@ export const AGBPageStyled = () => {
       <SectionCard title={t('agb.section13Title')} icon={t('agb.section13Icon')}>
         <p className="text-gray-700 leading-relaxed">
           {t('agb.section13Text')}<br />
-          <strong>Pontarea – Bogdan Zambrovskij</strong><br />
+          <strong>Pontarea · CMT EXPERT SERVIS s.r.o.</strong><br />
           E-Mail:{" "}
           <a href="mailto:info@pontarea.de" className="text-sky-600 hover:underline">info@pontarea.de</a><br />
           Telefon:{" "}
@@ -181,9 +181,9 @@ export const DatenschutzPageStyled = () => {
       icon: "👤",
       content: (
         <div className="text-gray-700 space-y-1">
-          <p className="font-semibold">Bogdan Zambrovskij</p>
-          <p>Pontarea – Segelkurse</p>
-          <p>Konstanzer Str. 46, 80809 München</p>
+          <p className="font-semibold">CMT EXPERT SERVIS s.r.o.</p>
+          <p>Pontarea – Segelkurse · IČO 19295421</p>
+          <p>Riegrova 1756/51, 370 01 České Budějovice, Tschechische Republik</p>
           <p className="mt-3">
             <strong>E-Mail:</strong>{" "}
             <a href="mailto:info@pontarea.de" className="text-sky-600 hover:underline">info@pontarea.de</a>
@@ -259,16 +259,17 @@ export const DatenschutzPageStyled = () => {
       icon: "🔗",
       content: (
         <div className="text-gray-700 space-y-3">
-          <p>Ihre Daten werden grundsätzlich nicht an Dritte weitergegeben, außer:</p>
+          <p>Je nach Anfrage und Buchung erhalten folgende Stellen die für ihre Aufgabe erforderlichen Daten:</p>
           <ul className="list-disc list-inside space-y-2">
             <li><strong>Kroatisches Ministerium für Seefahrt (MMPI):</strong> Name, Geburtsdatum, Nationalität – zur Prüfungsanmeldung (Sportbootführerschein B). Dies ist gesetzlich vorgeschrieben.</li>
             <li><strong>Marina Dalmacija (Sukošan, Kroatien):</strong> Name – für die Liegeplatzbuchung während des Kurses.</li>
+            <li><strong>DocuSign:</strong> Kontakt- und Signaturdaten bei elektronischer Unterzeichnung.</li>
             <li><strong>Zahlungsdienstleister:</strong> Zahlungsdaten – ausschließlich zur Zahlungsabwicklung, gemäß deren eigenen Datenschutzbestimmungen.</li>
           </ul>
           <p>Eine Weitergabe zu Werbezwecken findet nicht statt.</p>
           <p>{language === 'ru'
-            ? 'Заявки курсов отправляются организатору по электронной почте через Resend. Текущий обработчик формы не сохраняет заявки в отдельной базе данных сайта. В предпросмотре ветки тестовые заявки не отправляются по электронной почте.'
-            : 'Kursanfragen werden über Resend per E-Mail an den Organisator zugestellt. Der aktuelle Formular-Handler speichert die Anfragen nicht in einer separaten Datenbank der Website. In der Branch-Vorschau werden Testanfragen nicht per E-Mail versendet.'}</p>
+            ? 'Компания CMT EXPERT SERVIS s.r.o. получает заявки на курсы по электронной почте через Resend.'
+            : 'Kursanfragen werden über den E-Mail-Dienst Resend an die CMT EXPERT SERVIS s.r.o. zugestellt.'}</p>
         </div>
       ),
     },
@@ -280,7 +281,7 @@ export const DatenschutzPageStyled = () => {
           <p>Personenbezogene Daten werden nur so lange gespeichert, wie es für die genannten Zwecke erforderlich ist:</p>
           <ul className="list-disc list-inside space-y-1">
             <li>Anfragen ohne Buchung: bis zu 6 Monate nach Abschluss der Kommunikation</li>
-            <li>Buchungs- und Vertragsdaten: 10 Jahre (gesetzliche Aufbewahrungspflicht nach HGB/AO)</li>
+            <li>Buchungs- und Vertragsdaten: für die Vertragsabwicklung und anschließend, soweit erforderlich, bis zum Ende der einschlägigen gesetzlichen Aufbewahrungsfristen oder zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</li>
             <li>Prüfungsunterlagen: gemäß den Vorgaben der kroatischen Behörden</li>
           </ul>
         </div>
@@ -311,7 +312,7 @@ export const DatenschutzPageStyled = () => {
             <li><strong>Art. 21 DSGVO</strong> – Widerspruchsrecht gegen die Verarbeitung</li>
             <li><strong>Art. 77 DSGVO</strong> – Beschwerderecht bei einer Aufsichtsbehörde</li>
           </ul>
-          <p className="mt-3">Zuständige Aufsichtsbehörde: <strong>Bayerisches Landesamt für Datenschutzaufsicht (BayLDA)</strong>, Promenade 18, 91522 Ansbach.</p>
+          <p className="mt-3">Sie können sich beispielsweise an die Aufsichtsbehörde Ihres Aufenthaltsorts oder an die tschechische Datenschutzbehörde <a href="https://uoou.gov.cz/kontakt" className="text-sky-600 hover:underline">Úřad pro ochranu osobních údajů (ÚOOÚ)</a> wenden.</p>
         </div>
       ),
     },
@@ -330,10 +331,10 @@ export const DatenschutzPageStyled = () => {
       content: (
         <div className="text-gray-700 space-y-1">
           <p>Bei Fragen zum Datenschutz wenden Sie sich direkt an:</p>
-          <p className="mt-2"><strong>Pontarea – Bogdan Zambrovskij</strong></p>
+          <p className="mt-2"><strong>CMT EXPERT SERVIS s.r.o. · Pontarea</strong></p>
           <p>E-Mail: <a href="mailto:info@pontarea.de" className="text-sky-600 hover:underline">info@pontarea.de</a></p>
           <p>Telefon: <a href="tel:+491764443667" className="text-sky-600 hover:underline">+49 176 44437667</a></p>
-          <p className="mt-4 text-sm text-gray-500"><strong>Stand:</strong> März 2026</p>
+          <p className="mt-4 text-sm text-gray-500"><strong>Stand:</strong> November 2026</p>
         </div>
       ),
     },
