@@ -78,7 +78,7 @@ export const usePontareaContent = () => {
       title: "Hafenmanöver",
       subtitle: "Anlege & Manöver-Training",
       price: "€1.600",
-      dates: ["16.05.2027"],
+      dates: ["15.05.2027"],
       duration: "7 Tage",
       description: "Einzigartiger Kurs, der NUR auf Hafenmanöver fokussiert - das Schwerste beim Segeln! Training im Hafen und nahegelegenen Lagunen. Der Ablauf wird flexibel an das Tempo der Gruppe angepasst und gemeinsam mit dem Team entschieden.",
       image: "./harbor-maneuvers-new.webp",

@@ -28,7 +28,7 @@ describe('DE/RU course inquiry', () => {
   for (const lang of ['de', 'ru'] as const) {
     it(`${lang}: all three cards select the correct course/date and accept optional phone`, async () => {
       const fetch = mockFetch(true); vi.stubGlobal('fetch', fetch); renderForm(lang);
-      for (const [pkg, date] of [['kapitaenkurs','kapitaenkurs-08.05.2027'],['hafenmanoever','hafenmanoever-17.05.2027'],['frauenkurs','flexibel']]) {
+      for (const [pkg, date] of [['kapitaenkurs','kapitaenkurs-08.05.2027'],['hafenmanoever','hafenmanoever-15.05.2027'],['frauenkurs','flexibel']]) {
         act(() => window.dispatchEvent(new CustomEvent('pontarea:preselect', { detail: { pkg, date } })));
         await waitFor(() => expect((document.querySelector('[name="courseId"]') as HTMLSelectElement).value).toBe(pkg));
         expect((document.querySelector('[name="dateId"]') as HTMLSelectElement).value).toBe(date);
@@ -60,7 +60,7 @@ describe('DE/RU course inquiry', () => {
     window.history.replaceState({}, '', '/ru?course=hafenmanoever#kontakt');
     vi.stubGlobal('fetch', mockFetch(true)); renderForm('ru');
     expect((document.querySelector('[name="courseId"]') as HTMLSelectElement).value).toBe('hafenmanoever');
-    fireEvent.change(document.querySelector('[name="dateId"]')!, { target: { value: 'hafenmanoever-17.05.2027' } });
+    fireEvent.change(document.querySelector('[name="dateId"]')!, { target: { value: 'hafenmanoever-15.05.2027' } });
     fireEvent.change(document.querySelector('[name="courseId"]')!, { target: { value: 'frauenkurs' } });
     expect((document.querySelector('[name="dateId"]') as HTMLSelectElement).value).toBe('flexibel');
     expect((document.querySelector('[name="email"]') as HTMLInputElement).required).toBe(true);
@@ -94,7 +94,7 @@ describe('real delivery handler with mocked Resend', () => {
   const req = (body: object) => ({ method: 'POST', headers: { 'x-forwarded-for': `test-${++ip}` }, body }) as any;
   it('rejects missing e-mail, invalid participant count and mismatched course/date without sending', async () => {
     const fetch = vi.fn(); vi.stubGlobal('fetch', fetch);
-    for (const body of [{ ...valid, email: '' }, { ...valid, participants: 7 }, { ...valid, dateId: 'hafenmanoever-17.05.2027' }, { ...valid, courseId: '' }]) {
+    for (const body of [{ ...valid, email: '' }, { ...valid, participants: 7 }, { ...valid, dateId: 'hafenmanoever-15.05.2027' }, { ...valid, courseId: '' }]) {
       const res = response(); await handler(req(body), res); expect(res.code).toBe(400);
     }
     expect(fetch).not.toHaveBeenCalled();
@@ -126,7 +126,7 @@ describe('real delivery handler with mocked Resend', () => {
     const read = response(); await contentHandler({ method: 'GET' } as any, read);
     expect(read.body).toEqual({ configured: true, preview: true });
     expect(previewContent.translations.ru.courses.womenSolo.title).toBe('Я швартуюсь сама');
-    expect(previewContent.translations.de.courses.harbor.dates).toBe('17.05.2027');
+    expect(previewContent.translations.de.courses.harbor.dates).toBe('15.05.2027');
     const write = response(); await contentHandler({ method: 'POST', body: {} } as any, write);
     expect(write.code).toBe(403); expect(fetch).not.toHaveBeenCalled();
   });
