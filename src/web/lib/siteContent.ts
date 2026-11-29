@@ -12,7 +12,7 @@ export type SiteData = {
   configured?: boolean;
 };
 
-const CACHE_KEY = "pontarea_site_cache_v1";
+const CACHE_KEY = import.meta.env.PONTAREA_PREVIEW ? 'pontarea_courses_2027_preview' : 'pontarea_site_cache_v1';
 
 function readCache(): SiteData {
   if (typeof window === "undefined") return {};

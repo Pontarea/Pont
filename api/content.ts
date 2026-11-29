@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { put, list } from '@vercel/blob';
+import { previewContent } from '../preview/content';
 
 const BLOB_PATH = 'site/content.json';
 const MAX_BYTES = 600_000;
@@ -26,6 +27,12 @@ async function verifyToken(token: string, secret: string): Promise<boolean> {
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
+
+  // Branch previews use an isolated, reviewed snapshot. Never write production CMS.
+  if (process.env.VERCEL_ENV === 'preview') {
+    if (req.method === 'GET') return res.status(200).json(previewContent);
+    return res.status(403).json({ ok: false, reason: 'preview_read_only' });
+  }
 
   // Neue Blob-Stores nutzen OIDC (BLOB_STORE_ID); ältere den langen Token.
   const blobConfigured = !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);

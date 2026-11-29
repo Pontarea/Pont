@@ -1,0 +1,220 @@
+{
+  "translations": {
+    "de": {
+      "courses": {
+        "location": "Treffpunkt: Marina Dalmacija, Sukošan, Kroatien. Abweichende Termine ab Šibenik: genaue Basismarina im Angebot.",
+        "captain": {
+          "title": "Kapitänkurs B",
+          "dates": "08.05.2027",
+          "description": "Theorie und Praxis an Bord mit Vorbereitung auf die kroatische Prüfung der Kategorie B.",
+          "feature1": "Theorie und Praxis an Bord",
+          "feature2": "Vorbereitung auf die kroatische Prüfung der Kategorie B"
+        },
+        "harbor": {
+          "dates": "17.05.2027",
+          "description": "Anlegen, Ablegen und Manövrieren im Hafen. Der Trainingsablauf richtet sich nach dem Fortschritt der Gruppe."
+        },
+        "bookNow": "Kursangebot anfragen",
+        "womenSolo": {
+          "id": "sie-legt-selbst-an",
+          "startDate": "",
+          "endDate": "",
+          "period": "Termin auf Anfrage",
+          "ctaPrimary": "Kursangebot anfragen",
+          "dates": "Termin auf Anfrage",
+          "licenseNote": "Praktisches Training ohne Prüfung. Für die Vorbereitung auf die kroatische Prüfung der Kategorie B gibt es den separaten Kapitänkurs B.",
+          "feature6": "Max. 6 Teilnehmerinnen",
+          "description": "Yachttraining für Frauen mit Schwerpunkt Anlegen, Ablegen, Leinenarbeit und Kommunikation an Bord."
+        }
+      },
+      "pricing": {
+        "title": "Kosten pro Person",
+        "subtitle": "Kursgebühr, Zusatzkosten und Bordkasse für deinen Termin",
+        "included": "Im Kurspreis enthalten",
+        "includedText": "Unterkunft auf der Yacht, Bettwäsche, Trainer, Liegeplatz in der Heimatmarina und Endreinigung. Beim Kapitänkurs B: Prüfungsvorbereitung und Lernmaterial. Handtücher werden mit den Kursdetails bestätigt.",
+        "fee": "Kursgebühr pro Person",
+        "exam": "Prüfungsgebühr Kapitänkurs B",
+        "examText": "150 € pro Person, zusätzlich zur Kursgebühr",
+        "insurance": "Kautionsversicherung",
+        "insuranceText": "Verpflichtend, bei Ankunft separat bezahlt. Anwendung für den jeweiligen Kurs und Betrag werden im Angebot bestätigt.",
+        "tax": "Kurtaxe",
+        "taxText": "Rund 10 € pro Person und Woche, separat bei Ankunft, außerhalb der Bordkasse",
+        "food": "Verpflegung an Bord · Bordkasse",
+        "foodText": "Rund 100 € pro Person und Woche, Verpflegung des Trainers berücksichtigt",
+        "fuel": "Treibstoff · Bordkasse",
+        "fuelText": "Die Treibstoffkosten werden über die Bordkasse abgerechnet. Nach tatsächlichem Verbrauch, ohne festen Einzelbetrag.",
+        "marina": "Liegeplatz in der Heimatmarina",
+        "marinaText": "Im Kurspreis enthalten — Marina Dalmacija oder Basismarina des Termins in Šibenik",
+        "overnights": "Liegeplätze unterwegs · Bordkasse",
+        "overnightsText": "Rund 120 € pro Yacht und Nacht. Beispiel: 3 Nächte = 360 € pro Yacht; 60 € bei 6, 72 € bei 5 oder 90 € bei 4 Teilnehmenden. Tatsächliche Kosten nach Route und genutzten Liegeplätzen.",
+        "gas": "Gas zum Kochen",
+        "gasText": "Abrechnung wird vor der Buchung in den Kursdetails bestätigt",
+        "personal": "Persönliche Ausgaben",
+        "personalText": "An- und Abreise sowie persönliche Ausgaben separat; nicht im Rechenbeispiel enthalten",
+        "example": "Rechenbeispiel, kein vollständiger Gesamtpreis",
+        "exampleNote": "Bei 6 Teilnehmenden und 3 kostenpflichtigen Nächten: Kurs + rund 100 € Verpflegung + 60 € Liegeplätze + 10 € Kurtaxe; beim Kapitänkurs B zusätzlich 150 € Prüfung. Hinzu kommen Treibstoff, anwendbare verpflichtende Kautionsversicherung, ggf. Kochgas und persönliche Ausgaben. Die Bordkasse wird nur einmal berücksichtigt.",
+        "split": "Verpflegung und Liegeplätze außerhalb der Heimatmarina werden über die Bordkasse zu gleichen Teilen auf die Teilnehmenden verteilt. Den vollständigen Budgetrahmen für deinen Termin erhältst du im Angebot.",
+        "details": "Budget im Detail",
+        "cardNote": "Zusätzlich: Bordkasse, Kurtaxe und anwendbare Kautionsversicherung. Aufschlüsselung unten."
+      },
+      "howItWorks": {
+        "step1Title": "Kursangebot anfragen",
+        "step1Desc": "Deine Anfrage ist unverbindlich. Ein Vertrag kommt erst zustande, wenn beide Seiten den separaten Vertrag unterschrieben haben.",
+        "step2Title": "Kursangebot per E-Mail",
+        "step2Desc": "Wir prüfen Plätze, Termin, Leistungen und Budget für deinen Kurs.",
+        "step3Title": "Vertrag und Rechnung",
+        "step3Desc": "Nach deiner Anfrage erhältst du ein Angebot. Danach folgt der separate Vertrag; die Rechnung stellt CMT EXPERT SERVIS s.r.o. nach der Unterschrift beider Seiten aus."
+      },
+      "schedule": {
+        "note": "Beispielhafter Trainingsplan. Enddatum, Prüfungstag und genauer Ablauf werden mit dem Angebot bestätigt.",
+        "day4Title": "Funk und Prüfungsvorbereitung",
+        "day4Brief": "Funktraining und Wiederholung. Den Prüfungstermin für den Kapitänkurs B bestätigen wir im Angebot.",
+        "day4Detailed": "Übungen und Vorbereitung; der Prüfungstag ist noch zu bestätigen."
+      },
+      "faq": {
+        "q1": "Worin unterscheiden sich die Kurse?",
+        "a1": "Im Kapitänkurs B verbinden wir Theorie und Praxis mit der Prüfungsvorbereitung. Bei den Hafenmanövern steht das Manövrieren im Hafen im Mittelpunkt. „Sie legt selbst an“ ist ein praktisches Training für Frauen.",
+        "q2": "Wo beginnt der Kurs?",
+        "a2": "Der Treffpunkt richtet sich nach dem Termin. Kurse starten in der Marina Dalmacija in Sukošan oder bei entsprechenden Terminen in Šibenik. Die genaue Marina und Uhrzeit erhältst du mit den Kursdetails.",
+        "q3": "Wann und wie findet die Prüfung statt?",
+        "a3": "Wenn du den Kapitänkurs B anfragst, erhältst du mit dem Angebot die Informationen zur Prüfung und zu den dafür benötigten Unterlagen. Die Prüfungsgebühr beträgt 150 € pro Person und wird zusätzlich zur Kursgebühr bezahlt.",
+        "q4": "Wie erfahre ich die Gesamtkosten?",
+        "a4": "In deinem Angebot stehen die Kursgebühr, die enthaltenen Leistungen sowie die festen und voraussichtlichen Zusatzkosten für deinen Termin.",
+        "q5": "Wie melde ich mich verbindlich an?",
+        "a5": "Nach deiner Anfrage schicken wir dir die Kursdetails und den Preis. Wenn das Angebot für dich passt, bereiten wir den Vertrag vor. Nach der Unterschrift beider Seiten erhältst du die Rechnung."
+      },
+      "contact": {
+        "title": "Kursangebot anfragen",
+        "subtitle": "Wähle Kurs, Termin und Teilnehmerzahl. Wir schicken dir die Kursdetails per E-Mail.",
+        "name": "Vor- und Nachname",
+        "phone": "Telefon oder WhatsApp (optional)",
+        "email": "E-Mail-Adresse",
+        "date": "Wunschtermin",
+        "course": "Kurs",
+        "submit": "Angebot anfragen",
+        "success": "Danke für deine Anfrage. Wir prüfen deinen Wunschtermin und melden uns per E-Mail mit den Kursdetails.",
+        "namePlaceholder": "Max Mustermann",
+        "dateFlexibel": "Termin flexibel",
+        "trustDesc": "Nach deiner Anfrage erhältst du ein Angebot. Danach folgt der separate Vertrag; die Rechnung stellt CMT EXPERT SERVIS s.r.o. nach der Unterschrift beider Seiten aus.",
+        "error": "Deine Anfrage konnte gerade nicht gesendet werden. Bitte versuche es erneut.",
+        "participants": "Anzahl der Teilnehmenden",
+        "nonbinding": "Deine Anfrage ist unverbindlich. Ein Vertrag kommt erst zustande, wenn beide Seiten den separaten Vertrag unterschrieben haben.",
+        "privacy": "Datenschutzhinweise",
+        "privacyText": "Wir verwenden deine Angaben zur Bearbeitung der Anfrage und zur Antwort per E-Mail. Der Versand erfolgt über Resend. Details zur Verarbeitung und Speicherung findest du in den Datenschutzhinweisen.",
+        "previewSuccess": "Testanfrage angenommen. Im Vorschaumodus wird keine E-Mail versendet."
+      }
+    },
+    "ru": {
+      "courses": {
+        "location": "Место встречи: Marina Dalmacija, Сукошан, Хорватия. Для отдельных заездов из Шибеника точную базовую марину укажем в предложении.",
+        "captain": {
+          "title": "Капитанский курс B",
+          "dates": "08.05.2027",
+          "description": "Теория и практика на яхте с подготовкой к хорватскому экзамену на категорию B.",
+          "feature1": "Теория и практика на яхте",
+          "feature2": "Подготовка к хорватскому экзамену на категорию B",
+          "feature6": "До 6 участников"
+        },
+        "harbor": {
+          "dates": "17.05.2027",
+          "description": "Тренируем швартовку, отход от причала и маневрирование в порту. Темп занятий зависит от группы.",
+          "feature6": "До 6 участников",
+          "title": "Швартовка и портовые манёвры"
+        },
+        "bookNow": "Запросить предложение по курсу",
+        "womenSolo": {
+          "id": "sie-legt-selbst-an",
+          "startDate": "",
+          "endDate": "",
+          "period": "Дата по запросу",
+          "ctaPrimary": "Запросить предложение по курсу",
+          "dates": "Дата по запросу",
+          "licenseNote": "Практический курс без экзамена. Для подготовки к хорватскому экзамену на категорию B есть отдельный капитанский курс B.",
+          "feature6": "До 6 участниц",
+          "description": "Практический курс для женщин. Швартовка, отход от причала, работа со швартовами и взаимодействие с экипажем.",
+          "title": "Я швартуюсь сама"
+        }
+      },
+      "pricing": {
+        "title": "Бюджет на человека",
+        "subtitle": "Стоимость курса, доплаты и Bordkasse для твоего заезда",
+        "included": "В цене курса",
+        "includedText": "Проживание на яхте, постельное бельё, инструктор, стоянка в базовой марине и финальная уборка. В капитанском курсе B — подготовка к экзамену и учебные материалы. Наличие полотенец подтвердим в условиях заезда.",
+        "fee": "Стоимость курса с человека",
+        "exam": "Экзамен капитанского курса B",
+        "examText": "150 € с человека отдельно от курса",
+        "insurance": "Страхование залога",
+        "insuranceText": "Обязательно, оплачивается отдельно по прибытии. Применение к выбранному курсу и сумму подтвердим в предложении.",
+        "tax": "Туристический сбор",
+        "taxText": "Около 10 € с человека за неделю, отдельно по прибытии, вне Bordkasse",
+        "food": "Питание на борту · Bordkasse",
+        "foodText": "Около 100 € с человека за неделю с учётом питания инструктора",
+        "fuel": "Топливо · Bordkasse",
+        "fuelText": "Расходы на топливо оплачиваются из общей судовой кассы (Bordkasse), по фактическому расходу, без фиксированной отдельной суммы.",
+        "marina": "Стоянка в базовой марине",
+        "marinaText": "В цене курса — Marina Dalmacija или базовая марина заезда в Шибенике",
+        "overnights": "Стоянки по маршруту · Bordkasse",
+        "overnightsText": "Около 120 € за яхту за ночь. Пример: 3 ночи = 360 € за яхту; 60 € при 6, 72 € при 5 или 90 € при 4 участниках. Фактические расходы зависят от маршрута и выбранных стоянок.",
+        "gas": "Газ для приготовления пищи",
+        "gasText": "Способ оплаты подтвердим в условиях заезда до оформления участия",
+        "personal": "Личные расходы",
+        "personalText": "Дорога до марины и обратно и личные расходы — отдельно, в пример не включены",
+        "example": "Пример расчёта, промежуточная сумма",
+        "exampleNote": "При 6 участниках и 3 платных ночёвках: курс + около 100 € на питание + 60 € на стоянки + 10 € туристического сбора; для капитанского курса B ещё 150 € за экзамен. Дополнительно — топливо, применимая обязательная страховка залога, газ при отдельной оплате и личные расходы. Bordkasse учтена один раз.",
+        "split": "Питание и стоянки вне базовой марины оплачиваются через Bordkasse и делятся поровну между участниками. Полный расчёт для твоего заезда пришлём в предложении.",
+        "details": "Подробный бюджет",
+        "cardNote": "Дополнительно: Bordkasse, туристический сбор и применимая страховка залога. Разбивка ниже."
+      },
+      "howItWorks": {
+        "step1Title": "Запросить предложение по курсу",
+        "step1Desc": "Заявка ни к чему не обязывает. Договор заключается после того, как обе стороны подпишут отдельный договор.",
+        "step2Title": "Предложение по e-mail",
+        "step2Desc": "Проверим наличие мест, дату, услуги и бюджет твоего курса.",
+        "step3Title": "Договор и счёт",
+        "step3Desc": "После заявки пришлём предложение. Затем оформим отдельный договор; CMT EXPERT SERVIS s.r.o. выставит счёт после подписания обеими сторонами."
+      },
+      "schedule": {
+        "note": "Пример программы. Дату окончания, день экзамена и точный порядок занятий подтвердим в предложении.",
+        "day4Title": "Радиосвязь и подготовка к экзамену",
+        "day4Brief": "Тренировка радиосвязи и повторение материала. Дату экзамена капитанского курса B подтвердим в предложении.",
+        "day4Detailed": "Упражнения и подготовка; день экзамена ещё уточняется."
+      },
+      "faq": {
+        "q1": "Чем отличаются курсы?",
+        "a1": "Капитанский курс B сочетает теорию, практику и подготовку к экзамену. Hafenmanöver посвящён маневрированию в порту. «Я швартуюсь сама» — практический курс для женщин.",
+        "q2": "Где начинается курс?",
+        "a2": "Место встречи зависит от заезда. Это Marina Dalmacija в Сукошане или, на отдельных заездах, марина в Шибенике. Точную марину и время встречи укажем в условиях заезда.",
+        "q3": "Когда и как проходит экзамен?",
+        "a3": "При запросе капитанского курса B мы пришлём вместе с предложением информацию об экзамене и необходимых документах. Экзаменационный сбор составляет 150 € с человека и оплачивается отдельно от курса.",
+        "q4": "Как узнать полную стоимость?",
+        "a4": "В предложении будут указаны цена курса, включённые услуги, фиксированные доплаты и ориентир по переменным расходам для твоего заезда.",
+        "q5": "Как оформляется участие?",
+        "a5": "После заявки мы пришлём условия и цену. Если предложение подойдёт, подготовим договор. После подписи обеих сторон пришлём счёт."
+      },
+      "contact": {
+        "title": "Запросить предложение по курсу",
+        "subtitle": "Выбери курс, дату и количество участников. Пришлём условия по электронной почте.",
+        "name": "Имя и фамилия",
+        "phone": "Телефон или WhatsApp (по желанию)",
+        "email": "Электронная почта",
+        "date": "Желаемая дата",
+        "course": "Курс",
+        "submit": "Запросить предложение",
+        "success": "Спасибо за заявку. Мы проверим выбранную дату и пришлём условия курса по электронной почте.",
+        "namePlaceholder": "Имя Фамилия",
+        "dateFlexibel": "Дата гибкая",
+        "trustDesc": "После заявки пришлём предложение. Затем оформим отдельный договор; CMT EXPERT SERVIS s.r.o. выставит счёт после подписания обеими сторонами.",
+        "error": "Сейчас не удалось отправить заявку. Попробуй ещё раз.",
+        "participants": "Количество участников",
+        "nonbinding": "Заявка ни к чему не обязывает. Договор заключается после того, как обе стороны подпишут отдельный договор.",
+        "privacy": "Информация об обработке персональных данных",
+        "privacyText": "Используем твои данные для обработки заявки и ответа по электронной почте. Отправка проходит через Resend. Подробности об обработке и хранении — в информации о персональных данных.",
+        "previewSuccess": "Тестовая заявка принята. В предпросмотре письмо не отправляется."
+      }
+    }
+  },
+  "content": {
+    "de": {},
+    "ru": {}
+  }
+}

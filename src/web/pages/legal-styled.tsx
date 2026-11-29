@@ -173,7 +173,7 @@ export const AGBPageStyled = () => {
 // ─── Datenschutz – nur auf Deutsch ───────────────────────────────────────────
 
 export const DatenschutzPageStyled = () => {
-  const { t } = useLanguage();
+  const { language } = useLanguage();
 
   const sections = [
     {
@@ -223,11 +223,12 @@ export const DatenschutzPageStyled = () => {
         <div className="text-gray-700 space-y-4">
           <p className="font-semibold">Bei Nutzung des Kontaktformulars erfassen wir:</p>
           <ul className="list-disc list-inside space-y-1">
-            <li>Vorname</li>
-            <li>Telefonnummer / WhatsApp</li>
-            <li>E-Mail-Adresse (optional)</li>
+            <li>Vor- und Nachname</li>
+            <li>E-Mail-Adresse</li>
+            <li>Telefonnummer / WhatsApp (optional)</li>
             <li>Wunschtermin (optional)</li>
-            <li>Kurswahl (optional)</li>
+            <li>Kurswahl und Anzahl der Teilnehmenden</li>
+            <li>Sprache der Anfrage (Deutsch oder Russisch)</li>
             <li>Nachrichtentext (optional)</li>
           </ul>
           <p className="font-semibold mt-2">Bei Kursbuchung zusätzlich:</p>
@@ -265,6 +266,9 @@ export const DatenschutzPageStyled = () => {
             <li><strong>Zahlungsdienstleister:</strong> Zahlungsdaten – ausschließlich zur Zahlungsabwicklung, gemäß deren eigenen Datenschutzbestimmungen.</li>
           </ul>
           <p>Eine Weitergabe zu Werbezwecken findet nicht statt.</p>
+          <p>{language === 'ru'
+            ? 'Заявки курсов отправляются организатору по электронной почте через Resend. Текущий обработчик формы не сохраняет заявки в отдельной базе данных сайта. В предпросмотре ветки тестовые заявки не отправляются по электронной почте.'
+            : 'Kursanfragen werden über Resend per E-Mail an den Organisator zugestellt. Der aktuelle Formular-Handler speichert die Anfragen nicht in einer separaten Datenbank der Website. In der Branch-Vorschau werden Testanfragen nicht per E-Mail versendet.'}</p>
         </div>
       ),
     },

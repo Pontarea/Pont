@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { validateCourseInquiry } from '../src/shared/courseInquiry';
 
 // Best-effort Rate-Limit (pro Serverless-Instanz): max. 5 Anfragen / 10 Min pro IP
 const attempts = new Map<string, { count: number; resetAt: number }>();
@@ -34,8 +35,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const message = str(b.message, 4000);
   const lang = b.lang === 'ru' ? 'ru' : 'de';
 
-  if (!name || !phone) return res.status(400).json({ ok: false, reason: 'missing_fields' });
+  if (!validateCourseInquiry(b)) return res.status(400).json({ ok: false, reason: 'invalid_fields' });
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  // Preview validation is real; delivery is deliberately disabled on branch deployments.
+  if (process.env.VERCEL_ENV === 'preview') return res.status(200).json({ ok: true, preview: true });
 
   const resendKey = process.env.RESEND_API_KEY;
   if (!resendKey) {
@@ -50,6 +54,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     ['E-Mail', email || '—'],
     ['Kurs', course || '—'],
     ['Wunschtermin', date || '—'],
+    ['Anzahl der Teilnehmenden', String(b.participants)],
     ['Sprache der Seite', lang === 'ru' ? 'Russisch' : 'Deutsch'],
   ];
   const html = `

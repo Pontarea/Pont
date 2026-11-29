@@ -27,6 +27,8 @@ import {
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { useLanguage } from "../contexts/LanguageContext";
 import { Link } from "wouter";
+import { CourseBudget, CourseBudgetSummary } from "../components/CourseBudget";
+import { CourseInquiryForm } from "../components/CourseInquiryForm";
 
 // ============================================
 // PONTAREA - SEGELKURSE IN KROATIEN
@@ -287,7 +289,7 @@ const ReviewsSection = () => {
 type TFn = (key: string) => string;
 type CourseKey = 'captain' | 'harbor' | 'womenSolo';
 const courseDates = (t: TFn, course: CourseKey): string[] =>
-  (t(`courses.${course}.dates`) || '').split(',').map((s) => s.trim()).filter((d) => d && !d.startsWith('courses.'));
+  (t(`courses.${course}.dates`) || '').split(',').map((s) => s.trim()).filter((d) => d && !d.startsWith('courses.') && (/^\d{2}\.\d{2}\.\d{4}$/.test(d) ? dateSortKey(d) >= Number(new Date().toISOString().slice(0,10).replace(/-/g, '')) : true));
 const DATE_PREFIX: Record<CourseKey, string> = { captain: 'kapitaenkurs', harbor: 'hafenmanoever', womenSolo: 'frauenkurs' };
 const dateValue = (course: CourseKey, d: string) => `${DATE_PREFIX[course]}-${d}`;
 const dateSortKey = (d: string) => { const m = d.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m ? Number(m[3]) * 10000 + Number(m[2]) * 100 + Number(m[1]) : 99999999; };
@@ -336,7 +338,7 @@ const CoursesSection = () => {
       learnTitle: t('courses.womenSolo.learnTitle'),
       learnContent: [t('courses.womenSolo.learn1'), t('courses.womenSolo.learn2'), t('courses.womenSolo.learn3'), t('courses.womenSolo.learn4'), t('courses.womenSolo.learn5'), t('courses.womenSolo.learn6'), t('courses.womenSolo.learn7'), t('courses.womenSolo.learn8'), t('courses.womenSolo.learn9'), t('courses.womenSolo.learn10'), t('courses.womenSolo.learn11'), t('courses.womenSolo.learn12')],
       anchor: "kurs-ona",
-      preselectDate: courseDates(t, 'womenSolo')[0] ? dateValue('womenSolo', courseDates(t, 'womenSolo')[0]) : undefined, preselectPackage: "frauenkurs",
+      preselectDate: courseDates(t, 'womenSolo')[0] ? 'flexibel' : undefined, preselectPackage: "frauenkurs",
     },
     {
       id: 2, title: t('courses.harbor.title'), subtitle: t('courses.harbor.subtitle'), price: t('courses.harbor.price'), dates: courseDates(t, 'harbor'), duration: t('courses.harbor.duration'),
@@ -397,6 +399,7 @@ const CoursesSection = () => {
                     <p className="text-gray-700 text-sm leading-relaxed">{course.licenseNote}</p>
                   </div>
                 )}
+                <CourseBudgetSummary course={course.id === 1 ? "captain" : course.id === 2 ? "harbor" : "womenSolo"} />
                 <Button onClick={() => goToForm(course.preselectDate, course.preselectPackage)} className={`w-full h-12 bg-gradient-to-r ${course.gradient} text-white font-semibold rounded-lg hover:shadow-lg transition-all`}>{t('courses.bookNow')}</Button>
               </div>
             </div>
@@ -462,75 +465,13 @@ const CoursesSection = () => {
 // ============================================
 const InclusiveSection = () => {
   const { t } = useLanguage();
-  const included = [t('pricing.item1'), t('pricing.item2'), t('pricing.item3'), t('pricing.item4'), t('pricing.item5'), t('pricing.item6'), t('pricing.item7'), t('pricing.item8')];
-  // Eine einzige Liste: keine Position wird doppelt genannt.
-  const additionalCosts = [
-    { name: t('pricing.cost1Name'), price: t('pricing.cost1Price') },
-    { name: t('pricing.cost2Name'), price: t('pricing.cost2Price') },
-    { name: t('pricing.cost3Name'), price: t('pricing.cost3Price') },
-    { name: t('pricing.cost4Name'), price: t('pricing.cost4Price') },
-    { name: t('pricing.cost5Name'), price: t('pricing.cost5Price') },
-    { name: t('pricing.cost6Name'), price: t('pricing.cost6Price') },
-  ];
-
-  return (
-    <section className="py-24 bg-gradient-to-b from-white via-blue-50 to-white relative overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">{t('pricing.title')}</h2>
-          <p className="text-lg text-gray-600">{t('pricing.subtitle')}</p>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2"><span className="text-green-500">✓</span> {t('pricing.included')}</h3>
-            <ul className="space-y-3">
-              {included.map((item, idx) => <li key={idx} className="flex gap-3 text-gray-700"><span className="text-sky-500 font-bold text-lg">•</span><span>{item}</span></li>)}
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2"><span className="text-orange-500">⚠</span> {t('pricing.additional')}</h3>
-
-            {/* Kompakte Kernaussage: nur EINE Zahl. Details bewusst eingeklappt,
-                damit die Zahlenwand niemanden abschreckt. */}
-            <div className="mb-6 bg-white border-2 border-sky-300 rounded-xl p-6 shadow-sm">
-              <p className="text-sm text-gray-600 uppercase font-semibold tracking-wide mb-1">{t('pricing.costHeadlineLabel')}</p>
-              <p className="text-4xl sm:text-5xl font-bold text-sky-600 mb-3">{t('pricing.costHeadlineAmount')}</p>
-              <p className="text-sm text-gray-600 leading-relaxed">{t('pricing.costHeadlineNote')}</p>
-            </div>
-
-            <details className="group mb-6">
-              <summary className="cursor-pointer list-none flex items-center justify-between gap-3 bg-sky-50 hover:bg-sky-100 transition-colors border border-sky-300 rounded-lg px-5 py-4 font-semibold text-gray-800">
-                <span>{t('pricing.costDetailsToggle')}</span>
-                <span className="text-sky-600 text-xl transition-transform group-open:rotate-180">⌄</span>
-              </summary>
-              <div className="pt-6">
-                <p className="text-sm text-gray-700 leading-relaxed mb-5">{t('pricing.costsIntro')}</p>
-                <div className="overflow-x-auto mb-5">
-                  <table className="w-full text-sm">
-                    <thead><tr className="border-b-2 border-sky-300 bg-sky-50"><th className="text-left py-2 font-semibold text-gray-800">{t('pricing.otherCosts')}</th><th className="text-right py-2 font-semibold text-gray-800">{t('pricing.perPerson')}</th></tr></thead>
-                    <tbody className="divide-y divide-sky-100">
-                      {additionalCosts.map((cost, idx) => <tr key={idx} className="hover:bg-sky-50 transition-colors"><td className="py-3 text-gray-700">{cost.name}</td><td className="text-right text-gray-700 font-semibold whitespace-nowrap pl-4">{cost.price}</td></tr>)}
-                    </tbody>
-                    <tfoot>
-                      <tr className="border-t-2 border-sky-300 bg-sky-50">
-                        <td className="py-3 font-bold text-gray-900">{t('pricing.summaryTotalLabel')}</td>
-                        <td className="py-3 text-right font-bold text-sky-700">{t('pricing.costHeadlineAmount')}</td>
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
-                <p className="text-sm text-gray-700 mb-4">{t('pricing.summaryTotal')}</p>
-                <p className="text-xs text-gray-600 bg-sky-50 border border-sky-200 p-4 rounded-lg leading-relaxed">{t('pricing.kautionNote')}</p>
-              </div>
-            </details>
-          </div>
-        </div>
-        <div className="mt-12 bg-green-50 border border-green-300 rounded-lg p-6 text-center">
-          <p className="text-gray-800"><strong>{t('pricing.transparencyLabel')}</strong> {t('pricing.transparencyNote')}</p>
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="kosten" className="py-24 bg-sky-50"><div className="max-w-6xl mx-auto px-6">
+    <h2 className="text-4xl font-bold text-gray-900 mb-4">{t('pricing.title')}</h2>
+    <p className="text-lg text-gray-600 mb-8">{t('pricing.subtitle')}</p>
+    <div className="bg-white border border-sky-200 rounded-2xl p-6 mb-8"><h3 className="text-xl font-bold mb-3">{t('pricing.included')}</h3><p>{t('pricing.includedText')}</p></div>
+    <div className="grid lg:grid-cols-3 gap-6">{(['captain','harbor','womenSolo'] as const).map(course => <CourseBudget key={course} course={course} />)}</div>
+    <p className="mt-8 text-gray-700">{t('pricing.split')}</p>
+  </div></section>;
 };
 
 // ============================================
@@ -765,7 +706,7 @@ const SkipperServiceSection = () => {
 const FAQSection = () => {
   const { t } = useLanguage();
   const [openIndex, setOpenIndex] = useState<number>(0);
-  const faqItems = Array.from({ length: 10 }, (_, i) => ({ question: t(`faq.q${i + 1}`), answer: t(`faq.a${i + 1}`) }));
+  const faqItems = Array.from({ length: 5 }, (_, i) => ({ question: t(`faq.q${i + 1}`), answer: t(`faq.a${i + 1}`) }));
 
   return (
     <section id="faq" className="py-24 bg-white relative overflow-hidden">
@@ -801,53 +742,7 @@ const FAQSection = () => {
 // BOOKING FORM
 // ============================================
 const BookingFormSection = () => {
-  const { t, language } = useLanguage();
-  const [formData, setFormData] = useState({ firstName: "", countryCode: "+49", phone: "", email: "", preferredDate: "", package: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
-  const dateOptions = (['captain', 'womenSolo', 'harbor'] as CourseKey[]).flatMap((c) =>
-    courseDates(t, c).map((d) => ({ value: dateValue(c, d), label: `${t(`courses.${c}.title`)}: ${d}`, k: dateSortKey(d) }))
-  ).sort((a, b) => a.k - b.k);
-
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const d = (e as CustomEvent<{ date?: string; pkg?: string }>).detail || {};
-      setFormData((prev) => ({ ...prev, preferredDate: d.date || prev.preferredDate, package: d.pkg || prev.package }));
-    };
-    window.addEventListener("pontarea:preselect", handler);
-    return () => window.removeEventListener("pontarea:preselect", handler);
-  }, []);
-
-  const [sending, setSending] = useState(false);
-  const [sendError, setSendError] = useState(false);
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (sending) return;
-    setSending(true); setSendError(false);
-    const dateLabel = formData.preferredDate === "flexibel" ? t('contact.dateFlexibel') : (dateOptions.find((o) => o.value === formData.preferredDate)?.label || "");
-    const courseLabel = formData.package === "kapitaenkurs" ? t('contact.courseKapitan') : formData.package === "frauenkurs" ? t('contact.courseFrauen') : formData.package === "hafenmanoever" ? t('contact.courseHafen') : formData.package === "unsure" ? t('contact.courseUnsure') : "";
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.firstName, phone: `${formData.countryCode} ${formData.phone}`.trim(), email: formData.email,
-          date: dateLabel, course: courseLabel, message: formData.message, lang: language,
-          website: (e.currentTarget as HTMLFormElement).elements.namedItem("website") ? ((e.currentTarget as HTMLFormElement).elements.namedItem("website") as HTMLInputElement).value : "",
-        }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || !json.ok) throw new Error(json.reason || "failed");
-      setSubmitted(true);
-      setFormData({ firstName: "", countryCode: "+49", phone: "", email: "", preferredDate: "", package: "", message: "" });
-      setTimeout(() => setSubmitted(false), 8000);
-    } catch {
-      setSendError(true);
-    } finally {
-      setSending(false);
-    }
-  };
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => { const { name, value } = e.target; setFormData((prev) => ({ ...prev, [name]: value })); };
-
+  const { t } = useLanguage();
   return (
     <section id="kontakt" className="py-24 bg-gradient-to-b from-white via-sky-50 to-white relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-sky-100 rounded-full blur-3xl opacity-40" />
@@ -859,52 +754,7 @@ const BookingFormSection = () => {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
-            <form onSubmit={handleSubmit} className="bg-white border-2 border-sky-200 rounded-2xl p-8 shadow-lg">
-              {submitted && <div className="mb-6 p-4 bg-green-100 border border-green-400 text-green-800 rounded-lg">{t('contact.success')}</div>}
-              {sendError && <div className="mb-6 p-4 bg-red-100 border border-red-400 text-red-800 rounded-lg">{t('contact.error')}</div>}
-              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
-              <div className="space-y-6">
-                <div><Label htmlFor="firstName" className="text-gray-800 font-semibold mb-2 block">{t('contact.name')} *</Label><Input id="firstName" name="firstName" value={formData.firstName} onChange={handleChange} required placeholder={t('contact.namePlaceholder')} className="border-sky-300 focus:border-sky-500 focus:ring-sky-500" /></div>
-                <div>
-                  <Label htmlFor="phone" className="text-gray-800 font-semibold mb-2 block">{t('contact.phone')} *</Label>
-                  <div className="flex gap-2">
-                    <Select value={formData.countryCode} onValueChange={(value) => setFormData({ ...formData, countryCode: value })}>
-                      <SelectTrigger className="w-28 border-sky-300"><SelectValue /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="+49">🇩🇪 +49</SelectItem><SelectItem value="+7">🇷🇺 +7</SelectItem><SelectItem value="+43">🇦🇹 +43</SelectItem><SelectItem value="+41">🇨🇭 +41</SelectItem><SelectItem value="+1">🇺🇸 +1</SelectItem><SelectItem value="+44">🇬🇧 +44</SelectItem><SelectItem value="+385">🇭🇷 +385</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} required placeholder={t('contact.phonePlaceholder')} className="flex-1 border-sky-300" />
-                  </div>
-                </div>
-                <div><Label htmlFor="email" className="text-gray-800 font-semibold mb-2 block">{t('contact.email')}</Label><Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder={t('contact.emailPlaceholder')} className="border-sky-300" /></div>
-                <div>
-                  <Label htmlFor="preferredDate" className="text-gray-800 font-semibold mb-2 block">{t('contact.date')}</Label>
-                  <Select value={formData.preferredDate} onValueChange={(val) => setFormData(prev => ({ ...prev, preferredDate: val }))}>
-                    <SelectTrigger className="border-sky-300"><SelectValue placeholder={t('contact.datePlaceholder')} /></SelectTrigger>
-                    <SelectContent>
-                      {dateOptions.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
-                      <SelectItem value="flexibel">{t('contact.dateFlexibel')}</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor="package" className="text-gray-800 font-semibold mb-2 block">{t('contact.course')}</Label>
-                  <Select value={formData.package} onValueChange={(val) => setFormData(prev => ({ ...prev, package: val }))}>
-                    <SelectTrigger className="border-sky-300"><SelectValue placeholder={t('contact.coursePlaceholder')} /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="kapitaenkurs">{t('contact.courseKapitan')}</SelectItem>
-                      <SelectItem value="frauenkurs">{t('contact.courseFrauen')}</SelectItem>
-                      <SelectItem value="hafenmanoever">{t('contact.courseHafen')}</SelectItem>
-                      <SelectItem value="unsure">{t('contact.courseUnsure')}</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div><Label htmlFor="message" className="text-gray-800 font-semibold mb-2 block">{t('contact.message')}</Label><Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder={t('contact.messagePlaceholder')} rows={4} className="border-sky-300" /></div>
-                <Button type="submit" disabled={sending} className="w-full h-12 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-semibold text-lg rounded-lg hover:shadow-lg transition-all disabled:opacity-70">{sending ? t('contact.sending') : t('contact.submit')}</Button>
-                <p className="text-center text-gray-600 text-sm">{t('hero.answerTime')}</p>
-              </div>
-            </form>
+            <CourseInquiryForm />
           </div>
           <div className="flex flex-col gap-6">
             <div className="bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-300 rounded-2xl p-6 text-center hover:shadow-lg transition-all cursor-pointer" onClick={() => window.open("https://wa.me/491764443667", "_blank")}>
@@ -1480,6 +1330,7 @@ const RetreatFinalCtaSection = () => {
 export default function HomePage() {
   return (
     <div className="bg-white">
+      {import.meta.env.PONTAREA_PREVIEW && <div className="fixed bottom-0 inset-x-0 z-50 bg-amber-100 border-t border-amber-300 px-4 py-2 text-center text-sm text-amber-950">Vorschau 2027 · Предпросмотр · Testanfragen ohne E-Mail-Versand / Тестовые заявки без отправки писем</div>}
       <Navigation />
       <HeroSection />
       <TrustSection />
