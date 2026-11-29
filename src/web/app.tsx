@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Redirect, Route, Switch } from "wouter";
 import Index from "./pages/index";
+import ParticipantIntake from "./pages/participant-intake";
 import CoachesPage from "./pages/coaches";
 import AdminFullPage from "./pages/admin-full";
 import AdminResetPassword from "./pages/admin-reset-password";
@@ -40,6 +41,7 @@ function App() {
 			<Switch>
 				<Route path="/" component={Index} />
 				<Route path="/coaches" component={CoachesPage} />
+				<Route path="/teilnehmerdaten" component={ParticipantIntake} />
 
 				{/* Kurzlink zum Frauenkurs: /ona (sprachneutral),
 				    /ru/ona und /de/ona erzwingen die Sprache. */}
