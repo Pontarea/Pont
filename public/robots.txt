@@ -1,0 +1,5 @@
+# No crawler-specific directives; public crawling policy is unchanged.
+User-agent: *
+Disallow:
+
+Sitemap: https://pontarea.de/sitemap.xml
