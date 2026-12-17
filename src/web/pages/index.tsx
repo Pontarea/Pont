@@ -32,7 +32,7 @@ import { CourseInquiryForm } from "../components/CourseInquiryForm";
 // ============================================
 
 const Navigation = () => {
-  const { t, language, setLanguage } = useLanguage();
+  const { t, language } = useLanguage();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -119,14 +119,7 @@ const Navigation = () => {
             <LanguageSwitcher />
           </div>
           <div className="flex shrink-0 items-center gap-1 lg:hidden">
-            <div role="group" aria-label={language === "de" ? "Sprache" : "Язык"} className="flex rounded-lg border border-slate-300 bg-white">
-              {(["de", "ru"] as const).map((lang) => (
-                <button key={lang} type="button" lang={lang} aria-label={lang === "de" ? "Deutsch" : "Русский"} aria-pressed={lang === language}
-                  onClick={() => setLanguage(lang)} className={`h-10 w-9 rounded-md text-xs font-semibold focus-visible:outline-2 focus-visible:outline-sky-700 ${lang === language ? "bg-sky-100 text-sky-900" : "text-slate-700 hover:bg-slate-50"}`}>
-                  {lang.toUpperCase()}
-                </button>
-              ))}
-            </div>
+            <LanguageSwitcher />
             {searchButton}
             <button type="button" className="size-10 p-2 text-gray-700" aria-expanded={isMenuOpen} aria-controls="mobile-navigation" aria-label={language === "de" ? "Menü" : "Меню"} onClick={() => setIsMenuOpen(!isMenuOpen)}>
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
