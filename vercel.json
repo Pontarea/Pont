@@ -6,6 +6,8 @@
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/kurse/kapitaenskurs-b", "destination": "/kurse/kapitaenskurs-b.html" },
+    { "source": "/kurse/hafenmanoever-intensiv", "destination": "/kurse/hafenmanoever-intensiv.html" },
     { "source": "/((?!robots\\.txt$|sitemap\\.xml$).*)", "destination": "/index.html" }
   ]
 }
