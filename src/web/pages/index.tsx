@@ -172,7 +172,7 @@ const HeroSection = () => {
   const ru = language === "ru";
   useEffect(() => { document.documentElement.lang = language; }, [language]);
   const courses = [
-    { name: ru ? "Капитанский курс B" : "Kapitänskurs B", date: "08.–15.05.2027", price: "1.500 €", id: "kapitaenkurs", start: "08.05.2027", anchor: "#kurs-kapitaen", detail: "/kurse/kapitaenskurs-b", desc: ru ? "Для будущих шкиперов: практика на яхте и подготовка к хорватскому экзамену категории B." : "Für angehende Skipper: Yachtpraxis und Vorbereitung auf die kroatische Prüfung der Kategorie B." },
+    { name: ru ? "Капитанский курс B" : "Kapitänskurs B", date: "08.–15.05.2027", price: "1.500 €", id: "kapitaenkurs", start: "08.05.2027", anchor: "#kurs-kapitaen", detail: "/kurse/kapitaenskurs-b", desc: ru ? "Курс и государственный экзамен: практика на яхте и экзамен Хорватии на категорию B." : "Kurs und staatliche Prüfung: Yachtpraxis mit kroatischer Prüfung der Kategorie B." },
     { name: ru ? "Манёвры в гавани" : "Hafenmanöver Intensiv", date: "15.–22.05.2027", price: "1.600 €", id: "hafenmanoever", start: "15.05.2027", anchor: "#kurs-hafenmanoever", detail: "/kurse/hafenmanoever-intensiv", desc: ru ? "Для шкиперов с правами: отрабатываем швартовку, отход и маневрирование в порту." : "Für Skipper mit Führerschein: Anlegen, Ablegen und Manövrieren im Hafen gezielt üben." },
   ];
 
