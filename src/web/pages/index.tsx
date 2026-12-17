@@ -193,6 +193,7 @@ const HeroSection = () => {
               <h2 className="text-xl font-bold leading-tight sm:text-2xl">{course.name}</h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">{course.desc}</p>
               <p className="mb-3 mt-auto pt-3 text-sm text-slate-300"><strong className="text-lg text-white tabular-nums">{course.price}</strong> {ru ? "стоимость курса с человека" : "Kursgebühr pro Person"}</p>
+              {course.id === "kapitaenkurs" && <p className="mb-3 text-sm font-medium text-cyan-200">{ru ? "Учебные пособия входят в стоимость курса." : "Lernmaterialien sind in der Kursgebühr enthalten."}</p>}
               <div className="flex flex-wrap gap-2">
                 <a href={inquiryHref(language, course.id, course.id + "-" + course.start)} onClick={(e) => selectCourse(e, course.id, course.id + "-" + course.start)} className="inline-flex min-h-11 items-center rounded-lg bg-cyan-200 px-3 text-sm font-bold text-slate-950 hover:bg-cyan-100">{ru ? "Запросить условия" : "Kursangebot anfragen"}</a>
                 <a href={ru ? course.anchor : course.detail} className="inline-flex min-h-11 items-center rounded-lg border border-slate-500 px-3 text-sm font-semibold hover:bg-slate-800">{ru ? "Подробнее и расходы" : "Details und Kosten"}</a>
@@ -375,6 +376,7 @@ const CoursesSection = () => {
                     <p className="text-gray-700 text-sm leading-relaxed">{course.licenseNote}</p>
                   </div>
                 )}
+                {course.id === 1 && <p className="mb-3 text-sm font-medium text-sky-900">{language === "ru" ? "Учебные пособия входят в стоимость курса." : "Lernmaterialien sind in der Kursgebühr enthalten."}</p>}
                 <CourseBudgetSummary course={course.id === 1 ? "captain" : "harbor"} />
                 {language === "de" && <a className="mb-3 block text-center font-semibold text-sky-800 underline" href={course.id === 1 ? "/kurse/kapitaenskurs-b" : "/kurse/hafenmanoever-intensiv"}>Kursdetails ansehen</a>}
                 <Button onClick={() => goToForm(course.preselectDate, course.preselectPackage)} className={`w-full h-12 bg-gradient-to-r ${course.gradient} text-white font-semibold rounded-lg hover:shadow-lg transition-all`}>{t('courses.bookNow')}</Button>
