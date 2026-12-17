@@ -32,7 +32,7 @@ import { CourseInquiryForm } from "../components/CourseInquiryForm";
 // ============================================
 
 const Navigation = () => {
-  const { t, language } = useLanguage();
+  const { t, language, setLanguage } = useLanguage();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -84,7 +84,7 @@ const Navigation = () => {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "bg-white/90 backdrop-blur-md shadow-md border-b border-sky-100" : "bg-white/50 backdrop-blur-md"}`}>
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6">
         <div className="flex items-center justify-between h-20">
           <div className="hidden lg:flex items-center gap-4 xl:gap-6 flex-1">
             {leftLinks.map((link) => (
@@ -108,8 +108,8 @@ const Navigation = () => {
             ))}
             {searchButton}
           </div>
-          <a href="#hero" onClick={(e) => { e.preventDefault(); document.querySelector("#hero")?.scrollIntoView({ behavior: "smooth" }); }} className="flex items-center justify-center">
-            <img src="/pontarea-logo-animated.gif" alt="Pontarea Logo" className="h-16 md:h-20 object-contain" />
+          <a href="#hero" onClick={(e) => { e.preventDefault(); document.querySelector("#hero")?.scrollIntoView({ behavior: "smooth" }); }} className="flex min-w-0 items-center justify-center">
+            <img src="/pontarea-logo-animated.gif" alt="Pontarea Logo" className="h-16 max-w-full md:h-20 object-contain" />
           </a>
           <div className="hidden lg:flex items-center gap-4 xl:gap-6 flex-1 justify-end">
             {rightLinks.map((link) => (
@@ -118,9 +118,17 @@ const Navigation = () => {
             <Button onClick={() => scrollToSection("#kontakt")} className="h-10 px-5 bg-gradient-to-r from-sky-500 to-blue-600 text-white rounded-full hover:shadow-lg transition-all whitespace-nowrap">{t('nav.signup')}</Button>
             <LanguageSwitcher />
           </div>
-          <div className="flex items-center lg:hidden">
+          <div className="flex shrink-0 items-center gap-1 lg:hidden">
+            <div role="group" aria-label={language === "de" ? "Sprache" : "Язык"} className="flex rounded-lg border border-slate-300 bg-white">
+              {(["de", "ru"] as const).map((lang) => (
+                <button key={lang} type="button" lang={lang} aria-label={lang === "de" ? "Deutsch" : "Русский"} aria-pressed={lang === language}
+                  onClick={() => setLanguage(lang)} className={`h-10 w-9 rounded-md text-xs font-semibold focus-visible:outline-2 focus-visible:outline-sky-700 ${lang === language ? "bg-sky-100 text-sky-900" : "text-slate-700 hover:bg-slate-50"}`}>
+                  {lang.toUpperCase()}
+                </button>
+              ))}
+            </div>
             {searchButton}
-            <button type="button" className="p-2 text-gray-700" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <button type="button" className="size-10 p-2 text-gray-700" aria-expanded={isMenuOpen} aria-controls="mobile-navigation" aria-label={language === "de" ? "Menü" : "Меню"} onClick={() => setIsMenuOpen(!isMenuOpen)}>
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {isMenuOpen ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" /> : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />}
               </svg>
@@ -128,7 +136,7 @@ const Navigation = () => {
           </div>
         </div>
       </div>
-      <div className={`lg:hidden bg-white/95 backdrop-blur-md overflow-y-auto transition-all duration-300 border-t border-sky-100 ${isMenuOpen ? "max-h-[80vh]" : "max-h-0 overflow-hidden"}`}>
+      <div id="mobile-navigation" inert={!isMenuOpen} className={`lg:hidden bg-white/95 backdrop-blur-md overflow-y-auto transition-all duration-300 border-t border-sky-100 ${isMenuOpen ? "max-h-[80vh]" : "max-h-0 overflow-hidden"}`}>
         <div className="px-6 py-4 space-y-1">
           {[...leftLinks, ...rightLinks].map((link) => (
             <div key={link.href}>
@@ -144,7 +152,6 @@ const Navigation = () => {
           ))}
           <div className="flex items-center justify-between pt-3 mt-2 border-t border-sky-100">
             <Button onClick={() => { scrollToSection("#kontakt"); setIsMenuOpen(false); }} className="h-9 px-5 bg-gradient-to-r from-sky-500 to-blue-600 text-white rounded-full text-sm">{t('nav.signup')}</Button>
-            <LanguageSwitcher />
           </div>
         </div>
       </div>
