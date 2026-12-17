@@ -309,7 +309,7 @@ const dateValue = (course: CourseKey, d: string) => `${DATE_PREFIX[course]}-${d}
 const dateSortKey = (d: string) => { const m = d.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m ? Number(m[3]) * 10000 + Number(m[2]) * 100 + Number(m[1]) : 99999999; };
 
 const CoursesSection = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const content = usePontareaContent();
   const courseImgs = content.courseImages || {};
   const [selectedCourse, setSelectedCourse] = useState<number | null>(null);
@@ -414,6 +414,7 @@ const CoursesSection = () => {
                   </div>
                 )}
                 <CourseBudgetSummary course={course.id === 1 ? "captain" : course.id === 2 ? "harbor" : "womenSolo"} />
+                {language === "de" && course.id !== 3 && <a className="mb-3 block text-center font-semibold text-sky-800 underline" href={course.id === 1 ? "/kurse/kapitaenskurs-b" : "/kurse/hafenmanoever-intensiv"}>Kursdetails ansehen</a>}
                 <Button onClick={() => goToForm(course.preselectDate, course.preselectPackage)} className={`w-full h-12 bg-gradient-to-r ${course.gradient} text-white font-semibold rounded-lg hover:shadow-lg transition-all`}>{t('courses.bookNow')}</Button>
               </div>
             </div>

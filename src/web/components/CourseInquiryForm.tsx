@@ -27,7 +27,7 @@ export function CourseInquiryForm() {
     const params = new URLSearchParams(window.location.search);
     const course = params.get('course');
     if (course && isCourseId(course)) {
-      preselect(course);
+      preselect(course, params.get('date') ?? undefined);
       document.getElementById('kontakt')?.scrollIntoView();
     }
     return () => window.removeEventListener('pontarea:preselect', handler);
