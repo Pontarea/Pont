@@ -1268,6 +1268,22 @@ const RetreatFinalCtaSection = () => {
 // ============================================
 // MAIN PAGE
 // ============================================
+const CrewBriefingSection = () => {
+  const { language } = useLanguage();
+  const ru = language === "ru";
+  return (
+    <section id="crew-briefing" className="bg-slate-900 px-5 py-14 text-slate-50 sm:px-8">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{ru ? "Спокойствие на борту начинается со шкипера." : "Ruhe an Bord beginnt beim Skipper."}</h2>
+        <p className="mt-4 max-w-3xl text-slate-200">{ru
+          ? "На тренировке ты учишься спокойно объяснять экипажу риски и план Б, сообщать об изменениях погоды и маршрута, распределять вахты и давать новичкам посильные задачи."
+          : "Im Training lernst du, Risiken und Plan B ruhig zu erklären, Änderungen bei Wetter und Route anzusprechen, Wachen einzuteilen und auch Einsteigern passende Aufgaben zu geben."}</p>
+        <a href="#faq" className="mt-5 inline-block font-semibold text-cyan-200 underline underline-offset-4">{ru ? "Подробнее в вопросах и ответах" : "Mehr in den Fragen und Antworten"}</a>
+      </div>
+    </section>
+  );
+};
+
 export default function HomePage() {
   return (
     <div className="bg-white">
@@ -1278,6 +1294,7 @@ export default function HomePage() {
         <TrustSection />
         <ReviewsSection />
         <CoursesSection />
+        <CrewBriefingSection />
         <InclusiveSection />
         <ProcessSection />
         <ScheduleDetailSection />
