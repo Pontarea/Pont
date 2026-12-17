@@ -155,6 +155,18 @@ const Navigation = () => {
 // ============================================
 // HERO
 // ============================================
+const selectCourse = (event: React.MouseEvent<HTMLAnchorElement>, pkg: string, date: string) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const form = document.getElementById("kontakt");
+    if (!form) return;
+    event.preventDefault();
+    window.dispatchEvent(new CustomEvent("pontarea:preselect", { detail: { pkg, date } }));
+    form.scrollIntoView();
+  };
+
+const inquiryHref = (language: "de" | "ru", pkg: string, date: string) =>
+  (language === "ru" ? "/ru" : "/de") + "?course=" + pkg + "&date=" + date + "#kontakt";
+
 const HeroSection = () => {
   const { language, t } = useLanguage();
   const ru = language === "ru";
@@ -163,14 +175,7 @@ const HeroSection = () => {
     { name: ru ? "Капитанский курс B" : "Kapitänskurs B", date: "08.–15.05.2027", price: "1.500 €", id: "kapitaenkurs", start: "08.05.2027", anchor: "#kurs-kapitaen", detail: "/kurse/kapitaenskurs-b", desc: ru ? "Для будущих шкиперов: практика на яхте и подготовка к хорватскому экзамену категории B." : "Für angehende Skipper: Yachtpraxis und Vorbereitung auf die kroatische Prüfung der Kategorie B." },
     { name: ru ? "Манёвры в гавани" : "Hafenmanöver Intensiv", date: "15.–22.05.2027", price: "1.600 €", id: "hafenmanoever", start: "15.05.2027", anchor: "#kurs-hafenmanoever", detail: "/kurse/hafenmanoever-intensiv", desc: ru ? "Для шкиперов с правами: отрабатываем швартовку, отход и маневрирование в порту." : "Für Skipper mit Führerschein: Anlegen, Ablegen und Manövrieren im Hafen gezielt üben." },
   ];
-  const selectCourse = (event: React.MouseEvent<HTMLAnchorElement>, pkg: string, date: string) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const form = document.getElementById("kontakt");
-    if (!form) return;
-    event.preventDefault();
-    window.dispatchEvent(new CustomEvent("pontarea:preselect", { detail: { pkg, date } }));
-    form.scrollIntoView();
-  };
+
 
   return (
     <section id="hero" className="relative overflow-hidden bg-slate-950 pt-28 pb-12 text-slate-50 sm:pt-32 sm:pb-16">
@@ -189,7 +194,7 @@ const HeroSection = () => {
               <p className="mt-2 text-sm leading-relaxed text-slate-300">{course.desc}</p>
               <p className="mb-3 mt-auto pt-3 text-sm text-slate-300"><strong className="text-lg text-white tabular-nums">{course.price}</strong> {ru ? "стоимость курса с человека" : "Kursgebühr pro Person"}</p>
               <div className="flex flex-wrap gap-2">
-                <a href={(ru ? "/ru" : "/de") + "?course=" + course.id + "&date=" + course.id + "-" + course.start + "#kontakt"} onClick={(e) => selectCourse(e, course.id, course.id + "-" + course.start)} className="inline-flex min-h-11 items-center rounded-lg bg-cyan-200 px-3 text-sm font-bold text-slate-950 hover:bg-cyan-100">{ru ? "Запросить условия" : "Kursangebot anfragen"}</a>
+                <a href={inquiryHref(language, course.id, course.id + "-" + course.start)} onClick={(e) => selectCourse(e, course.id, course.id + "-" + course.start)} className="inline-flex min-h-11 items-center rounded-lg bg-cyan-200 px-3 text-sm font-bold text-slate-950 hover:bg-cyan-100">{ru ? "Запросить условия" : "Kursangebot anfragen"}</a>
                 <a href={ru ? course.anchor : course.detail} className="inline-flex min-h-11 items-center rounded-lg border border-slate-500 px-3 text-sm font-semibold hover:bg-slate-800">{ru ? "Подробнее и расходы" : "Details und Kosten"}</a>
               </div>
             </article>
@@ -678,7 +683,7 @@ const SkipperServiceSection = () => {
 const BookingFormSection = () => {
   const { t } = useLanguage();
   return (
-    <section id="kontakt" className="py-24 bg-gradient-to-b from-white via-sky-50 to-white relative overflow-hidden">
+    <section id="kontakt" className="scroll-mt-24 py-24 bg-gradient-to-b from-white via-sky-50 to-white relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-sky-100 rounded-full blur-3xl opacity-40" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-100 rounded-full blur-3xl opacity-40" />
       <div className="relative z-10 max-w-4xl mx-auto px-6">
@@ -807,8 +812,8 @@ const RetreatOffersSection = () => {
   const content = usePontareaContent();
   const imgs = content.retreatImages || {};
   const offers = [
-    { title: t('retreat.offer1Title'), text: t('retreat.offer1Text'), button: t('retreat.offer1Button'), href: language === "ru" ? "#kurs-kapitaen" : "/kurse/kapitaenskurs-b", img: imgs.offer1 || "/sailing-instructor-new.webp", alt: t('retreat.altTrainings') },
-    { title: t('retreat.offer2Title'), text: t('retreat.offer2Text'), button: t('retreat.offer2Button'), href: language === "ru" ? "#kurs-hafenmanoever" : "/kurse/hafenmanoever-intensiv", img: imgs.offer2 || "/harbor-maneuvers-new.webp", alt: t('retreat.altOnboard2') },
+    { title: t('retreat.offer1Title'), text: t('retreat.offer1Text'), button: t('retreat.offer1Button'), pkg: "kapitaenkurs", date: "kapitaenkurs-08.05.2027", href: inquiryHref(language, "kapitaenkurs", "kapitaenkurs-08.05.2027"), img: imgs.offer1 || "/sailing-instructor-new.webp", alt: t('retreat.altTrainings') },
+    { title: t('retreat.offer2Title'), text: t('retreat.offer2Text'), button: t('retreat.offer2Button'), pkg: "hafenmanoever", date: "hafenmanoever-15.05.2027", href: inquiryHref(language, "hafenmanoever", "hafenmanoever-15.05.2027"), img: imgs.offer2 || "/harbor-maneuvers-new.webp", alt: t('retreat.altOnboard2') },
     { title: t('retreat.offer3Title'), text: t('retreat.offer3Text'), button: t('retreat.offer3Button'), href: "#retreat-anfrage", img: imgs.offer3 || "/catamaran-retreat.webp", alt: t('retreat.altConcept') },
   ];
   return (
@@ -830,7 +835,7 @@ const RetreatOffersSection = () => {
               <div className="flex flex-col flex-1 p-7">
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{o.title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed flex-1">{o.text}</p>
-                <a href={o.href} className="mt-6 inline-block text-center py-3 px-5 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-semibold rounded-xl hover:shadow-lg transition-all">{o.button}</a>
+                <a href={o.href} onClick={o.pkg && o.date ? (e) => selectCourse(e, o.pkg!, o.date!) : undefined} className="mt-6 inline-block text-center py-3 px-5 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-semibold rounded-xl hover:shadow-lg transition-all">{o.button}</a>
               </div>
             </div>
           ))}
