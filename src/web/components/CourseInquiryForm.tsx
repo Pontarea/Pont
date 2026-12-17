@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { COURSE_KEYS, isCourseId, type CourseId } from '../../shared/courseInquiry';
+import { COURSE_KEYS, PUBLIC_COURSE_IDS, isPublicCourseId } from '../../shared/courseInquiry';
 
 const emptyForm = { name: '', email: '', phone: '', courseId: '', dateId: 'flexibel', participants: '1', message: '' };
 
@@ -9,13 +9,13 @@ export function CourseInquiryForm() {
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [preview, setPreview] = useState(false);
-  const courseKey = isCourseId(form.courseId) ? COURSE_KEYS[form.courseId] : null;
+  const courseKey = isPublicCourseId(form.courseId) ? COURSE_KEYS[form.courseId] : null;
   const dates = courseKey ? t(`courses.${courseKey}.dates`).split(',').map(s => s.trim()).filter(s => /^\d{2}\.\d{2}\.\d{4}$/.test(s) && s.split('.').reverse().join('') >= new Date().toISOString().slice(0, 10).replace(/-/g, '')) : [];
   const dateId = dates.some(d => `${form.courseId}-${d}` === form.dateId) ? form.dateId : 'flexibel';
 
   useEffect(() => {
     const preselect = (courseId: string, date?: string) => {
-      if (!isCourseId(courseId)) return;
+      if (!isPublicCourseId(courseId)) return;
       setForm(prev => ({ ...prev, courseId, dateId: date || 'flexibel' }));
       setStatus('idle');
     };
@@ -26,7 +26,7 @@ export function CourseInquiryForm() {
     window.addEventListener('pontarea:preselect', handler);
     const params = new URLSearchParams(window.location.search);
     const course = params.get('course');
-    if (course && isCourseId(course)) {
+    if (course && isPublicCourseId(course)) {
       preselect(course, params.get('date') ?? undefined);
       document.getElementById('kontakt')?.scrollIntoView();
     }
@@ -65,7 +65,7 @@ export function CourseInquiryForm() {
       <label className="block font-semibold">{t('contact.course')} *
         <select name="courseId" required className={inputClass} value={form.courseId} onChange={e => update('courseId', e.target.value)}>
           <option value="">{t('contact.coursePlaceholder')}</option>
-          {(Object.keys(COURSE_KEYS) as CourseId[]).map(id => <option key={id} value={id}>{t(`courses.${COURSE_KEYS[id]}.title`)} — {t(`courses.${COURSE_KEYS[id]}.price`)}</option>)}
+          {PUBLIC_COURSE_IDS.map(id => <option key={id} value={id}>{t(`courses.${COURSE_KEYS[id]}.title`)} — {t(`courses.${COURSE_KEYS[id]}.price`)}</option>)}
         </select>
       </label>
       <label className="block font-semibold">{t('contact.date')}

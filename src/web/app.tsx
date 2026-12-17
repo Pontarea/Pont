@@ -43,22 +43,20 @@ function App() {
 				<Route path="/coaches" component={CoachesPage} />
 				<Route path="/teilnehmerdaten" component={ParticipantIntake} />
 
-				{/* Kurzlink zum Frauenkurs: /ona (sprachneutral),
-				    /ru/ona und /de/ona erzwingen die Sprache. */}
-				<Route path="/ona" component={Index} />
-				<Route path="/ona/" component={Index} />
+				<Route path="/ona"><Redirect to="/" /></Route>
+				<Route path="/ona/"><Redirect to="/" /></Route>
 
 				{/* Russisch */}
 				<Route path="/ru" component={IndexRU} />
 				<Route path="/ru/" component={IndexRU} />
 				<Route path="/ru/coaches" component={CoachesRU} />
-				<Route path="/ru/ona" component={IndexRU} />
+				<Route path="/ru/ona"><Redirect to="/ru" /></Route>
 
 				{/* Deutsch (explizit) */}
 				<Route path="/de" component={IndexDE} />
 				<Route path="/de/" component={IndexDE} />
 				<Route path="/de/coaches" component={CoachesDE} />
-				<Route path="/de/ona" component={IndexDE} />
+				<Route path="/de/ona"><Redirect to="/de" /></Route>
 
 				<Route path="/admin" component={AdminFullPage} />
 				<Route path="/admin/login" component={AdminFullPage} />

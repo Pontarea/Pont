@@ -1,8 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { isPublicCourseId } from '../src/shared/courseInquiry';
 
 export function validateCourseInquiry(body: Record<string, unknown>): boolean {
   const courseId = body.courseId;
-  return (courseId === 'kapitaenkurs' || courseId === 'hafenmanoever' || courseId === 'frauenkurs')
+  return isPublicCourseId(courseId)
     && typeof body.name === 'string' && body.name.trim().length > 0 && body.name.length <= 120
     && typeof body.email === 'string' && body.email.length <= 160 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())
     && Number.isInteger(body.participants) && Number(body.participants) >= 1 && Number(body.participants) <= 6

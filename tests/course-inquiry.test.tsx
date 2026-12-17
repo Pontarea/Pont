@@ -8,6 +8,7 @@ import { previewContent } from '../preview/content';
 import handler from '../api/contact';
 import contentHandler from '../api/content';
 import HomePage from '../src/web/pages/index';
+import { faqContent } from '../src/web/components/faqContent';
 
 afterEach(() => { cleanup(); localStorage.clear(); window.history.replaceState({}, '', '/'); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
@@ -25,15 +26,18 @@ function fill() {
 }
 
 describe('DE/RU course inquiry', () => {
+  it.each(['de', 'ru'] as const)('%s: FAQ and search data do not advertise the retired course', lang => {
+    expect(JSON.stringify(faqContent[lang])).not.toMatch(/Sie legt selbst an|Я швартуюсь сама|Она швартуется сама|frauenkurs|kurs-ona/iu);
+  });
   for (const lang of ['de', 'ru'] as const) {
-    it(`${lang}: all three cards select the correct course/date and accept optional phone`, async () => {
+    it(`${lang}: both active courses select the correct course/date and accept optional phone`, async () => {
       const fetch = mockFetch(true); vi.stubGlobal('fetch', fetch); renderForm(lang);
-      for (const [pkg, date] of [['kapitaenkurs','kapitaenkurs-08.05.2027'],['hafenmanoever','hafenmanoever-15.05.2027'],['frauenkurs','flexibel']]) {
+      for (const [pkg, date] of [['kapitaenkurs','kapitaenkurs-08.05.2027'],['hafenmanoever','hafenmanoever-15.05.2027']]) {
         act(() => window.dispatchEvent(new CustomEvent('pontarea:preselect', { detail: { pkg, date } })));
         await waitFor(() => expect((document.querySelector('[name="courseId"]') as HTMLSelectElement).value).toBe(pkg));
         expect((document.querySelector('[name="dateId"]') as HTMLSelectElement).value).toBe(date);
         const options = [...document.querySelectorAll('[name="dateId"] option')].map(o => (o as HTMLOptionElement).value);
-        expect(options).toEqual(pkg === 'frauenkurs' ? ['flexibel'] : [date, 'flexibel']);
+        expect(options).toEqual([date, 'flexibel']);
         fill();
         fireEvent.submit(screen.getByRole('form'));
         await screen.findByText(lang === 'de' ? /Testanfrage angenommen/ : /Тестовая заявка принята/);
@@ -56,25 +60,34 @@ describe('DE/RU course inquiry', () => {
       await screen.findByText(lang === 'de' ? /Тестовая заявка принята/ : /Testanfrage angenommen/);
     });
   }
+  it.each(['de', 'ru'] as const)('%s: a retired inquiry link and event cannot preselect the old course', lang => {
+    window.history.replaceState({}, '', '/' + lang + '?course=frauenkurs#kontakt');
+    vi.stubGlobal('fetch', mockFetch(true)); renderForm(lang);
+    const select = document.querySelector('[name="courseId"]') as HTMLSelectElement;
+    expect([...select.options].map(o => o.value)).toEqual(['', 'kapitaenkurs', 'hafenmanoever']);
+    act(() => window.dispatchEvent(new CustomEvent('pontarea:preselect', { detail: { pkg: 'frauenkurs' } })));
+    expect(select.value).toBe('');
+  });
   it('messenger link uses the same form, and changing course resets an incompatible date', async () => {
     window.history.replaceState({}, '', '/ru?course=hafenmanoever#kontakt');
     vi.stubGlobal('fetch', mockFetch(true)); renderForm('ru');
     expect((document.querySelector('[name="courseId"]') as HTMLSelectElement).value).toBe('hafenmanoever');
     fireEvent.change(document.querySelector('[name="dateId"]')!, { target: { value: 'hafenmanoever-15.05.2027' } });
-    fireEvent.change(document.querySelector('[name="courseId"]')!, { target: { value: 'frauenkurs' } });
+    fireEvent.change(document.querySelector('[name="courseId"]')!, { target: { value: 'kapitaenkurs' } });
     expect((document.querySelector('[name="dateId"]') as HTMLSelectElement).value).toBe('flexibel');
     expect((document.querySelector('[name="email"]') as HTMLInputElement).required).toBe(true);
     expect((document.querySelector('[name="phone"]') as HTMLInputElement).required).toBe(false);
   });
-  it('the actual three course buttons connect to the shared form and the packet overrides old CMS values', async () => {
+  it('the two public course buttons connect to the shared form and the packet overrides old CMS values', async () => {
     vi.stubGlobal('fetch', mockFetch(true));
     Element.prototype.scrollIntoView = vi.fn();
     localStorage.setItem('language', 'de');
     render(<LanguageProvider><HomePage /></LanguageProvider>);
-    await screen.findByText('Termin auf Anfrage');
+    await waitFor(() => expect(document.querySelector('#kurs-kapitaen')).not.toBeNull());
+    expect(document.querySelector('#kurs-ona')).toBeNull();
     const buttons = [...document.querySelectorAll('#kurse button')].filter(button => button.textContent === 'Kursangebot anfragen');
-    expect(buttons).toHaveLength(3);
-    for (const [index, courseId] of ['kapitaenkurs','frauenkurs','hafenmanoever'].entries()) {
+    expect(buttons).toHaveLength(2);
+    for (const [index, courseId] of ['kapitaenkurs','hafenmanoever'].entries()) {
       fireEvent.click(buttons[index]);
       expect((document.querySelector('[name="courseId"]') as HTMLSelectElement).value).toBe(courseId);
     }
@@ -94,7 +107,7 @@ describe('real delivery handler with mocked Resend', () => {
   const req = (body: object) => ({ method: 'POST', headers: { 'x-forwarded-for': `test-${++ip}` }, body }) as any;
   it('rejects missing e-mail, invalid participant count and mismatched course/date without sending', async () => {
     const fetch = vi.fn(); vi.stubGlobal('fetch', fetch);
-    for (const body of [{ ...valid, email: '' }, { ...valid, participants: 7 }, { ...valid, dateId: 'hafenmanoever-15.05.2027' }, { ...valid, courseId: '' }]) {
+    for (const body of [{ ...valid, email: '' }, { ...valid, participants: 7 }, { ...valid, dateId: 'hafenmanoever-15.05.2027' }, { ...valid, courseId: '' }, { ...valid, courseId: 'frauenkurs', dateId: 'flexibel' }]) {
       const res = response(); await handler(req(body), res); expect(res.code).toBe(400);
     }
     expect(fetch).not.toHaveBeenCalled();
