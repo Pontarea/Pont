@@ -187,9 +187,9 @@ const HeroSection = () => {
         <h1 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{ru ? "Практические яхтенные курсы в Хорватии" : "Praxiskurse auf der Segelyacht in Kroatien"}</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-lg">{ru ? "Выбери курс под свой опыт. Одна неделя на борту, до шести участников." : "Wähle das Training, das zu deiner Erfahrung passt. Eine Woche an Bord, bis zu sechs Teilnehmende."}</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-5">
-          {courses.map((course, index) => (
+          {courses.map((course) => (
             <article key={course.id} className="flex min-w-0 flex-col rounded-2xl border border-slate-600 bg-slate-900/95 p-4 sm:p-6">
-              <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs font-semibold tabular-nums text-cyan-200"><span>{index === 0 ? "01" : "02"}</span><span>{course.date}</span></div>
+              <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs font-semibold tabular-nums text-cyan-200"><span>{course.date}</span></div>
               <h2 className="text-xl font-bold leading-tight sm:text-2xl">{course.name}</h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">{course.desc}</p>
               <p className="mb-3 mt-auto pt-3 text-sm text-slate-300"><strong className="text-lg text-white tabular-nums">{course.price}</strong> {ru ? "стоимость курса с человека" : "Kursgebühr pro Person"}</p>
