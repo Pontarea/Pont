@@ -10,7 +10,7 @@ export const faqContent = {
       {
         title: "Выбор курса",
         items: [
-          ["kurs-b", "Кому подходит капитанский курс B?", "Тем, кто хочет освоить управление яхтой, навигацию и основы безопасности. В программе теория, практика на борту и подготовка к хорватскому экзамену категории B."],
+          ["kurs-b", "Кому подходит капитанский курс B?", "Тем, кто хочет освоить управление яхтой, навигацию и основы безопасности. В программе теория, практика на борту и государственный экзамен Хорватии на категорию B в Шибенике."],
           ["hafenmanoever", "Чему учат на курсе Hafenmanöver?", "На курсе портовых манёвров отрабатываем подход к причалу, отход, швартовку, работу со швартовами и кранцами, маневрирование в ограниченном пространстве и взаимодействие экипажа."],
           ["teilnehmer", "Сколько человек в группе?", "До шести участников. Это даёт каждому время для практики за штурвалом."],
         ],
@@ -18,8 +18,8 @@ export const faqContent = {
       {
         title: "Экзамен и лицензия",
         items: [
-          ["pruefung", "Как оформляется экзамен на категорию B?", "Организуем подготовку к хорватскому экзамену. Вместе с предложением подтвердим дату, место и список необходимых документов. Экзаменационный сбор составляет 150 € с человека и оплачивается отдельно от курса."],
-          ["wiederholung", "Что делать, если я не сдам экзамен с первого раза?", "Экзамен можно пересдать в пятницу той же недели в Задаре. Уточним время пересдачи, возможность записи и применимые сборы. По запросу организуем трансфер за отдельную плату."],
+          ["pruefung", "Как оформляется экзамен на категорию B?", "Государственный экзамен на категорию B проходит в Шибенике. Точную дату и список необходимых документов подтвердим в предложении. Экзаменационный сбор составляет 150 € с человека и оплачивается отдельно от курса."],
+          ["wiederholung", "Что делать, если я не сдам экзамен с первого раза?", "Возможность пересдачи, место, дату и сборы уточняем отдельно."],
           ["vorbereitung", "Как подготовиться к капитанскому курсу B?", "Перед поездкой ознакомьтесь с учебными материалами. Начните с правил расхождения судов и навигационных огней. На борту с инструктором разберём, как применять эти правила на практике."],
         ],
       },
@@ -74,7 +74,7 @@ export const faqContent = {
       {
         title: "Kurswahl",
         items: [
-          ["kurs-b", "Für wen eignet sich der Kapitänkurs B?", "Für alle, die Yachtführung, Navigation und die Grundlagen der Sicherheit erlernen möchten. Der Kurs verbindet Theorie und Praxis an Bord mit der Vorbereitung auf die kroatische Prüfung der Kategorie B."],
+          ["kurs-b", "Für wen eignet sich der Kapitänkurs B?", "Für alle, die Yachtführung, Navigation und die Grundlagen der Sicherheit erlernen möchten. Zum Kurs gehören Theorie und Praxis an Bord sowie die staatliche kroatische Prüfung der Kategorie B in Šibenik."],
           ["hafenmanoever", "Was lerne ich im Kurs Hafenmanöver?", "Wir üben das An- und Ablegen, den Umgang mit Leinen und Fendern, das Manövrieren auf engem Raum und die Zusammenarbeit in der Crew."],
           ["teilnehmer", "Wie groß ist die Gruppe?", "Es nehmen bis zu sechs Personen teil. So bleibt für alle Zeit zum Üben am Ruder."],
         ],
@@ -82,8 +82,8 @@ export const faqContent = {
       {
         title: "Prüfung und Lizenz",
         items: [
-          ["pruefung", "Wie läuft die Prüfung für die Kategorie B ab?", "Wir bereiten dich auf die kroatische Prüfung vor. Termin, Ort und erforderliche Unterlagen stehen in deinem Angebot. Die Prüfungsgebühr von 150 € pro Person wird separat bezahlt."],
-          ["wiederholung", "Was passiert, wenn ich die Prüfung beim ersten Mal nicht bestehe?", "Du kannst die Prüfung am Freitag derselben Woche in Zadar wiederholen. Wir klären die Uhrzeit, die Anmeldung und etwaige Gebühren. Auf Wunsch organisieren wir einen kostenpflichtigen Transfer."],
+          ["pruefung", "Wie läuft die Prüfung für die Kategorie B ab?", "Die staatliche Prüfung der Kategorie B findet in Šibenik statt. Den genauen Termin und die erforderlichen Unterlagen bestätigen wir mit dem Angebot. Die Prüfungsgebühr von 150 € pro Person wird separat bezahlt."],
+          ["wiederholung", "Was passiert, wenn ich die Prüfung beim ersten Mal nicht bestehe?", "Ob und wann eine Wiederholung möglich ist und welche Gebühren anfallen, klären wir im Einzelfall."],
           ["vorbereitung", "Wie bereite ich mich auf den Kapitänkurs B vor?", "Schau dir vor der Anreise die Kursunterlagen an. Beginne mit den Ausweichregeln und der Lichterführung. An Bord übst du mit dem Trainer, wie du die Regeln praktisch anwendest."],
         ],
       },
