@@ -6,9 +6,9 @@
         "captain": {
           "title": "Kapitänkurs B",
           "dates": "08.05.2027",
-          "description": "Theorie und Praxis an Bord mit Vorbereitung auf die kroatische Prüfung der Kategorie B.",
+          "description": "Kurs und staatliche Prüfung: Theorie und Yachtpraxis an Bord, anschließend die kroatische Prüfung der Kategorie B in Šibenik.",
           "feature1": "Theorie und Praxis an Bord",
-          "feature2": "Vorbereitung auf die kroatische Prüfung der Kategorie B"
+          "feature2": "Staatliche Prüfung der Kategorie B in Šibenik"
         },
         "harbor": {
           "dates": "15.05.2027",
@@ -134,9 +134,9 @@
         "captain": {
           "title": "Капитанский курс B",
           "dates": "08.05.2027",
-          "description": "Теория и практика на яхте с подготовкой к хорватскому экзамену на категорию B.",
+          "description": "Курс и государственный экзамен: теория и практика на яхте, затем хорватский экзамен на категорию B в Шибенике (Šibenik).",
           "feature1": "Теория и практика на яхте",
-          "feature2": "Подготовка к хорватскому экзамену на категорию B",
+          "feature2": "Государственный экзамен на категорию B в Шибенике",
           "feature6": "До 6 участников"
         },
         "harbor": {
