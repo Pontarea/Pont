@@ -155,65 +155,53 @@ const Navigation = () => {
 // ============================================
 // HERO
 // ============================================
+const selectCourse = (event: React.MouseEvent<HTMLAnchorElement>, pkg: string, date: string) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const form = document.getElementById("kontakt");
+    if (!form) return;
+    event.preventDefault();
+    window.dispatchEvent(new CustomEvent("pontarea:preselect", { detail: { pkg, date } }));
+    form.scrollIntoView();
+  };
+
+const inquiryHref = (language: "de" | "ru", pkg: string, date: string) =>
+  (language === "ru" ? "/ru" : "/de") + "?course=" + pkg + "&date=" + date + "#kontakt";
+
 const HeroSection = () => {
-  const content = usePontareaContent();
-  const { t } = useLanguage();
-  const scrollToSection = (href: string) => document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+  const { language, t } = useLanguage();
+  const ru = language === "ru";
+  useEffect(() => { document.documentElement.lang = language; }, [language]);
+  const courses = [
+    { name: ru ? "Капитанский курс B" : "Kapitänskurs B", date: "08.–15.05.2027", price: "1.500 €", id: "kapitaenkurs", start: "08.05.2027", anchor: "#kurs-kapitaen", detail: "/kurse/kapitaenskurs-b", desc: ru ? "Для будущих шкиперов: практика на яхте и подготовка к хорватскому экзамену категории B." : "Für angehende Skipper: Yachtpraxis und Vorbereitung auf die kroatische Prüfung der Kategorie B." },
+    { name: ru ? "Манёвры в гавани" : "Hafenmanöver Intensiv", date: "15.–22.05.2027", price: "1.600 €", id: "hafenmanoever", start: "15.05.2027", anchor: "#kurs-hafenmanoever", detail: "/kurse/hafenmanoever-intensiv", desc: ru ? "Для шкиперов с правами: отрабатываем швартовку, отход и маневрирование в порту." : "Für Skipper mit Führerschein: Anlegen, Ablegen und Manövrieren im Hafen gezielt üben." },
+  ];
+
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-sky-50 via-white to-blue-50">
-      <div className="absolute inset-0">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-sky-100 rounded-full blur-3xl opacity-40" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-100 rounded-full blur-3xl opacity-40" />
-      </div>
-      <div className="absolute inset-0">
-        <img src={content.hero?.heroImage || "/sailing-instructor-new.webp"} alt="Yacht sailing in Croatia" className="w-full h-full object-cover opacity-30" />
-        <div className="absolute inset-0 bg-gradient-to-b from-sky-50/80 via-white/60 to-white/80" />
-      </div>
-      <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-20">
-        <div className="inline-flex items-center gap-2 bg-white/60 backdrop-blur-xl border border-sky-200 rounded-full px-4 py-2 mb-8 animate-fadeIn shadow-sm">
-          <span className="w-2 h-2 bg-gradient-to-r from-sky-500 to-blue-600 rounded-full animate-pulse" />
-          <span className="text-gray-700 text-sm tracking-wide font-medium">{t('hero.badge')}</span>
+    <section id="hero" className="relative overflow-hidden bg-slate-950 pt-28 pb-12 text-slate-50 sm:pt-32 sm:pb-16">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-70" style={{ backgroundImage: "radial-gradient(ellipse at 80% 20%, #0e4a64 0%, transparent 60%), linear-gradient(#1e3449 1px, transparent 1px), linear-gradient(90deg, #1e3449 1px, transparent 1px)", backgroundSize: "auto, 36px 36px, 36px 36px" }} />
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-600 pb-4 font-mono text-xs font-semibold uppercase tracking-widest text-cyan-200">
+          <span>Pontarea Yachting</span><span aria-hidden="true">/</span><span>{ru ? "Хорватия · Адриатика" : "Kroatien · Adria"}</span>
         </div>
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 tracking-tight animate-fadeInUp leading-tight">{t('hero.title')}</h1>
-        <p className="text-2xl text-sky-600 font-semibold mb-8 animate-fadeInUp animation-delay-200">{t('hero.subtitle')}</p>
-        <div className="max-w-2xl mx-auto mb-10 animate-fadeInUp animation-delay-400 bg-blue-50 border-l-4 border-sky-500 px-6 py-4 rounded">
-          <p className="text-gray-700 font-semibold mb-2">{t('hero.statsTitle')}</p>
-          <p className="text-gray-600">{t('hero.statsDescription')}</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto mb-12 animate-fadeInUp animation-delay-400">
-          {[
-            { icon: "📍", text: t('hero.location') },
-            { icon: "👥", text: t('hero.group') },
-            { icon: "⛵", text: t('hero.format') },
-            { icon: "🎯", text: t('hero.goal') },
-          ].map((item, idx) => (
-            <div key={idx} className="flex items-center gap-3 text-left">
-              <span className="text-2xl">{item.icon}</span>
-              <span className="text-gray-700 font-medium">{item.text}</span>
-            </div>
+        <h1 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{ru ? "Практические яхтенные курсы в Хорватии" : "Praxiskurse auf der Segelyacht in Kroatien"}</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-lg">{ru ? "Выбери курс под свой опыт. Одна неделя на борту, до шести участников." : "Wähle das Training, das zu deiner Erfahrung passt. Eine Woche an Bord, bis zu sechs Teilnehmende."}</p>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-5">
+          {courses.map((course, index) => (
+            <article key={course.id} className="flex min-w-0 flex-col rounded-2xl border border-slate-600 bg-slate-900/95 p-4 sm:p-6">
+              <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs font-semibold tabular-nums text-cyan-200"><span>{index === 0 ? "01" : "02"}</span><span>{course.date}</span></div>
+              <h2 className="text-xl font-bold leading-tight sm:text-2xl">{course.name}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">{course.desc}</p>
+              <p className="mb-3 mt-auto pt-3 text-sm text-slate-300"><strong className="text-lg text-white tabular-nums">{course.price}</strong> {ru ? "стоимость курса с человека" : "Kursgebühr pro Person"}</p>
+              <div className="flex flex-wrap gap-2">
+                <a href={inquiryHref(language, course.id, course.id + "-" + course.start)} onClick={(e) => selectCourse(e, course.id, course.id + "-" + course.start)} className="inline-flex min-h-11 items-center rounded-lg bg-cyan-200 px-3 text-sm font-bold text-slate-950 hover:bg-cyan-100">{ru ? "Запросить условия" : "Kursangebot anfragen"}</a>
+                <a href={ru ? course.anchor : course.detail} className="inline-flex min-h-11 items-center rounded-lg border border-slate-500 px-3 text-sm font-semibold hover:bg-slate-800">{ru ? "Подробнее и расходы" : "Details und Kosten"}</a>
+              </div>
+            </article>
           ))}
-          <div className="flex items-center gap-3 text-left col-span-1 md:col-span-2">
-            <span className="text-2xl">📅</span>
-            <span className="text-gray-700 font-medium">{t('hero.schedule')}</span>
-          </div>
         </div>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 animate-fadeInUp animation-delay-600">
-          <Button size="lg" onClick={() => scrollToSection("#kurse")} className="h-14 px-10 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-semibold text-lg rounded-full hover:shadow-lg transition-all duration-300">{t('hero.discover')}</Button>
-          <Button size="lg" variant="outline" onClick={() => scrollToSection("#kontakt")} className="h-14 px-10 border-2 border-sky-400 text-sky-600 font-semibold text-lg rounded-full hover:bg-sky-50 transition-all duration-300 bg-white">{t('hero.signupNow')}</Button>
-        </div>
-        <p className="text-gray-600 text-sm animate-fadeInUp animation-delay-600">{t('hero.answerTime')}</p>
-
+        <p className="mt-4 text-xs text-slate-300">{t("contact.nonbinding")}</p>
       </div>
-      <style>{`
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        .animate-fadeIn { animation: fadeIn 1s ease-out forwards; }
-        .animate-fadeInUp { animation: fadeInUp 1s ease-out forwards; }
-        .animation-delay-200 { animation-delay: 0.2s; opacity: 0; }
-        .animation-delay-400 { animation-delay: 0.4s; opacity: 0; }
-        .animation-delay-600 { animation-delay: 0.6s; opacity: 0; }
-      `}</style>
     </section>
   );
 };
@@ -695,7 +683,7 @@ const SkipperServiceSection = () => {
 const BookingFormSection = () => {
   const { t } = useLanguage();
   return (
-    <section id="kontakt" className="py-24 bg-gradient-to-b from-white via-sky-50 to-white relative overflow-hidden">
+    <section id="kontakt" className="scroll-mt-24 py-24 bg-gradient-to-b from-white via-sky-50 to-white relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-sky-100 rounded-full blur-3xl opacity-40" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-100 rounded-full blur-3xl opacity-40" />
       <div className="relative z-10 max-w-4xl mx-auto px-6">
@@ -820,13 +808,13 @@ const scrollTo = (href: string) =>
 
 // ---- Retreat offers intro (3 cards) ----
 const RetreatOffersSection = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const content = usePontareaContent();
   const imgs = content.retreatImages || {};
   const offers = [
-    { title: t('retreat.offer1Title'), text: t('retreat.offer1Text'), button: t('retreat.offer1Button'), img: imgs.offer1 || "/sailing-instructor-new.webp", alt: t('retreat.altTrainings') },
-    { title: t('retreat.offer2Title'), text: t('retreat.offer2Text'), button: t('retreat.offer2Button'), img: imgs.offer2 || "/harbor-maneuvers-new.webp", alt: t('retreat.altOnboard2') },
-    { title: t('retreat.offer3Title'), text: t('retreat.offer3Text'), button: t('retreat.offer3Button'), img: imgs.offer3 || "/catamaran-retreat.webp", alt: t('retreat.altConcept') },
+    { title: t('retreat.offer1Title'), text: t('retreat.offer1Text'), button: t('retreat.offer1Button'), pkg: "kapitaenkurs", date: "kapitaenkurs-08.05.2027", href: inquiryHref(language, "kapitaenkurs", "kapitaenkurs-08.05.2027"), img: imgs.offer1 || "/sailing-instructor-new.webp", alt: t('retreat.altTrainings') },
+    { title: t('retreat.offer2Title'), text: t('retreat.offer2Text'), button: t('retreat.offer2Button'), pkg: "hafenmanoever", date: "hafenmanoever-15.05.2027", href: inquiryHref(language, "hafenmanoever", "hafenmanoever-15.05.2027"), img: imgs.offer2 || "/harbor-maneuvers-new.webp", alt: t('retreat.altOnboard2') },
+    { title: t('retreat.offer3Title'), text: t('retreat.offer3Text'), button: t('retreat.offer3Button'), href: "#retreat-anfrage", img: imgs.offer3 || "/catamaran-retreat.webp", alt: t('retreat.altConcept') },
   ];
   return (
     <section id="retreats" className="py-24 bg-gradient-to-b from-white via-sky-50 to-white relative overflow-hidden">
@@ -847,7 +835,7 @@ const RetreatOffersSection = () => {
               <div className="flex flex-col flex-1 p-7">
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{o.title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed flex-1">{o.text}</p>
-                <a href="#retreat-anfrage" onClick={(e) => { e.preventDefault(); scrollTo("#retreat-anfrage"); }} className="mt-6 inline-block text-center py-3 px-5 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-semibold rounded-xl hover:shadow-lg transition-all">{o.button}</a>
+                <a href={o.href} onClick={o.pkg && o.date ? (e) => selectCourse(e, o.pkg!, o.date!) : undefined} className="mt-6 inline-block text-center py-3 px-5 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-semibold rounded-xl hover:shadow-lg transition-all">{o.button}</a>
               </div>
             </div>
           ))}
