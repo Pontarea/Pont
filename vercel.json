@@ -4,6 +4,11 @@
   "headers": [
     { "source": "/teilnehmerdaten", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ],
+  "redirects": [
+    { "source": "/mel{/}?", "destination": "/de/mel-on-boat", "permanent": false },
+    { "source": "/de/mel{/}?", "destination": "/de/mel-on-boat", "permanent": false },
+    { "source": "/ru/mel{/}?", "destination": "/ru/mel-on-boat", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/kurse/kapitaenskurs-b", "destination": "/kurse/kapitaenskurs-b.html" },
