@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Router } from 'wouter';
@@ -56,6 +57,7 @@ describe('MEL on Boat announcement', () => {
     open(`/${lang}`);
     expect(document.querySelectorAll(`a[href="${melOnBoatPath(lang)}"]`)).toHaveLength(3);
     expect(screen.getByRole('heading', { name: melOnBoatContent[lang].teaser.title })).toBeTruthy();
+    expect(screen.getByText(melOnBoatContent[lang].teaser.text)).toBeTruthy();
   });
 
   it.each(languages)('%s: form prepares its own local draft and never claims delivery', lang => {
@@ -96,9 +98,49 @@ describe('MEL on Boat announcement', () => {
     expect(calls()).toHaveLength(0);
   });
 
-  it.each(languages)('%s: no prices, age limits, route or phone contacts', lang => {
+  it.each(languages)('%s: names both people but leaves the 2027 crew open', lang => {
     open(melOnBoatPath(lang));
-    expect(JSON.stringify(melOnBoatContent[lang]) + document.body.textContent).not.toMatch(/€|EUR\b|Kroatien|Хорват|Marina|WhatsApp|\+49|14 bis 16|14–16/i);
+    const { team } = melOnBoatContent[lang];
+    for (const { name } of team.people) expect(screen.getByRole('heading', { name })).toBeTruthy();
+    expect(screen.getByText(team.note)).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/Psychologin|психолог(?!ическ)/i);
+    expect(document.querySelector('main svg[role="img"]')).toBeNull();
+  });
+
+  it.each(languages)('%s: example week, places and FAQ stay non-binding', lang => {
+    open(melOnBoatPath(lang));
+    const { plan, faq, faqMore } = melOnBoatContent[lang];
+    expect(plan.days).toHaveLength(7);
+    expect(faq).toHaveLength(5);
+    for (const text of [plan.note, plan.route, faqMore.text]) expect(screen.getByText(text)).toBeTruthy();
+    expect(screen.getByRole('link', { name: faqMore.link }).getAttribute('href')).toBe('https://mentor-in-boat.agency/');
+    expect(screen.getByRole('link', { name: faqMore.programs }).getAttribute('href')).toBe('https://munich-early-leaders.de/eltern');
+  });
+
+  it.each(languages)('%s: addresses parents without promising safety', lang => {
+    open(melOnBoatPath(lang));
+    const { hook, lead, relief, week, groups } = melOnBoatContent[lang];
+    for (const text of [hook, lead, relief.text, week.benefit, ...groups.text]) expect(screen.getByText(text)).toBeTruthy();
+    expect(screen.getByRole('link', { name: relief.cta }).getAttribute('href')).toBe('#interesse');
+    expect(document.body.textContent).not.toMatch(/sorglos|garantiert|rund um die Uhr|беззаботн|гарантируем|круглосуточн/i);
+  });
+
+  it.each(languages)('%s: shows the three local photos with names', lang => {
+    open(melOnBoatPath(lang));
+    const { photos } = melOnBoatContent[lang];
+    const images = [...document.querySelectorAll('main img')].map(img => [img.getAttribute('src'), img.getAttribute('alt')]);
+    expect(images).toEqual([
+      ['/mel/bogdan-skipper-yacht.webp', photos.hero],
+      ['/mel/bogdan-portrait.webp', photos.bogdan],
+      ['/mel/darya-portrait.webp', photos.darya],
+    ]);
+    for (const [src] of images) expect(existsSync(`public${src}`)).toBe(true);
+    expect(screen.getByText(photos.heroCaption)).toBeTruthy();
+  });
+
+  it.each(languages)('%s: no prices, age limits, fixed start or phone contacts', lang => {
+    open(melOnBoatPath(lang));
+    expect(JSON.stringify(melOnBoatContent[lang]) + document.body.textContent).not.toMatch(/€|EUR\b|Sukošan|Сукошан|Marina|Zadar|WhatsApp|\+49|14 bis 16|14–16/i);
     expect(document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"]')).toHaveLength(0);
   });
 
