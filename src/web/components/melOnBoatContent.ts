@@ -6,6 +6,14 @@ export const melOnBoatPath = (language: PilotLanguage) => `/${language}/mel-on-b
 /** One subject for both languages keeps these inquiries countable and apart from other offers. */
 export const MEL_SUBJECT = "Unverbindliches Interesse: MEL on Boat 22.–29.05.2027";
 
+interface TeamMember {
+  id: "bogdan" | "valentin" | "darya";
+  name: string;
+  role: string;
+  text: string;
+  background: string;
+}
+
 const de = {
   metaTitle: "MEL on Boat: Jugendsegeltörn 2027, Ankündigung | Pontarea",
   metaDescription: "Ankündigung: Jugendsegeltörn vom 22. bis 29. Mai 2027 in den bayerischen Pfingstferien, auch für Jugendliche ohne Vorkenntnisse. Jetzt unverbindlich Interesse anmelden.",
@@ -16,7 +24,7 @@ const de = {
   subtitle: "Jugendsegeltörn 2027",
   hook: "Ferien mit Verantwortung. Freiraum für Jugendliche – und für Eltern.",
   lead: "Für Mütter und Väter, die überlegen, wie ihr Teenager die Schulferien sinnvoll verbringen kann: eine Woche auf dem Segelboot mit Erholung, Teamarbeit und eigenen Aufgaben. Vor einer verbindlichen Teilnahme erfährst du, mit wem dein Kind unterwegs sein wird und wie die Begleitung organisiert ist.",
-  cta: "Unverbindlich Interesse anmelden",
+  cta: "Unverbindlich bei Pontarea anfragen",
   teaser: {
     title: "MEL on Boat – Jugendsegeltörn 2027",
     text: "22. bis 29. Mai 2027: In den Schulferien erleben Jugendliche eine praxisnahe Auszeit mit Teamarbeit und Eigenständigkeit, und Eltern gewinnen Freiraum. Auch ohne MEL- oder Segelerfahrung.",
@@ -26,13 +34,14 @@ const de = {
     hero: "Bogdan Zambrovskij mit Skipper-Kappe am Steuerrad einer Segelyacht",
     heroCaption: "Bogdan Zambrovskij · Segeltrainer und Jugendleiter",
     bogdan: "Portrait von Bogdan Zambrovskij",
+    valentin: "Portrait von Valentin Zarnikov",
     darya: "Portrait von Darya Toropenko",
   },
   facts: [
     ["Termin", "22. bis 29. Mai 2027, Samstag bis Samstag"],
     ["Ferien", "Bayerische Pfingstferien (18. bis 28. Mai), Rückkehr am Samstag danach"],
     ["Für wen", "Jugendliche, auch ohne Vorkenntnisse"],
-    ["Stand", "Ankündigung, verbindliche Anmeldung noch nicht möglich"],
+    ["Stand", "Ankündigung von Pontarea, verbindliche Anmeldung noch nicht möglich"],
   ],
   relief: {
     title: "Eine Ferienwoche, die auch Eltern entlastet.",
@@ -50,13 +59,14 @@ const de = {
   groups: {
     title: "Wir beginnen, Gruppen zu bilden",
     text: [
-      "Der Törn gehört zum Bildungsprogramm der Munich Early Leaders gGmbH, kurz MEL. Mitmachen können auch Jugendliche, die noch nie an einem MEL-Kurs teilgenommen haben.",
-      "Ziel von MEL ist es, Jugendliche auf ihre Selbstständigkeit vorzubereiten. Während des Törns übernehmen die verantwortlichen Erwachsenen einen Teil der Verantwortung.",
+      "Für Familien außerhalb von Munich Early Leaders (MEL) ist der Törn ein kommerzielles Angebot über Pontarea. Mitmachen können auch Jugendliche, die noch nie an einem MEL-Kurs teilgenommen haben. Den Anbieter und die Vertragsdetails teilen wir dir vor einer verbindlichen Buchung mit.",
+      "Die gemeinnützige Munich Early Leaders gGmbH hat ein eigenes Bildungsprogramm, das Jugendliche auf ihre Selbstständigkeit vorbereitet. Diese pädagogische Erfahrung fließt in den Törn ein, MEL verkauft ihn aber nicht. Während des Törns übernehmen die verantwortlichen Erwachsenen einen Teil der Verantwortung.",
       "Wir stellen die Gruppen bewusst zusammen. In einem persönlichen Vorgespräch mit Eltern und Jugendlichen klären wir, ob das Format und die Gruppe passen. Nicht jede Anfrage führt automatisch zur Teilnahme. Das hilft, eine respektvolle, tragfähige Gruppendynamik zu fördern.",
-      "Eine weitere Gruppe bilden wir nur, wenn genug Familien Interesse haben und die Organisation gesichert ist. Eine Interessensmeldung ist deshalb keine Zusage für einen Platz.",
+      "Je nach Zahl der Anfragen bilden wir mehrere Crews und können mit zwei oder drei Yachten gemeinsam unterwegs sein. Für jede Crew planen wir eine eigene Skipper-Betreuung und stellen das erforderliche Begleitteam entsprechend der Gruppengröße zusammen. Kommt eine zweite Crew zustande, leitet Valentin Zarnikov ihre Yacht.",
+      "Wie viele Crews und Yachten es werden, hängt von Nachfrage und Planung ab. Boote sind noch nicht bestätigt, und eine Interessensmeldung ist keine Zusage für einen Platz.",
     ],
     openTitle: "Noch offen",
-    open: "Startort und genaue Route, Boot und Unterkunft, Betreuungsteam und Aufsicht, Altersgrenzen, Preis, Teilnahmebedingungen, Sicherheitskonzept und Versicherungen. Eine Förderung ist nicht bestätigt.",
+    open: "Startort und genaue Route, Boot und Unterkunft, Altersgrenzen, Preis, Teilnahmebedingungen, Sicherheitskonzept und Versicherungen. Eine Förderung ist nicht bestätigt. Wer die Gruppe konkret betreut und wen du erreichst, erfährst du vor der verbindlichen Anmeldung.",
   },
   plan: {
     title: "So könnte die Woche aussehen",
@@ -87,35 +97,43 @@ const de = {
     title: "Wer hinter dem Törn steht",
     people: [
       {
-        id: "bogdan" as "bogdan" | "darya",
+        id: "bogdan",
         name: "Bogdan Zambrovskij",
         role: "Kursleitung und dein Ansprechpartner",
-        text: "Bogdan ist Segeltrainer und Jugendleiter. Als Gründer und Geschäftsführer der Munich Early Leaders gGmbH verantwortet er das Programm.",
+        text: "Bogdan ist Segeltrainer und Jugendleiter. Als Gründer und Geschäftsführer der Munich Early Leaders gGmbH verantwortet er deren Bildungsprogramm.",
         background: "Jugendmentor, zertifizierter Mediator und Verfahrensbeistand, MBA",
       },
       {
-        id: "darya" as "bogdan" | "darya",
+        id: "valentin",
+        name: "Valentin Zarnikov",
+        role: "Kapitän und Segelcoach",
+        text: "Valentin bringt langjährige Segelerfahrung mit. Er führt die zweite Yacht, falls eine zweite Crew zustande kommt und ihre Organisation gesichert ist.",
+        background: "Navigation, Wetterbeobachtung, Seemannschaft und technische Abläufe an Bord",
+      },
+      {
+        id: "darya",
         name: "Darya Toropenko",
         role: "Organisation und Familienperspektive",
         text: "In der bisherigen Jugendarbeit koordiniert Darya die Organisation und ist für Eltern ansprechbar. Diese Erfahrung bringt sie in die Vorbereitung ein.",
         background: "Psychologische Beraterin und zertifizierte Verfahrensbeiständin",
       },
-    ],
-    note: "Wer 2027 an Bord betreut und wie die Aufsicht genau geregelt ist, steht noch nicht fest. Das gilt auch für Daryas Teilnahme.",
+    ] as TeamMember[],
+    note: "Im persönlichen Vorgespräch besprechen wir mit Eltern und Jugendlichen die organisatorischen Details, die Betreuung an Bord und die Regeln für die gemeinsame Woche.",
+    network: "Zu unserem Netzwerk gehören Absolventinnen und Absolventen unserer Segelkurse, die beruflich als Pädagogen, Psychologen oder Jugendtrainer tätig sind. Je nach Gruppengröße können wir geeignete Fachkräfte einbeziehen, um Segelpraxis, pädagogische Begleitung und verantwortungsvolle Organisation zu verbinden.",
     link: "Mehr über Munich Early Leaders",
   },
   faqTitle: "Was Eltern oft fragen",
   faq: [
     ["mel", "Kann mein Kind auch ohne MEL-Kurs mitfahren?", "Ja. Der Törn ist auch für Jugendliche offen, die MEL noch nicht kennen."],
     ["erfahrung", "Braucht mein Kind Segelerfahrung, und wie alt muss es sein?", "Erfahrung ist nicht nötig, an Bord geht es um die Grundlagen. Der Törn führt zu keinem Segelschein und ist keine Therapie. Altersgrenzen stehen noch nicht fest. Das klären wir im Vorgespräch vor verbindlicher Teilnahme."],
-    ["sicherheit", "Wer ist an Bord für die Sicherheit verantwortlich?", "Das Boot führt immer der verantwortliche Skipper, und die Jugendlichen sind unter Aufsicht von Erwachsenen. Wer genau zur Crew gehört, das Sicherheitskonzept und die Versicherungen sind noch offen. Das klären wir im Vorgespräch vor verbindlicher Teilnahme."],
+    ["sicherheit", "Wer ist an Bord für die Sicherheit verantwortlich?", "Das Boot führt immer der verantwortliche Skipper, und die Jugendlichen sind unter Aufsicht von Erwachsenen. Sind mehrere Yachten gemeinsam unterwegs, planen wir für jede Crew einen eigenen Skipper. Vor der verbindlichen Anmeldung nennen wir dir die konkrete Betreuung und die Kontakte. Auch Sicherheitskonzept und Versicherungen klären wir im Vorgespräch vor verbindlicher Teilnahme."],
     ["alltag", "Wie ist es mit Kabinen, Essen, Gesundheit und Kontakt nach Hause?", "Kochen und Ordnung halten gehören zu den gemeinsamen Aufgaben. Kabinen, Verpflegung und Erreichbarkeit stehen noch nicht fest. Das klären wir im Vorgespräch vor verbindlicher Teilnahme. Auch Allergien und Gesundheit besprechen wir erst dort und vertraulich. Bitte sende jetzt keine Gesundheitsdaten."],
-    ["weiter", "Was passiert nach meiner Interessensmeldung, und was kostet der Törn?", "Du kommst auf eine unverbindliche Interessensliste, und wir können dich informieren, sobald es Neues gibt. Das ist keine Platzgarantie, und du zahlst nichts. Der Preis wird erst noch kalkuliert, eine Förderung ist nicht bestätigt."],
+    ["weiter", "Was passiert nach meiner Interessensmeldung, und was kostet der Törn?", "Du kommst auf eine unverbindliche Interessensliste von Pontarea, und wir können dich informieren, sobald es Neues gibt. Das ist keine Platzgarantie, und du zahlst nichts. Der Preis wird erst noch kalkuliert, eine Förderung ist nicht bestätigt."],
   ],
   faqMore: {
     text: "Dort findest du ältere Angaben. Termine, Preise, Alter, Route und Betreuung von damals gelten nicht für 2027.",
     link: "Weitere Fragen zur bisherigen Segelwoche",
-    programs: "Weitere Programme bei Munich Early Leaders",
+    programs: "Entdecken Sie weitere Programme von Munich Early Leaders",
   },
   form: {
     title: "Interesse anmelden",
@@ -166,7 +184,7 @@ const ru: MelCopy = {
   subtitle: "Парусная неделя для подростков 2027",
   hook: "Каникулы с ответственностью. Больше свободы подросткам – и родителям.",
   lead: "Для мам и пап, которые думают, как подростку провести школьные каникулы с пользой: неделя на парусной яхте, где есть отдых, работа в команде и свои задачи. До обязательной записи ты узнаешь, с кем поедет твой ребёнок и как будет организовано сопровождение.",
-  cta: "Сообщить об интересе без обязательств",
+  cta: "Отправить запрос в Pontarea без обязательств",
   teaser: {
     title: "MEL on Boat – парусная неделя для подростков 2027",
     text: "С 22 по 29 мая 2027: в школьные каникулы подростки отдыхают и учатся на практике самостоятельности и работе в команде, а у родителей появляется время для себя. Можно без опыта в MEL и под парусом.",
@@ -176,13 +194,14 @@ const ru: MelCopy = {
     hero: "Богдан Замбровский в кепке с надписью Skipper у штурвала парусной яхты",
     heroCaption: "Богдан Замбровский · инструктор по парусному спорту и руководитель молодёжных групп",
     bogdan: "Портрет: Богдан Замбровский",
+    valentin: "Портрет: Валентин Жарников",
     darya: "Портрет: Дарья Торопенко",
   },
   facts: [
     ["Когда", "С 22 по 29 мая 2027, с субботы по субботу"],
     ["Каникулы", "Каникулы на Троицу в Баварии (18–28 мая), возвращение в субботу после них"],
     ["Для кого", "Для подростков, можно без подготовки"],
-    ["Статус", "Анонс, обязательная запись пока невозможна"],
+    ["Статус", "Анонс Pontarea, обязательная запись пока невозможна"],
   ],
   relief: {
     title: "Неделя каникул, которая даёт передышку и родителям.",
@@ -200,13 +219,14 @@ const ru: MelCopy = {
   groups: {
     title: "Мы начинаем собирать группы",
     text: [
-      "Поездка проходит в рамках образовательной программы Munich Early Leaders gGmbH, сокращённо MEL. Участвовать могут и подростки, которые никогда не были на курсах MEL.",
-      "Цель MEL – подготовить подростков к самостоятельной жизни. Во время поездки ответственные взрослые берут на себя часть ответственности.",
+      "Для семей, не связанных с Munich Early Leaders (MEL), это коммерческое предложение через Pontarea. Участвовать могут и подростки, которые никогда не были на курсах MEL. Кто выступает поставщиком и каковы условия договора, мы сообщим до обязательного бронирования.",
+      "У некоммерческой организации Munich Early Leaders gGmbH есть своя образовательная программа, которая готовит подростков к самостоятельной жизни. Этот педагогический опыт мы используем в поездке, но MEL её не продаёт. Во время поездки ответственные взрослые берут на себя часть ответственности.",
       "Мы собираем группы осознанно. На личной предварительной встрече с родителями и подростком мы выясняем, подходят ли формат и группа. Не каждая заявка автоматически означает участие. Это помогает создать в группе уважительную атмосферу и взаимную поддержку.",
-      "Ещё одну группу мы соберём, только если заинтересуется достаточно семей и организация будет обеспечена. Поэтому сообщение об интересе не гарантирует место.",
+      "В зависимости от числа заявок мы соберём несколько экипажей и сможем идти вместе на двух или трёх яхтах. Для каждого экипажа мы планируем отдельного шкипера и подбираем нужную команду сопровождения по размеру группы. Если соберётся второй экипаж, его яхту поведёт Валентин Жарников.",
+      "Сколько будет экипажей и яхт, зависит от спроса и подготовки. Яхты пока не подтверждены, и сообщение об интересе не гарантирует место.",
     ],
     openTitle: "Пока не решено",
-    open: "Место старта и точный маршрут, яхта и размещение, команда сопровождения и присмотр, возрастные рамки, цена, условия участия, меры безопасности и страхование. Финансовая поддержка не подтверждена.",
+    open: "Место старта и точный маршрут, яхта и размещение, возрастные рамки, цена, условия участия, меры безопасности и страхование. Финансовая поддержка не подтверждена. Кто именно будет сопровождать группу и с кем можно связаться, ты узнаешь до обязательной записи.",
   },
   plan: {
     title: "Как может пройти неделя",
@@ -240,8 +260,15 @@ const ru: MelCopy = {
         id: "bogdan",
         name: "Богдан Замбровский",
         role: "Руководитель курса, к нему можно обращаться",
-        text: "Богдан – инструктор по парусному спорту и руководитель молодёжных групп (Jugendleiter). Как основатель и управляющий директор Munich Early Leaders gGmbH он отвечает за программу.",
+        text: "Богдан – инструктор по парусному спорту и руководитель молодёжных групп (Jugendleiter). Как основатель и управляющий директор Munich Early Leaders gGmbH он отвечает за её образовательную программу.",
         background: "Наставник подростков, сертифицированный медиатор и Verfahrensbeistand (представитель интересов ребёнка в суде), MBA",
+      },
+      {
+        id: "valentin",
+        name: "Валентин Жарников",
+        role: "Капитан и тренер по парусному спорту",
+        text: "У Валентина многолетний опыт хождения под парусом. Он поведёт вторую яхту, если соберётся второй экипаж и его организация будет обеспечена.",
+        background: "Навигация, наблюдение за погодой, морская практика и работа с техникой на борту",
       },
       {
         id: "darya",
@@ -251,21 +278,22 @@ const ru: MelCopy = {
         background: "Психологический консультант и сертифицированный Verfahrensbeistand (представитель интересов ребёнка в суде)",
       },
     ],
-    note: "Кто будет сопровождать подростков на борту в 2027 году и как именно будет организован присмотр, пока не решено. Это относится и к участию Дарьи.",
+    note: "На личной предварительной встрече мы обсудим с родителями и подростками организационные детали, сопровождение на борту и правила совместной недели.",
+    network: "В нашу сеть входят выпускники наших парусных курсов, которые работают педагогами, психологами или тренерами для молодёжи. В зависимости от размера группы мы можем привлечь подходящих специалистов, чтобы соединить парусную практику, педагогическое сопровождение и ответственную организацию.",
     link: "Подробнее о Munich Early Leaders",
   },
   faqTitle: "О чём часто спрашивают родители",
   faq: [
     ["mel", "Можно ли поехать, если ребёнок не был на курсах MEL?", "Да. Поездка открыта и для подростков, которые ещё не знакомы с MEL."],
     ["erfahrung", "Нужен ли опыт и с какого возраста можно?", "Опыт не нужен, на борту речь идёт об основах. Поездка не даёт прав на управление яхтой и не является терапией. Возрастные рамки ещё не определены. Это мы обсудим на предварительной встрече до обязательной записи."],
-    ["sicherheit", "Кто отвечает за безопасность на борту?", "Яхтой всегда управляет ответственный шкипер, а подростки находятся под присмотром взрослых. Состав команды, меры безопасности и страхование пока не определены. Это мы обсудим на предварительной встрече до обязательной записи."],
+    ["sicherheit", "Кто отвечает за безопасность на борту?", "Яхтой всегда управляет ответственный шкипер, а подростки находятся под присмотром взрослых. Если вместе идут несколько яхт, мы планируем отдельного шкипера для каждого экипажа. До обязательной записи мы сообщим, кто именно будет сопровождать группу и с кем можно связаться. Меры безопасности и страхование тоже обсудим на предварительной встрече до записи."],
     ["alltag", "Как будет с каютами, едой, здоровьем и связью с домом?", "Готовка и порядок входят в общие задачи. Каюты, питание и связь пока не определены. Это мы обсудим на предварительной встрече до обязательной записи. Об аллергиях и здоровье тоже поговорим только там и конфиденциально. Пожалуйста, не присылай сейчас данные о здоровье."],
-    ["weiter", "Что будет после сообщения об интересе и сколько стоит поездка?", "Ты попадёшь в список интересующихся без обязательств, и мы сможем рассказать, когда появятся новости. Это не гарантирует место, и платить ничего не нужно. Цену мы ещё рассчитываем, финансовая поддержка не подтверждена."],
+    ["weiter", "Что будет после сообщения об интересе и сколько стоит поездка?", "Ты попадёшь в список интересующихся Pontarea без обязательств, и мы сможем рассказать, когда появятся новости. Это не гарантирует место, и платить ничего не нужно. Цену мы ещё рассчитываем, финансовая поддержка не подтверждена."],
   ],
   faqMore: {
     text: "Там более старая информация на немецком и русском. Прежние даты, цены, возраст, маршрут и сопровождение не действуют для 2027 года.",
     link: "Другие вопросы о прошлой парусной неделе",
-    programs: "Другие программы Munich Early Leaders",
+    programs: "Откройте для себя другие программы Munich Early Leaders",
   },
   form: {
     title: "Сообщить об интересе",

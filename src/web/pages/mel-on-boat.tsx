@@ -110,9 +110,9 @@ function MelPage({ lang }: { lang: PilotLanguage }) {
         <section id="team" className="py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <h2 className={h2}>{copy.team.title}</h2>
-            <ul className="mt-8 grid gap-6 lg:grid-cols-2">
+            <ul className="mt-8 grid gap-6 lg:grid-cols-3">
               {copy.team.people.map(person => (
-                <li key={person.name} className="flex flex-col gap-6 rounded-2xl border border-sky-200 bg-white p-6 shadow-sm sm:flex-row">
+                <li key={person.name} className="flex flex-col gap-6 rounded-2xl border border-sky-200 bg-white p-6 shadow-sm sm:flex-row lg:flex-col">
                   <img src={`/mel/${person.id}-portrait.webp`} alt={copy.photos[person.id]} width={320} height={400} loading="lazy" className="aspect-[4/5] w-40 shrink-0 self-start rounded-xl object-cover" />
                   <div className="min-w-0">
                     <h3 className="text-xl font-bold text-gray-900">{person.name}</h3>
@@ -124,6 +124,7 @@ function MelPage({ lang }: { lang: PilotLanguage }) {
               ))}
             </ul>
             <p className="mt-6 max-w-3xl leading-relaxed text-gray-700">{copy.team.note}</p>
+            <p className="mt-4 max-w-3xl leading-relaxed text-gray-700">{copy.team.network}</p>
             <a href="https://munich-early-leaders.de/" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sky-800 underline">{copy.team.link}</a>
           </div>
         </section>
@@ -203,7 +204,9 @@ function MelPage({ lang }: { lang: PilotLanguage }) {
               <a href="https://mentor-in-boat.agency/" target="_blank" rel="noreferrer" className="font-semibold text-sky-800 underline">{copy.faqMore.link}</a>
               <span className="mt-1 block text-sm">{copy.faqMore.text}</span>
             </p>
-            <a href="https://munich-early-leaders.de/eltern" target="_blank" rel="noreferrer" className="mt-4 inline-block font-semibold text-sky-800 underline">{copy.faqMore.programs}</a>
+            <a href="https://munich-early-leaders.de/eltern" target="_blank" rel="noreferrer" className="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-sky-300 bg-white p-5 text-lg font-bold leading-snug text-sky-800 shadow-sm hover:border-sky-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700 sm:p-6">
+              {copy.faqMore.programs}<span aria-hidden="true">→</span>
+            </a>
           </div>
         </section>
 

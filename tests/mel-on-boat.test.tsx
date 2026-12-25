@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Router } from 'wouter';
@@ -98,12 +98,16 @@ describe('MEL on Boat announcement', () => {
     expect(calls()).toHaveLength(0);
   });
 
-  it.each(languages)('%s: names both people but leaves the 2027 crew open', lang => {
+  it.each(languages)('%s: introduces the team and keeps the second group conditional', lang => {
     open(melOnBoatPath(lang));
-    const { team } = melOnBoatContent[lang];
+    const { team, groups } = melOnBoatContent[lang];
+    expect(team.people.map(({ id }) => id)).toEqual(['bogdan', 'valentin', 'darya']);
+    expect(team.people[1].text).toMatch(/falls eine zweite Crew|если соберётся второй экипаж/);
+    expect(groups.text[4]).toMatch(/nicht bestätigt.*keine Zusage|не подтверждены.*не гарантирует/);
+    expect(document.body.textContent).not.toMatch(/Daryas Teilnahme|участию Дарьи|steht noch nicht fest\. Das gilt/);
     for (const { name } of team.people) expect(screen.getByRole('heading', { name })).toBeTruthy();
-    expect(screen.getByText(team.note)).toBeTruthy();
-    expect(document.body.textContent).not.toMatch(/Psychologin|психолог(?!ическ)/i);
+    for (const text of [team.note, team.network]) expect(screen.getByText(text)).toBeTruthy();
+    expect(JSON.stringify(team.people)).not.toMatch(/Psychologin|психолог(?!ическ)/i);
     expect(document.querySelector('main svg[role="img"]')).toBeNull();
   });
 
@@ -125,13 +129,14 @@ describe('MEL on Boat announcement', () => {
     expect(document.body.textContent).not.toMatch(/sorglos|garantiert|rund um die Uhr|беззаботн|гарантируем|круглосуточн/i);
   });
 
-  it.each(languages)('%s: shows the three local photos with names', lang => {
+  it.each(languages)('%s: shows the four local photos with names', lang => {
     open(melOnBoatPath(lang));
     const { photos } = melOnBoatContent[lang];
     const images = [...document.querySelectorAll('main img')].map(img => [img.getAttribute('src'), img.getAttribute('alt')]);
     expect(images).toEqual([
       ['/mel/bogdan-skipper-yacht.webp', photos.hero],
       ['/mel/bogdan-portrait.webp', photos.bogdan],
+      ['/mel/valentin-portrait.webp', photos.valentin],
       ['/mel/darya-portrait.webp', photos.darya],
     ]);
     for (const [src] of images) expect(existsSync(`public${src}`)).toBe(true);
@@ -142,6 +147,25 @@ describe('MEL on Boat announcement', () => {
     open(melOnBoatPath(lang));
     expect(JSON.stringify(melOnBoatContent[lang]) + document.body.textContent).not.toMatch(/€|EUR\b|Sukošan|Сукошан|Marina|Zadar|WhatsApp|\+49|14 bis 16|14–16/i);
     expect(document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"]')).toHaveLength(0);
+  });
+
+  it.each([
+    ['de', 'Angebot über Pontarea', 'MEL verkauft ihn aber nicht', /gehört zum Bildungsprogramm/],
+    ['ru', 'предложение через Pontarea', 'MEL её не продаёт', /в рамках образовательной программы/],
+  ] as const)('%s: Pontarea offers the trip, MEL does not sell it', (lang, offer, separate, old) => {
+    open(melOnBoatPath(lang));
+    for (const text of [offer, separate]) expect(document.querySelector('main')!.textContent).toContain(text);
+    expect(document.body.textContent).not.toMatch(old);
+    expect(screen.getAllByRole('link', { name: melOnBoatContent[lang].cta })).toHaveLength(2);
+  });
+
+  it('short links redirect to the announcement without touching the photos in /mel/', () => {
+    const { redirects } = JSON.parse(readFileSync('vercel.json', 'utf8'));
+    expect(redirects.map(({ source, destination }: Record<string, string>) => [source, destination])).toEqual([
+      ['/mel{/}?', melOnBoatPath('de')],
+      ['/de/mel{/}?', melOnBoatPath('de')],
+      ['/ru/mel{/}?', melOnBoatPath('ru')],
+    ]);
   });
 
   it.each([
