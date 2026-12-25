@@ -17,6 +17,8 @@
     "subOnboard": "Жизнь на борту",
     "subSafety": "Безопасность",
     "subCost": "Структура стоимости",
+    "fatherChild": "Папа и ребёнок",
+    "fatherChildNote": "Анонс",
     "subForm": "Отправить запрос"
   },
   "hero": {

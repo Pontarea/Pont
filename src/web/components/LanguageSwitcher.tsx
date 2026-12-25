@@ -1,11 +1,17 @@
 import { useLanguage } from '../contexts/LanguageContext';
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ onChange }: { onChange?: (language: 'de' | 'ru') => void }) {
   const { language, setLanguage } = useLanguage();
+
+  const switchLanguage = () => {
+    const next = language === 'de' ? 'ru' : 'de';
+    setLanguage(next);
+    onChange?.(next);
+  };
 
   return (
     <button
-      onClick={() => setLanguage(language === 'de' ? 'ru' : 'de')}
+      onClick={switchLanguage}
       className="flex items-center justify-center w-10 h-10 hover:opacity-80 rounded-full transition-all"
       title={language === 'de' ? 'Переключить на русский' : 'Auf Deutsch umschalten'}
     >

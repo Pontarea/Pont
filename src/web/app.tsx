@@ -3,6 +3,7 @@ import { Redirect, Route, Switch } from "wouter";
 import Index from "./pages/index";
 import ParticipantIntake from "./pages/participant-intake";
 import CoachesPage from "./pages/coaches";
+import FatherChildPage from "./pages/father-child";
 import AdminFullPage from "./pages/admin-full";
 import AdminResetPassword from "./pages/admin-reset-password";
 import ImpressumPage from "./pages/impressum";
@@ -42,6 +43,11 @@ function App() {
 				<Route path="/" component={Index} />
 				<Route path="/coaches" component={CoachesPage} />
 				<Route path="/teilnehmerdaten" component={ParticipantIntake} />
+
+				{/* Ankündigung Vater & Kind: eine Route für beide Sprachen,
+				    damit Formulareingaben den Sprachwechsel überstehen. */}
+				<Route path="/vater-kind" component={FatherChildPage} />
+				<Route path="/:lang/vater-kind" component={FatherChildPage} />
 
 				<Route path="/ona"><Redirect to="/" /></Route>
 				<Route path="/ona/"><Redirect to="/" /></Route>

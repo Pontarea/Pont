@@ -238,6 +238,31 @@ export const DatenschutzPageStyled = () => {
             <li>Nationalität / Reisepassdaten (für Prüfungsanmeldung)</li>
             <li>Zahlungsdaten</li>
           </ul>
+          {language === 'ru' ? (
+            <>
+              <p className="font-semibold mt-2">Если вы без обязательств сообщаете об интересе к проекту «Папа и ребёнок» (планируется на август или сентябрь 2027):</p>
+              <ul className="list-disc list-inside space-y-1">
+                <li>Имя родителя и адрес электронной почты</li>
+                <li>Желаемый период (по желанию)</li>
+                <li>Примерная возрастная группа ребёнка (по желанию), никаких других данных о ребёнке</li>
+              </ul>
+              <p>Данные вы указываете добровольно. Мы используем их, чтобы оценить интерес к пилотному проекту и рассказать вам о нём. Правовое основание – ваше согласие (ст. 6 п. 1 лит. a GDPR), которое вы даёте, отправляя письмо.</p>
+              <p>Форма лишь готовит письмо в вашем браузере. Сайт не передаёт и не сохраняет введённые данные. Мы получаем их, только когда вы сами отправляете письмо из своей почтовой программы.</p>
+              <p>Мы храним эти данные для ответа вам не дольше 6 месяцев после завершения переписки. Согласие можно отозвать в любой момент: <a href="mailto:info@pontarea.de" className="text-sky-600 hover:underline">info@pontarea.de</a>.</p>
+            </>
+          ) : (
+            <>
+              <p className="font-semibold mt-2">Bei der unverbindlichen Interessensmeldung „Vater &amp; Kind“ (geplant für August oder September 2027):</p>
+              <ul className="list-disc list-inside space-y-1">
+                <li>Name des Elternteils und E-Mail-Adresse</li>
+                <li>Gewünschter Zeitraum (freiwillig)</li>
+                <li>Grobe Altersgruppe des Kindes (freiwillig), keine weiteren Angaben zum Kind</li>
+              </ul>
+              <p>Die Angaben sind freiwillig. Wir nutzen sie, um das Interesse am Pilotangebot zu prüfen und Sie darüber zu informieren. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie mit dem Senden der E-Mail erteilen.</p>
+              <p>Das Formular bereitet nur eine E-Mail in Ihrem Browser vor. Die Website überträgt und speichert Ihre Eingaben nicht. Wir erhalten sie erst, wenn Sie die E-Mail selbst mit Ihrem E-Mail-Programm senden.</p>
+              <p>Wir speichern die Angaben für die Rückmeldung bis zu 6 Monate nach Abschluss der Kommunikation. Ihre Einwilligung können Sie jederzeit widerrufen: <a href="mailto:info@pontarea.de" className="text-sky-600 hover:underline">info@pontarea.de</a>.</p>
+            </>
+          )}
         </div>
       ),
     },
@@ -334,7 +359,7 @@ export const DatenschutzPageStyled = () => {
           <p className="mt-2"><strong>CMT EXPERT SERVIS s.r.o. · Pontarea</strong></p>
           <p>E-Mail: <a href="mailto:info@pontarea.de" className="text-sky-600 hover:underline">info@pontarea.de</a></p>
           <p>Telefon: <a href="tel:+491764443667" className="text-sky-600 hover:underline">+49 176 44437667</a></p>
-          <p className="mt-4 text-sm text-gray-500"><strong>Stand:</strong> November 2026</p>
+          <p className="mt-4 text-sm text-gray-500"><strong>Stand:</strong> Dezember 2026</p>
         </div>
       ),
     },

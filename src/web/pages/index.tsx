@@ -24,6 +24,7 @@ import {
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { useLanguage } from "../contexts/LanguageContext";
 import { Link } from "wouter";
+import { pilotPath } from "../components/fatherChildContent";
 import { CourseBudget, CourseBudgetSummary } from "../components/CourseBudget";
 import { CourseInquiryForm } from "../components/CourseInquiryForm";
 
@@ -56,6 +57,7 @@ const Navigation = () => {
   const leftLinks = [
     { href: "#kurse", label: t('nav.courses') },
     { href: "#retreats", label: t('nav.retreats'), sub: retreatSubLinks },
+    { href: pilotPath(language), label: t('nav.fatherChild') },
     { href: "#faq", label: t('nav.faq') },
   ];
   const rightLinks: typeof leftLinks = [
@@ -86,7 +88,7 @@ const Navigation = () => {
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "bg-white/90 backdrop-blur-md shadow-md border-b border-sky-100" : "bg-white/50 backdrop-blur-md"}`}>
       <div className="max-w-7xl mx-auto px-3 sm:px-6">
         <div className="flex items-center justify-between h-20">
-          <div className="hidden lg:flex items-center gap-4 xl:gap-6 flex-1">
+          <div className="hidden lg:flex items-center gap-3 xl:gap-6 flex-1">
             {leftLinks.map((link) => (
               link.sub ? (
                 <div key={link.href} className="relative group">
@@ -102,6 +104,8 @@ const Navigation = () => {
                     </div>
                   </div>
                 </div>
+              ) : link.href.startsWith("/") ? (
+                <Link key={link.href} href={link.href} className="text-gray-700 hover:text-sky-600 transition-colors text-sm font-medium leading-tight whitespace-nowrap">{link.label} <span className="block text-xs">{t('nav.fatherChildNote')}</span></Link>
               ) : (
                 <button key={link.href} onClick={() => scrollToSection(link.href)} className="text-gray-700 hover:text-sky-600 transition-colors text-sm font-medium whitespace-nowrap">{link.label}</button>
               )
@@ -133,7 +137,9 @@ const Navigation = () => {
         <div className="px-6 py-4 space-y-1">
           {[...leftLinks, ...rightLinks].map((link) => (
             <div key={link.href}>
-              <button onClick={() => scrollToSection(link.href)} className="block w-full text-left py-3 text-gray-700 hover:text-sky-600 transition-colors text-sm font-medium">{link.label}</button>
+              {link.href.startsWith("/")
+                ? <Link href={link.href} className="block w-full text-left py-3 text-gray-700 hover:text-sky-600 transition-colors text-sm font-medium">{link.label} <span className="text-sky-700">({t('nav.fatherChildNote')})</span></Link>
+                : <button onClick={() => scrollToSection(link.href)} className="block w-full text-left py-3 text-gray-700 hover:text-sky-600 transition-colors text-sm font-medium">{link.label}</button>}
               {link.sub && (
                 <div className="pl-4 border-l-2 border-sky-100 ml-1 mb-1">
                   {link.sub.map((s) => (
@@ -750,7 +756,7 @@ const BookingFormSection = () => {
 // FOOTER
 // ============================================
 const Footer = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <footer className="bg-gray-900 text-white py-12 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-gray-900 via-blue-900 to-gray-900 opacity-50" />
@@ -764,6 +770,7 @@ const Footer = () => {
             <h4 className="font-bold mb-4">{t('footer.navTitle')}</h4>
             <ul className="space-y-2 text-gray-400 text-sm">
               <li><a href="#kurse" className="hover:text-sky-400 transition-colors">{t('nav.courses')}</a></li>
+              <li><Link href={pilotPath(language)} className="hover:text-sky-400 transition-colors">{t('nav.fatherChild')} ({t('nav.fatherChildNote')})</Link></li>
               <li><a href="#warum-pontarea" className="hover:text-sky-400 transition-colors">{t('nav.why')}</a></li>
               <li><a href="#faq" className="hover:text-sky-400 transition-colors">{t('nav.faq')}</a></li>
               <li><a href="#kontakt" className="hover:text-sky-400 transition-colors">{t('nav.contact')}</a></li>

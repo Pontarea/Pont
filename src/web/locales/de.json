@@ -17,6 +17,8 @@
     "subOnboard": "Leben an Bord",
     "subSafety": "Sicherheit",
     "subCost": "Kostenstruktur",
+    "fatherChild": "Vater & Kind",
+    "fatherChildNote": "Ankündigung",
     "subForm": "Anfrage senden"
   },
   "hero": {
