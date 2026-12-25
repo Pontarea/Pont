@@ -9,6 +9,7 @@ import { useLanguage } from "../contexts/LanguageContext";
 
 const h2 = "text-balance text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl";
 const body = "text-lg leading-relaxed text-gray-700";
+const cta = "inline-flex min-h-12 items-center rounded-lg px-6 py-3 font-bold focus-visible:outline-2 focus-visible:outline-offset-4";
 const scrollToTop = () => window.scrollTo(0, 0);
 
 /** /mel-on-boat follows the saved language; /de/… and /ru/… are the canonical addresses. */
@@ -19,31 +20,11 @@ export default function MelOnBoatPage() {
   return <MelPage lang={lang} />;
 }
 
-/** Own drawing; the numbers match the task list next to it. */
-function BoatGraphic({ label }: { label: string }) {
-  const marks = [[262, 150], [70, 262], [190, 232], [262, 288]];
-  return (
-    <svg viewBox="0 0 420 360" role="img" aria-label={label} className="block h-auto w-full rounded-2xl bg-sky-100">
-      <path d="M200 28V250" strokeWidth="5" strokeLinecap="round" className="stroke-slate-700" />
-      <path d="M210 40C270 110 312 180 330 236H210Z" strokeWidth="2" strokeLinejoin="round" className="fill-white stroke-slate-500" />
-      <path d="M190 48C160 130 110 200 62 240L190 216Z" strokeWidth="2" strokeLinejoin="round" className="fill-sky-200 stroke-slate-500" />
-      <path d="M150 256L168 238H300L318 256Z" className="fill-slate-300" />
-      <path d="M36 254H380C374 292 350 318 316 318H120C82 312 54 288 36 254Z" className="fill-sky-900" />
-      <path d="M0 312Q35 298 70 312T140 312T210 312T280 312T350 312T420 312V360H0Z" className="fill-sky-300" />
-      {marks.map(([x, y], index) => (
-        <g key={index}>
-          <circle cx={x} cy={y} r="17" strokeWidth="3" className="fill-cyan-200 stroke-slate-950" />
-          <text x={x} y={y + 6} textAnchor="middle" className="fill-slate-950 text-lg font-bold">{index + 1}</text>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 function MelPage({ lang }: { lang: PilotLanguage }) {
   const { setLanguage } = useLanguage();
   const [, navigate] = useLocation();
   const copy = melOnBoatContent[lang];
+  const [[dateLabel, date], ...facts] = copy.facts;
 
   // The address decides the language, so shared links and the back button stay correct.
   useEffect(() => {
@@ -85,10 +66,10 @@ function MelPage({ lang }: { lang: PilotLanguage }) {
       </header>
 
       <main className="[&_section[id]]:scroll-mt-20">
-        <section className="relative overflow-hidden bg-slate-950 py-14 text-slate-50 sm:py-20">
+        <section className="relative overflow-hidden bg-slate-950 py-10 text-slate-50 lg:py-16">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-70" style={{ backgroundImage: "radial-gradient(ellipse at 80% 20%, #0e4a64 0%, transparent 60%), linear-gradient(#1e3449 1px, transparent 1px), linear-gradient(90deg, #1e3449 1px, transparent 1px)", backgroundSize: "auto, 36px 36px, 36px 36px" }} />
-          <div className="relative mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-            <div className="min-w-0">
+          <div className="relative mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-x-12">
+            <div className="min-w-0 lg:self-end">
               <p className="flex flex-wrap gap-2 text-sm font-bold">
                 <span className="rounded-full bg-cyan-200 px-4 py-1.5 text-slate-950">{copy.isNew}</span>
                 <span className="rounded-full border border-cyan-200 px-4 py-1.5 text-cyan-200">{copy.announcement}</span>
@@ -96,53 +77,118 @@ function MelPage({ lang }: { lang: PilotLanguage }) {
               <h1 className="mt-6 text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
                 {copy.title} <span className="mt-2 block text-2xl text-cyan-200 sm:text-3xl">{copy.subtitle}</span>
               </h1>
-              <p className="mt-5 max-w-2xl leading-relaxed text-slate-200 sm:text-lg">{copy.lead}</p>
-              <a href="#interesse" className="mt-8 inline-flex min-h-12 items-center rounded-lg bg-cyan-200 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">{copy.cta}</a>
+              <p className="mt-5 text-xl font-bold"><span className="sr-only">{dateLabel}: </span><span>{date}</span></p>
+              <p className="mt-5 max-w-2xl text-balance text-xl font-bold leading-snug text-cyan-200 sm:text-2xl">{copy.hook}</p>
+              <p className="mt-3 max-w-2xl leading-relaxed text-slate-200">{copy.lead}</p>
+              <a href="#interesse" className={`mt-7 ${cta} bg-cyan-200 text-slate-950 hover:bg-cyan-100 focus-visible:outline-cyan-200`}>{copy.cta}</a>
             </div>
-            <dl className="divide-y divide-slate-700 rounded-2xl border border-slate-600 bg-slate-900 px-6 py-2">
-              {copy.facts.map(([term, value]) => (
-                <div key={term} className="py-3">
+            <figure className="mx-auto w-full max-w-md lg:row-span-2 lg:self-center">
+              <img src="/mel/bogdan-skipper-yacht.webp" alt={copy.photos.hero} width={960} height={1200} className="aspect-[4/5] w-full rounded-2xl object-cover" />
+              <figcaption className="mt-3 text-sm text-slate-200">{copy.photos.heroCaption}</figcaption>
+            </figure>
+            <dl className="grid gap-x-8 gap-y-4 border-t border-slate-600 pt-6 sm:grid-cols-3">
+              {facts.map(([term, value]) => (
+                <div key={term}>
                   <dt className="text-sm font-semibold text-cyan-200">{term}</dt>
-                  <dd className="mt-1 text-slate-50">{value}</dd>
+                  <dd className="mt-1 text-sm leading-relaxed text-slate-50">{value}</dd>
                 </div>
               ))}
             </dl>
           </div>
         </section>
 
-        <section id="woche" className="py-16 sm:py-20">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
+        <section id="eltern" className="bg-sky-50 py-12 sm:py-14">
+          <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
             <div>
-              <h2 className={h2}>{copy.week.title}</h2>
-              <p className={`mt-4 ${body}`}>{copy.week.text}</p>
-              <h3 className="mt-8 text-xl font-bold text-gray-900">{copy.week.tasksTitle}</h3>
-              <ol className="mt-3 list-decimal space-y-2 pl-6 leading-relaxed text-gray-700 marker:font-bold marker:text-sky-800">
-                {copy.week.tasks.map(task => <li key={task}>{task}</li>)}
-              </ol>
-              <p className="mt-6 font-semibold leading-relaxed text-gray-900">{copy.week.limit}</p>
+              <h2 className={h2}>{copy.relief.title}</h2>
+              <p className={`mt-4 max-w-3xl ${body}`}>{copy.relief.text}</p>
             </div>
-            <BoatGraphic label={copy.week.graphicLabel} />
+            <a href="#interesse" className={`justify-self-start ${cta} bg-sky-700 text-white hover:bg-sky-800 focus-visible:outline-sky-700`}>{copy.relief.cta}</a>
           </div>
         </section>
 
-        <section id="gruppen" className="bg-sky-50 py-16 sm:py-20">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
+        <section id="team" className="py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <h2 className={h2}>{copy.team.title}</h2>
+            <ul className="mt-8 grid gap-6 lg:grid-cols-2">
+              {copy.team.people.map(person => (
+                <li key={person.name} className="flex flex-col gap-6 rounded-2xl border border-sky-200 bg-white p-6 shadow-sm sm:flex-row">
+                  <img src={`/mel/${person.id}-portrait.webp`} alt={copy.photos[person.id]} width={320} height={400} loading="lazy" className="aspect-[4/5] w-40 shrink-0 self-start rounded-xl object-cover" />
+                  <div className="min-w-0">
+                    <h3 className="text-xl font-bold text-gray-900">{person.name}</h3>
+                    <p className="mt-1 font-semibold text-sky-800">{person.role}</p>
+                    <p className="mt-3 leading-relaxed text-gray-700">{person.text}</p>
+                    <p className="mt-3 border-t border-sky-100 pt-3 text-sm leading-relaxed text-gray-700">{person.background}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 max-w-3xl leading-relaxed text-gray-700">{copy.team.note}</p>
+            <a href="https://munich-early-leaders.de/" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sky-800 underline">{copy.team.link}</a>
+          </div>
+        </section>
+
+        <section id="woche" className="bg-sky-50 py-16 sm:py-20">
+          <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2">
+            <div>
+              <h2 className={h2}>{copy.week.title}</h2>
+              <p className="mt-4 text-lg font-semibold leading-relaxed text-gray-900">{copy.week.benefit}</p>
+              <p className={`mt-4 ${body}`}>{copy.week.text}</p>
+              <h3 className="mt-8 text-xl font-bold text-gray-900">{copy.week.tasksTitle}</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed text-gray-700 marker:text-sky-800">
+                {copy.week.tasks.map(task => <li key={task}>{task}</li>)}
+              </ul>
+              <p className="mt-6 font-semibold leading-relaxed text-gray-900">{copy.week.limit}</p>
+            </div>
+            <div>
+              <h2 className={h2}>{copy.plan.title}</h2>
+              <p className="mt-4 leading-relaxed text-gray-700">{copy.plan.note}</p>
+              <dl className="mt-5 divide-y divide-sky-200 border-y border-sky-200">
+                {copy.plan.days.map(([day, text]) => (
+                  <div key={day} className="grid gap-x-4 py-2.5 sm:grid-cols-[8rem_1fr]">
+                    <dt className="font-bold text-gray-900">{day}</dt>
+                    <dd className="text-gray-700">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="rounded-2xl border border-sky-200 bg-white p-6 sm:p-8 lg:col-span-2">
+              <h3 className="text-xl font-bold text-gray-900">{copy.plan.routeTitle}</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {copy.plan.places.map(place => <li key={place} className="rounded-full bg-sky-100 px-4 py-1.5 font-semibold text-sky-950">{place}</li>)}
+              </ul>
+              <p className="mt-4 max-w-4xl leading-relaxed text-gray-700">{copy.plan.route}</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="gruppen" className="py-16 sm:py-20">
+          <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2">
             <div>
               <h2 className={h2}>{copy.groups.title}</h2>
               {copy.groups.text.map(text => <p key={text} className={`mt-4 ${body}`}>{text}</p>)}
               <h3 className="mt-8 text-xl font-bold text-gray-900">{copy.groups.openTitle}</h3>
               <p className="mt-2 leading-relaxed text-gray-700">{copy.groups.open}</p>
             </div>
-            <div className="self-start rounded-2xl border border-sky-200 bg-white p-6 shadow-sm sm:p-8">
-              <h3 className="font-semibold text-sky-800">{copy.contact.title}</h3>
-              <p className="mt-1 text-xl font-bold text-gray-900">{copy.contact.name}</p>
-              <p className="mt-3 leading-relaxed text-gray-700">{copy.contact.text}</p>
-              <a href="https://munich-early-leaders.de/" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sky-800 underline">{copy.contact.link}</a>
+            <div>
+              <h2 className={h2}>{copy.steps.title}</h2>
+              <ol className="mt-6 space-y-5">
+                {copy.steps.items.map(([title, text], index) => (
+                  <li key={title} className="flex gap-4">
+                    <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sky-800 font-bold text-white">{index + 1}</span>
+                    <div>
+                      <h3 className="text-lg font-bold text-gray-900">{title}</h3>
+                      <p className="mt-1 leading-relaxed text-gray-700">{text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <a href="#interesse" className={`mt-8 ${cta} bg-sky-700 text-white hover:bg-sky-800 focus-visible:outline-sky-700`}>{copy.cta}</a>
             </div>
           </div>
         </section>
 
-        <section id="fragen" className="py-16 sm:py-20">
+        <section id="fragen" className="bg-sky-50 py-16 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
             <h2 className={h2}>{copy.faqTitle}</h2>
             <Accordion type="multiple" className="mt-6">
@@ -153,10 +199,15 @@ function MelPage({ lang }: { lang: PilotLanguage }) {
                 </AccordionItem>
               ))}
             </Accordion>
+            <p className="mt-8 leading-relaxed text-gray-700">
+              <a href="https://mentor-in-boat.agency/" target="_blank" rel="noreferrer" className="font-semibold text-sky-800 underline">{copy.faqMore.link}</a>
+              <span className="mt-1 block text-sm">{copy.faqMore.text}</span>
+            </p>
+            <a href="https://munich-early-leaders.de/eltern" target="_blank" rel="noreferrer" className="mt-4 inline-block font-semibold text-sky-800 underline">{copy.faqMore.programs}</a>
           </div>
         </section>
 
-        <section id="interesse" className="bg-gradient-to-b from-sky-50 to-white py-16 sm:py-20">
+        <section id="interesse" className="py-16 sm:py-20">
           <div className="mx-auto max-w-2xl px-4 sm:px-6">
             <h2 className={h2}>{copy.form.title}</h2>
             <p className={`mb-8 mt-4 ${body}`}>{copy.form.text}</p>
