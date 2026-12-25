@@ -4,6 +4,7 @@ import Index from "./pages/index";
 import ParticipantIntake from "./pages/participant-intake";
 import CoachesPage from "./pages/coaches";
 import FatherChildPage from "./pages/father-child";
+import MelOnBoatPage from "./pages/mel-on-boat";
 import AdminFullPage from "./pages/admin-full";
 import AdminResetPassword from "./pages/admin-reset-password";
 import ImpressumPage from "./pages/impressum";
@@ -48,6 +49,8 @@ function App() {
 				    damit Formulareingaben den Sprachwechsel überstehen. */}
 				<Route path="/vater-kind" component={FatherChildPage} />
 				<Route path="/:lang/vater-kind" component={FatherChildPage} />
+				<Route path="/mel-on-boat" component={MelOnBoatPage} />
+				<Route path="/:lang/mel-on-boat" component={MelOnBoatPage} />
 
 				<Route path="/ona"><Redirect to="/" /></Route>
 				<Route path="/ona/"><Redirect to="/" /></Route>

@@ -263,6 +263,27 @@ export const DatenschutzPageStyled = () => {
               <p>Wir speichern die Angaben für die Rückmeldung bis zu 6 Monate nach Abschluss der Kommunikation. Ihre Einwilligung können Sie jederzeit widerrufen: <a href="mailto:info@pontarea.de" className="text-sky-600 hover:underline">info@pontarea.de</a>.</p>
             </>
           )}
+          {language === 'ru' ? (
+            <>
+              <p className="font-semibold mt-2">Если вы без обязательств сообщаете об интересе к парусной неделе «MEL on Boat» (22–29 мая 2027):</p>
+              <ul className="list-disc list-inside space-y-1">
+                <li>Имя родителя или законного представителя и адрес электронной почты</li>
+                <li>Примерная возрастная группа и опыт участия в MEL (по желанию), никаких других данных о ребёнке</li>
+              </ul>
+              <p>Данные вы указываете добровольно. Письмо получает CMT EXPERT SERVIS s.r.o. Мы используем данные, чтобы оценить интерес к поездке и рассказать вам о ней. Правовое основание – ваше согласие (ст. 6 п. 1 лит. a GDPR), которое вы даёте, отправляя письмо. Без отдельного правового основания или вашего отдельного согласия мы не передаём данные Munich Early Leaders gGmbH.</p>
+              <p>И здесь форма лишь готовит письмо в вашем браузере, сайт ничего не передаёт и не сохраняет. Мы храним полученные данные не дольше 6 месяцев после завершения переписки. Согласие можно отозвать в любой момент: <a href="mailto:info@pontarea.de" className="text-sky-600 hover:underline">info@pontarea.de</a>.</p>
+            </>
+          ) : (
+            <>
+              <p className="font-semibold mt-2">Bei der unverbindlichen Interessensmeldung „MEL on Boat“ (22. bis 29. Mai 2027):</p>
+              <ul className="list-disc list-inside space-y-1">
+                <li>Name der erziehungsberechtigten Person und E-Mail-Adresse</li>
+                <li>Grobe Altersgruppe und bisherige Teilnahme bei MEL (freiwillig), keine weiteren Angaben zum Kind</li>
+              </ul>
+              <p>Die Angaben sind freiwillig. Empfängerin der E-Mail ist die CMT EXPERT SERVIS s.r.o. Wir nutzen die Angaben, um das Interesse am Törn zu prüfen und Sie darüber zu informieren. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie mit dem Senden der E-Mail erteilen. Ohne eigene Rechtsgrundlage oder Ihre gesonderte Einwilligung geben wir die Angaben nicht an die Munich Early Leaders gGmbH weiter.</p>
+              <p>Auch hier bereitet das Formular nur eine E-Mail in Ihrem Browser vor, die Website überträgt und speichert nichts. Wir speichern die erhaltenen Angaben bis zu 6 Monate nach Abschluss der Kommunikation. Ihre Einwilligung können Sie jederzeit widerrufen: <a href="mailto:info@pontarea.de" className="text-sky-600 hover:underline">info@pontarea.de</a>.</p>
+            </>
+          )}
         </div>
       ),
     },

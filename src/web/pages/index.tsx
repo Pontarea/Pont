@@ -25,6 +25,7 @@ import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { useLanguage } from "../contexts/LanguageContext";
 import { Link } from "wouter";
 import { pilotPath } from "../components/fatherChildContent";
+import { melOnBoatContent, melOnBoatPath } from "../components/melOnBoatContent";
 import { CourseBudget, CourseBudgetSummary } from "../components/CourseBudget";
 import { CourseInquiryForm } from "../components/CourseInquiryForm";
 
@@ -60,6 +61,8 @@ const Navigation = () => {
     { href: pilotPath(language), label: t('nav.fatherChild') },
     { href: "#faq", label: t('nav.faq') },
   ];
+  // The desktop bar has no room left; there the teaser below the hero and the footer lead to the page.
+  const melLink: (typeof leftLinks)[number] = { href: melOnBoatPath(language), label: melOnBoatContent[language].title };
   const rightLinks: typeof leftLinks = [
     { href: "#yacht-miete", label: t('nav.yacht') },
     { href: "#skipperservice", label: t('nav.skipper') },
@@ -135,7 +138,7 @@ const Navigation = () => {
       </div>
       <div id="mobile-navigation" inert={!isMenuOpen} className={`lg:hidden bg-white/95 backdrop-blur-md overflow-y-auto transition-all duration-300 border-t border-sky-100 ${isMenuOpen ? "max-h-[80vh]" : "max-h-0 overflow-hidden"}`}>
         <div className="px-6 py-4 space-y-1">
-          {[...leftLinks, ...rightLinks].map((link) => (
+          {[...leftLinks, melLink, ...rightLinks].map((link) => (
             <div key={link.href}>
               {link.href.startsWith("/")
                 ? <Link href={link.href} className="block w-full text-left py-3 text-gray-700 hover:text-sky-600 transition-colors text-sm font-medium">{link.label} <span className="text-sky-700">({t('nav.fatherChildNote')})</span></Link>
@@ -216,6 +219,23 @@ const HeroSection = () => {
 // ============================================
 // TRUST / WHY PONTAREA
 // ============================================
+const MelTeaser = () => {
+  const { language } = useLanguage();
+  const { isNew, teaser } = melOnBoatContent[language];
+  return (
+    <section aria-labelledby="mel-teaser-title" className="border-t border-slate-700 bg-slate-950 py-8 text-slate-50">
+      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p className="inline-block rounded-full bg-cyan-200 px-3 py-1 text-sm font-bold text-slate-950">{isNew}</p>
+          <h2 id="mel-teaser-title" className="mt-3 text-balance text-2xl font-bold">{teaser.title}</h2>
+          <p className="mt-2 max-w-2xl leading-relaxed text-slate-200">{teaser.text}</p>
+        </div>
+        <Link href={melOnBoatPath(language)} className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-cyan-200 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">{teaser.link}</Link>
+      </div>
+    </section>
+  );
+};
+
 const TrustSection = () => {
   const { t } = useLanguage();
   const stats = [
@@ -771,6 +791,7 @@ const Footer = () => {
             <ul className="space-y-2 text-gray-400 text-sm">
               <li><a href="#kurse" className="hover:text-sky-400 transition-colors">{t('nav.courses')}</a></li>
               <li><Link href={pilotPath(language)} className="hover:text-sky-400 transition-colors">{t('nav.fatherChild')} ({t('nav.fatherChildNote')})</Link></li>
+              <li><Link href={melOnBoatPath(language)} className="hover:text-sky-400 transition-colors">{melOnBoatContent[language].title} ({melOnBoatContent[language].announcement})</Link></li>
               <li><a href="#warum-pontarea" className="hover:text-sky-400 transition-colors">{t('nav.why')}</a></li>
               <li><a href="#faq" className="hover:text-sky-400 transition-colors">{t('nav.faq')}</a></li>
               <li><a href="#kontakt" className="hover:text-sky-400 transition-colors">{t('nav.contact')}</a></li>
@@ -1298,6 +1319,7 @@ export default function HomePage() {
       <Navigation />
       <main id="page-content" className="[&_section[id]]:scroll-mt-24">
         <HeroSection />
+        <MelTeaser />
         <TrustSection />
         <ReviewsSection />
         <CoursesSection />
